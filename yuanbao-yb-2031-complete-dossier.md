@@ -23,7 +23,7 @@
 | **1H 2026 Annualized Revenue** | **$810.7M** (+32.7% YoY) | $1.32M revenue per employee (613 full-time staff; **66.9% R&D**); +7.4% above TTM revenue ($754.6M) |
 | **1H 2026 Annualized SBC** | **$11.7M** (**1.45%** of revenue) | Q1 26: ¥21.2M (1.6%), Q2 26: ¥18.0M (1.3%) — tiny vs. US peers (`LMND ~8.7%`, `OSCR $87.7M`) |
 | **Annual Cash Dividend & Buybacks** | **$1.26/ADS** (10.4% yield) + **$15M buyback** | Approved Jun 10, 2026; Q2 call signaled intent to maintain/grow dividend; $1.6M (~114k ADSs) disclosed through Aug 31 (~$7.1M/yr clip; no interim update filed since Aug 31); private block trades authorized |
-| **Base 2031 Target (45% Analyst Weight)** | **$91.68/ADS** (+$9.55 net divs) | **+57.8% 5-Yr USD IRR** (8.37x MOIC) at 30.0% EBIT, est. 12.6% eff. EIT (R&D super-ded., +$2.31/ADS vs. flat 15%), & 9.0x EV/NOPAT (~23% discount to EverQuote ~11.7x) |
+| **Base 2031 Target (45% Analyst Weight)** | **$91.68/ADS** (+$9.55 net divs) | **+57.8% 5-Yr USD IRR** (8.37x MOIC) at 30.0% EBIT, est. 12.6% eff. EIT (R&D super-ded.), & 9.0x EV/NOPAT (~23% discount to EverQuote ~11.7x) |
 | **4-State Return Metrics (Incl. 12% Tail Risk)** | **+54.4% Wtd-CF IRR** / **7.54x Exp. MOIC** / **+44.3% Avg Scen IRR** | Explicitly separates IRR of probability-weighted dated cash flows (**+54.4%**), Expected MOIC (**7.54x / $75,408 / +49.8% 5Y ann.**), and avg. of scenario IRRs (**+44.3%**). **75.7x** prob.-weighted gain/loss asymmetry (`E[gain] ÷ E[loss]`; raw Bull-vs-Catastrophe payoff ratio **17.4x**) |
 
 ---
@@ -86,7 +86,7 @@ Its AI stack operates **5,100+ models analyzing 5,900+ behavioral labels** (Q2 2
 
 ### Enacted-Law Tax Architecture & Modeled Estimates: 15% HNTE + China's Permanent 100% R&D Super-Deduction + Pillar Two Compatibility
 - **HNTE & Software Enterprise Transition:** Core subsidiaries *Yuanbao Shuke* and *Yuanbao Kechuang* (WFOE) hold preferential **15% HNTE** status (current cycle through 2027, renewable every 3 years; continued renewal is a modeling assumption). *Yuanbao Kechuang* exited its 0% SE holiday (2024–2025) into **12.5% SE (2026–2028)** and **15.0% HNTE (2029+)**. In FY2025, current EIT was only ¥4.0M while **¥130.0M deferred dividend WHT** was accrued for profit repatriation (~¥1.3B).
-- **China's Permanent 100% R&D Super-Deduction (`研发费用加计扣除`, [MOF/STA Ann. [2023] No. 7](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5201978/content.html)) — *Modeling Estimate*:** Invisible in FY24–25 (`¥2.24M` / -0.2% ETR) only because *Yuanbao Kechuang* (housing **93.9% of R&D / ¥342.7M**, 91.5% engineer payroll) was on its 0% holiday. In FY2023 (the last 15% HNTE year), **FY25 20-F Note 8** empirically proved **¥16.32M tax saved** (**84.7%** of GAAP R&D qualified). **Note 8(iii)** also confirmed minimal ad-cap disallowance (¥4.34M DTA at YE25). Our *analyst estimate* assumes an **80% qualifying R&D ratio** on statutory 15.0% HNTE (not baking in 12.5% SE in 2027–28), with R&D/revenue smoothly scaling down from 7.6% (1H26)—a net impact of only **+$2.31/ADS** vs. a flat 15% tax case (`$91.68` vs. `$89.37`):
+- **China's Permanent 100% R&D Super-Deduction (`研发费用加计扣除`, [MOF/STA Ann. [2023] No. 7](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5201978/content.html)) — *Modeling Estimate*:** Invisible in FY24–25 (`¥2.24M` / -0.2% ETR) only because *Yuanbao Kechuang* (housing **93.9% of R&D / ¥342.7M**, 91.5% engineer payroll) was on its 0% holiday. In FY2023 (the last 15% HNTE year), **FY25 20-F Note 8** empirically proved **¥16.32M tax saved** (**84.7%** of GAAP R&D qualified). **Note 8(iii)** also confirmed minimal ad-cap disallowance (¥4.34M DTA at YE25). Our *analyst estimate* assumes an **80% qualifying R&D ratio** on statutory 15.0% HNTE (not baking in 12.5% SE in 2027–28), with R&D/revenue smoothly scaling down from 7.6% (1H26):
   - **Base (7.3% → 6.0% R&D, 30% payout):** `12.2% → 12.6%` estimated operating EIT.
   - **Bull (7.2% → 5.5% R&D, 35% payout):** `12.4% → 13.0%` estimated operating EIT.
   - **Bear (7.4% → 6.5% R&D, 25% payout):** `11.9% → 11.8%` (2027–28, pre-Pillar-Two trigger), floored at `12.8%` (2029–31).
@@ -253,7 +253,6 @@ Its AI stack operates **5,100+ models analyzing 5,900+ behavioral labels** (Q2 2
 - **Zero Starting Cash ($0.0M):** Base = **$83.50 (+55.3% IRR)**.
 - **+1.5%/yr Unmodeled Gross Dilution Stress (51.17M ending ADSs):** Base = **$85.09 (+55.5% IRR)**.
 - **Catastrophe Offshore Recovery Sensitivity (50% / 75% / 100%):** 4-State Wtd-CF IRR = **+54.3% / +54.4% / +54.4%**.
-- **Flat 15% Tax Sensitivity (No R&D Super-Deduction):** Base = **$89.37** (R&D super-deduction estimate adds only **+$2.31/ADS**).
 - **Base Probability ±10% Sensitivity:** **+51.9% / +56.6%** Wtd-CF IRR | **Prob.-Weighted Gain-to-Loss Asymmetry:** **75.7x** (defined as probability-weighted expected gain `E[gain]` ÷ probability-weighted expected loss `E[loss]`; raw Bull-vs-Catastrophe payoff ratio is **17.4x**).
 
 ### Institutional Disclosures (FY2025 Form 20-F)
