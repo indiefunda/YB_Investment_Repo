@@ -1,14 +1,13 @@
 # Yuanbao Inc. (NASDAQ: YB) — 2031 Investment Research & Valuation Dossier
 
 **Created by:** Achilles  
-**Canonical Live Site (GitHub Pages):** https://indiefunda.github.io/YB_Investment_Repo/  
-**Secondary Mirror (Netlify):** https://yuanbao-yb-2031-investment.netlify.app/
+**Live Site (GitHub Pages):** https://indiefunda.github.io/YB_Investment_Repo/
 
 Independent fundamental equity research website and downloadable reviewer dossier for **Yuanbao Inc. (NASDAQ: YB)**, featuring:
 
 - Full business overview, financials (FY2023–FY2025 audited 20-F & Q1–Q2 2026 unaudited 6-K), S&M operating leverage, customer concentration, and balance-sheet liquidity & SBC discipline vs. US insurtech peers.
-- Enacted-law corporate tax architecture incorporating China's permanent **100% R&D super-deduction** (MOF/STA Ann. `[2023]` No. 7) and **OECD GloBE Art. 4.3.2(e)** compatibility with Hong Kong's enacted Pillar Two IIR.
-- Interactive 50-entry China 2026 regulatory landscape explorer explicitly separating official published law (39 articles of the Sept 30 8-Ministry Measures on `gov.cn` + active P&C decrees `金发〔2025〕36号` / `68号`) from press-reported non-public drafts (NFRA "Ten Don'ts" consultation themes & Nov 2026 internal circular) with direct source links on every entry.
+- Corporate tax architecture incorporating China's enacted **100% R&D super-deduction** (MOF/STA Ann. `[2023]` No. 7) and **OECD GloBE Art. 4.3.2(e)** / Hong Kong Pillar Two IIR, with explicit analyst modeling-estimate labels (`80%` qualification ratio, HNTE renewal, and GloBE ETR outcome; `+$2.31/ADS` vs. flat 15% tax).
+- Interactive 50-entry China 2026 regulatory landscape explorer explicitly separating official published law (39 articles of the Sept 30 8-Ministry Measures on `gov.cn` + active P&C decrees `金发〔2025〕36号` / `68号`) from press-reported non-public items (9 NFRA "Ten Don'ts" consultation themes + 1 related fee-rule watch item + 8 Nov 2026 internal circular examples) with direct source links on every entry.
 - Illustrative 30-day Sina Black Cat consumer snapshot + competitor earnings comparisons (Waterdrop, Huize, AntSure/WeSure, ZhongAn).
 - Interactive 4-state, 5-year (2031) USD cash-flow valuation sandbox (with true `0.0x` no-re-rating slider support) and a 4×3 exit-multiple sensitivity matrix including a `1.0x` no-re-rating column, return decomposition, and strict-cash / dilution / catastrophe recovery stress checks.
 - Synchronized complete Markdown dossier ([`yuanbao-yb-2031-complete-dossier.md`](./yuanbao-yb-2031-complete-dossier.md)) and automated Node verification suite ([`review/verify_site.mjs`](./review/verify_site.mjs)).

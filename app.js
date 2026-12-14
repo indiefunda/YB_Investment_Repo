@@ -43,7 +43,7 @@ function initProgressAndNav() {
   onScroll();
 }
 
-/* 2. Regulatory Explorer (39 Official Articles + 10 Draft Themes + 8 Enforcement Patterns) */
+/* 2. Regulatory Explorer (39 Official Articles + 9 Draft Themes + 1 Fee-Rule Watch Item + 8 Enforcement Patterns) */
 function initRegExplorer() {
   const listEl = document.getElementById("regList");
   const countEl = document.getElementById("regCount");
@@ -102,7 +102,7 @@ function initRegExplorer() {
     });
 
     if (countEl) {
-      countEl.textContent = `Showing ${items.length} of ${window.YB_DATA.regulations.length} entries (39 official Sept 30 articles + 10 press-reported draft themes + 8 press-reported internal enforcement examples)`;
+      countEl.textContent = `Showing ${items.length} of ${window.YB_DATA.regulations.length} entries (39 official Sept 30 articles + 9 press-reported draft themes + 1 related fee-rule watch item + 8 press-reported internal enforcement examples)`;
     }
 
     if (items.length === 0) {

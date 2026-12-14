@@ -1,13 +1,14 @@
 /* ==========================================================================
    YUANBAO (NASDAQ: YB) — Structured Dataset
-   - 50 Regulatory Entries (39 Official Sept 30 Articles + 10 Press-Reported Draft Themes + 8 Press-Reported Internal Enforcement Patterns)
+   - 50 Regulatory Entries (39 Official Sept 30 Articles + 9 Press-Reported Draft Themes + 1 Related Fee-Rule Watch Item + 8 Press-Reported Internal Enforcement Patterns)
    - Quarterly Series (FY2023–25 Audited 20-F; Q1–Q2 2026 Unaudited 6-K)
-   - 2031 Valuation Constants (Valuation Date: 2026-12-11, CFETS Ref FX 6.6809)
+   - 2031 Valuation Constants (Valuation Date: 2026-12-14; Market Price Date: 2026-12-10; CFETS Ref FX 6.6809)
    ========================================================================== */
 
 window.YB_DATA = {
   meta: {
-    valuationDate: "2026-12-11",
+    valuationDate: "2026-12-14",
+    marketPriceDate: "2026-12-10",
     priceUsd: 12.10,
     fxUsdCny: 6.6809,
     fxCnyUsd: 1 / 6.6809,
@@ -88,7 +89,7 @@ window.YB_DATA = {
     }
   },
 
-  /* 50 entries: 39 Official Sept 30 Articles + 10 Press-Reported Draft Themes + 8 Press-Reported Internal Enforcement Patterns */
+  /* 50 entries: 39 Official Sept 30 Articles + 9 Press-Reported Draft Themes + 1 Related Fee-Rule Watch Item + 8 Press-Reported Internal Enforcement Patterns */
   regulations: [
     /* === LAYER 2: PRESS-REPORTED NON-PUBLIC CONSULTATION DRAFT ("Ten Don'ts" Themes — No Official Numbered Text Published) === */
     {

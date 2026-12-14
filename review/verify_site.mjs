@@ -3,8 +3,9 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dataCode = fs.readFileSync(path.join(ROOT, "data.js"), "utf8");
 const appCode = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
 const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
@@ -163,6 +164,7 @@ assert.ok(!html.includes("All 57 Clauses"), "'All 57 Clauses' must be replaced i
 assert.ok(html.includes("$91.68") && html.includes("+54.4%"), "v7 Base target and Wtd-CF IRR must appear in index.html");
 assert.ok(dossier.includes("$91.68") && dossier.includes("+54.4%") && !dossier.includes("Ten Don'ts #10"), "Dossier must be synced to v7 and cleaned of invented clause IDs");
 
+const readme = fs.readFileSync(path.join(ROOT, "README.md"), "utf8");
 const jsonMatch = html.match(/<!-- valuation-summary-json (\{.*?\}) -->/);
 assert.ok(jsonMatch, "valuation-summary-json comment must exist");
 const summaryJson = JSON.parse(jsonMatch[1]);
@@ -171,6 +173,11 @@ assert.equal(summaryJson.bear_price_usd, 47.69, "summary JSON bear_price_usd");
 assert.equal(summaryJson.bull_price_usd, 151.33, "summary JSON bull_price_usd");
 assert.equal(summaryJson.wtd_cf_irr_pct, 54.4, "summary JSON wtd_cf_irr_pct");
 assert.equal(summaryJson.avg_scenario_irr_pct, 44.3, "summary JSON avg_scenario_irr_pct");
+assert.equal(YB.meta.valuationDate, summaryJson.valuation_date, "data.js valuationDate must match summary JSON valuation_date");
+assert.equal(YB.meta.marketPriceDate, summaryJson.market_price_date, "data.js marketPriceDate must match summary JSON market_price_date");
+assert.ok(html.includes("fgk.chinatax.gov.cn") && html.includes("ird.gov.hk") && html.includes("oecd.org"), "Primary tax source links must appear in index.html");
+assert.ok(html.includes("Cloudflare Web Analytics"), "Cloudflare Web Analytics disclosure must appear in index.html");
+assert.ok(!/netlify/i.test(readme) && !/netlify/i.test(dossier) && !/netlify/i.test(html), "No Netlify references should remain in README, dossier, or index.html");
 
 console.log("ALL VERIFICATION CHECKS PASSED:");
 console.log(`  Bear: $${bear.tvUsd.toFixed(2)} (+${(bear.irr * 100).toFixed(1)}% IRR, ${bear.moic.toFixed(2)}x)`);

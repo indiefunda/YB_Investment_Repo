@@ -1,6 +1,6 @@
 # Yuanbao Inc. (NASDAQ: YB) — Complete Investment Research & Review Dossier
 **Created by:** Achilles | **Updated:** December 14, 2026 | **Reference Price:** $12.10/ADS (Dec 10 close) | **Spot FX:** 6.6809 CNY/USD | **Q3 2026 Earnings:** December 17, 2026  
-**Canonical Live Site (GitHub Pages):** https://indiefunda.github.io/YB_Investment_Repo/ | **Mirror (Netlify):** https://yuanbao-yb-2031-investment.netlify.app/
+**Live Site (GitHub Pages):** https://indiefunda.github.io/YB_Investment_Repo/
 
 > **Editorial Disclaimer:** This dossier was created by Achilles strictly for informational and educational purposes. The author is not a licensed financial advisor, and nothing in this document constitutes investment, tax, or legal advice, or a recommendation to buy or sell any security. Cross-border equities carry material risks, including capital loss. Please verify all primary filings independently.
 
@@ -23,8 +23,8 @@
 | **1H 2026 Annualized Revenue** | **$810.7M** (+32.7% YoY) | $1.32M revenue per employee (613 full-time staff; **66.9% R&D**); +7.4% above TTM revenue ($754.6M) |
 | **1H 2026 Annualized SBC** | **$11.7M** (**1.45%** of revenue) | Q1 26: ¥21.2M (1.6%), Q2 26: ¥18.0M (1.3%) — tiny vs. US peers (`LMND ~8.7%`, `OSCR $87.7M`) |
 | **Annual Cash Dividend & Buybacks** | **$1.26/ADS** (10.4% yield) + **$15M buyback** | Approved Jun 10, 2026; Q2 call signaled intent to maintain/grow dividend; $1.6M (~114k ADSs) disclosed through Aug 31 (~$7.1M/yr clip; no interim update filed since Aug 31); private block trades authorized |
-| **Base 2031 Target (45% Analyst Weight)** | **$91.68/ADS** (+$9.55 net divs) | **+57.8% 5-Yr USD IRR** (8.37x MOIC) at 30.0% EBIT, enacted 12.6% eff. EIT (R&D super-ded.), & 9.0x EV/NOPAT (~23% discount to EverQuote ~11.7x) |
-| **4-State Return Metrics (Incl. 12% Tail Risk)** | **+54.4% Wtd-CF IRR** / **7.54x Exp. MOIC** / **+44.3% Avg Scen IRR** | Explicitly separates IRR of probability-weighted dated cash flows (**+54.4%**), Expected MOIC (**7.54x / $75,408 / +49.8% 5Y ann.**), and avg. of scenario IRRs (**+44.3%**). 75.7x gain/loss asymmetry |
+| **Base 2031 Target (45% Analyst Weight)** | **$91.68/ADS** (+$9.55 net divs) | **+57.8% 5-Yr USD IRR** (8.37x MOIC) at 30.0% EBIT, est. 12.6% eff. EIT (R&D super-ded., +$2.31/ADS vs. flat 15%), & 9.0x EV/NOPAT (~23% discount to EverQuote ~11.7x) |
+| **4-State Return Metrics (Incl. 12% Tail Risk)** | **+54.4% Wtd-CF IRR** / **7.54x Exp. MOIC** / **+44.3% Avg Scen IRR** | Explicitly separates IRR of probability-weighted dated cash flows (**+54.4%**), Expected MOIC (**7.54x / $75,408 / +49.8% 5Y ann.**), and avg. of scenario IRRs (**+44.3%**). **75.7x** prob.-weighted gain/loss asymmetry (`E[gain] ÷ E[loss]`; raw Bull-vs-Catastrophe payoff ratio **17.4x**) |
 
 ---
 
@@ -84,13 +84,13 @@ Its AI stack operates **5,100+ models analyzing 5,900+ behavioral labels** (Q2 2
 
 *Footnotes:* `*` FY2023 Continuing OCF was **¥426.6M** (total FY23 OCF was ¥442.0M including ¥15.4M from discontinued ops). Q1 2026 OCF (¥721.3M) included temporary working-capital / fiduciary float timing (`Accrued expenses & other current liabilities` rose +¥413.6M in 1H26); audited FY25 OCF (`¥1,495.1M` / `$223.8M`, 114% of NI, **2.6x P/OCF**) is the clean cash-conversion baseline. `*``*` Excludes non-current bank deposits (~¥52.5M in FY25 / ~¥52.8M in Q1 26, matured to ¥0 in Q2 26). Combined G&A + R&D fell from 14.3% (FY24) / 14.9% (FY25) to **13.2% in 1H 2026**.
 
-### Enacted-Law Tax Architecture: 15% HNTE + China's Permanent 100% R&D Super-Deduction + Pillar Two Compatibility
-- **HNTE & Software Enterprise Transition:** Core subsidiaries *Yuanbao Shuke* and *Yuanbao Kechuang* (WFOE) hold preferential **15% HNTE** status (current cycle through 2027, renewable every 3 years). *Yuanbao Kechuang* exited its 0% SE holiday (2024–2025) into **12.5% SE (2026–2028)** and **15.0% HNTE (2029+)**. In FY2025, current EIT was only ¥4.0M while **¥130.0M deferred dividend WHT** was accrued for profit repatriation (~¥1.3B).
-- **China's Permanent 100% R&D Super-Deduction (`研发费用加计扣除`, MOF/STA Ann. [2023] No. 7):** Invisible in FY24–25 (`¥2.24M` / -0.2% ETR) only because *Yuanbao Kechuang* (housing **93.9% of R&D / ¥342.7M**, 91.5% engineer payroll) was on its 0% holiday. In FY2023 (the last 15% HNTE year), **FY25 20-F Note 8** empirically proved **¥16.32M tax saved** (**84.7%** of GAAP R&D qualified). **Note 8(iii)** also confirmed minimal ad-cap disallowance (¥4.34M DTA at YE25). We model a conservative **80% qualifying R&D ratio** on statutory 15.0% HNTE (not baking in 12.5% SE in 2027–28), with R&D/revenue smoothly scaling down from 7.6% (1H26):
-  - **Base (7.3% → 6.0% R&D, 30% payout):** `12.2% → 12.6%` operating EIT.
-  - **Bull (7.2% → 5.5% R&D, 35% payout):** `12.4% → 13.0%` operating EIT.
+### Enacted-Law Tax Architecture & Modeled Estimates: 15% HNTE + China's Permanent 100% R&D Super-Deduction + Pillar Two Compatibility
+- **HNTE & Software Enterprise Transition:** Core subsidiaries *Yuanbao Shuke* and *Yuanbao Kechuang* (WFOE) hold preferential **15% HNTE** status (current cycle through 2027, renewable every 3 years; continued renewal is a modeling assumption). *Yuanbao Kechuang* exited its 0% SE holiday (2024–2025) into **12.5% SE (2026–2028)** and **15.0% HNTE (2029+)**. In FY2025, current EIT was only ¥4.0M while **¥130.0M deferred dividend WHT** was accrued for profit repatriation (~¥1.3B).
+- **China's Permanent 100% R&D Super-Deduction (`研发费用加计扣除`, [MOF/STA Ann. [2023] No. 7](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5201978/content.html)) — *Modeling Estimate*:** Invisible in FY24–25 (`¥2.24M` / -0.2% ETR) only because *Yuanbao Kechuang* (housing **93.9% of R&D / ¥342.7M**, 91.5% engineer payroll) was on its 0% holiday. In FY2023 (the last 15% HNTE year), **FY25 20-F Note 8** empirically proved **¥16.32M tax saved** (**84.7%** of GAAP R&D qualified). **Note 8(iii)** also confirmed minimal ad-cap disallowance (¥4.34M DTA at YE25). Our *analyst estimate* assumes an **80% qualifying R&D ratio** on statutory 15.0% HNTE (not baking in 12.5% SE in 2027–28), with R&D/revenue smoothly scaling down from 7.6% (1H26)—a net impact of only **+$2.31/ADS** vs. a flat 15% tax case (`$91.68` vs. `$89.37`):
+  - **Base (7.3% → 6.0% R&D, 30% payout):** `12.2% → 12.6%` estimated operating EIT.
+  - **Bull (7.2% → 5.5% R&D, 35% payout):** `12.4% → 13.0%` estimated operating EIT.
   - **Bear (7.4% → 6.5% R&D, 25% payout):** `11.9% → 11.8%` (2027–28, pre-Pillar-Two trigger), floored at `12.8%` (2029–31).
-- **Enacted Hong Kong Pillar Two IIR & OECD GloBE Art. 4.3.2(e):** Hong Kong enacted Pillar Two IIR on June 6, 2025 (effective Jan 1, 2025 for groups ≥ €750M in 2 of 4 preceding years, ~FY2029 for YB). Under **OECD GloBE Model Rules Article 4.3.2(e)** (enacted inside HK IIR), Mainland China's **10% corporate dividend WHT** (~2.2%–3.0% of EBIT) is allocated back to Mainland China as Adjusted Covered Taxes. Thus Base (**15.2% GloBE ETR**) and Bull (**16.0% GloBE ETR**) clear 15.0% naturally—and Bear is conservatively floored at **15.0% GloBE ETR (12.8% EIT + 2.2% WHT)** in 2029–31—with **zero reliance on un-enacted safe harbours**.
+- **Enacted Hong Kong Pillar Two IIR ([HK IRD Overview](https://www.ird.gov.hk/eng/tax/bus_beps.htm) / [Ordinance 2025 PDF](https://www.ird.gov.hk/eng/pdf/es12025292321.pdf)) & [OECD GloBE Model Rules Art. 4.3.2(e)](https://www.oecd.org/en/publications/tax-challenges-arising-from-digitalisation-of-the-economy-global-anti-base-erosion-model-rules-pillar-two_782bac33-en.html):** Hong Kong enacted Pillar Two IIR on June 6, 2025 (effective Jan 1, 2025 for groups ≥ €750M in 2 of 4 preceding years, ~FY2029 for YB). Under **OECD GloBE Model Rules Article 4.3.2(e)** (enacted inside HK IIR), Mainland China's **10% corporate dividend WHT** (~2.2%–3.0% of EBIT) is allocated back to Mainland China as Adjusted Covered Taxes. On our modeling assumptions, estimated Base (**15.2% GloBE ETR**) and Bull (**16.0% GloBE ETR**) clear 15.0% naturally—and Bear is conservatively floored at **15.0% GloBE ETR (12.8% EIT + 2.2% WHT)** in 2029–31—with **zero reliance on un-enacted safe harbours**.
 - **Hainan Acquisition Note (`Fumin Insurance Brokerage`, ¥51.6M, Jan 2026):** Not modeled as a tax shelter (Hainan's 15% corporate rate matches Beijing HNTE and sits inside the breakeven VIE); valued qualitatively as national brokerage license redundancy and Boao Lecheng innovative-drug optionality.
 
 ### Liquid Cash Balance Sheet (Unaudited Q2 2026) & US Insurtech Comparison
@@ -131,7 +131,7 @@ Its AI stack operates **5,100+ models analyzing 5,900+ behavioral labels** (Q2 2
 
 ---
 
-## Part 3: China's 2026 Regulatory Landscape (39 Official Articles + 10 Press-Reported Draft Themes + 8 Press-Reported Enforcement Examples)
+## Part 3: China's 2026 Regulatory Landscape (39 Official Articles + 9 Press-Reported Draft Themes + 1 Related Fee-Rule Watch Item + 8 Press-Reported Enforcement Examples)
 
 ### Evidence Hierarchy (Distinguishing Official Law From Press-Reported Non-Public Drafts)
 - **Layer 1 — Official Final Rule ([gov.cn](https://www.gov.cn/zhengce/zhengceku/202604/content_7066927.htm)):** 8-Ministry Online Marketing Measures (39 official articles, published Apr 21, effective Sept 30, 2026). Bans unlicensed entities, KOLs, MCNs, and fake financial-ed courses; mandates transparent pricing (Art. 10) and distinct brand handoffs (Art. 24).
@@ -253,7 +253,8 @@ Its AI stack operates **5,100+ models analyzing 5,900+ behavioral labels** (Q2 2
 - **Zero Starting Cash ($0.0M):** Base = **$83.50 (+55.3% IRR)**.
 - **+1.5%/yr Unmodeled Gross Dilution Stress (51.17M ending ADSs):** Base = **$85.09 (+55.5% IRR)**.
 - **Catastrophe Offshore Recovery Sensitivity (50% / 75% / 100%):** 4-State Wtd-CF IRR = **+54.3% / +54.4% / +54.4%**.
-- **Base Probability ±10% Sensitivity:** **+51.9% / +56.6%** Wtd-CF IRR | **Gain-to-Loss Asymmetry:** **75.7x**.
+- **Flat 15% Tax Sensitivity (No R&D Super-Deduction):** Base = **$89.37** (R&D super-deduction estimate adds only **+$2.31/ADS**).
+- **Base Probability ±10% Sensitivity:** **+51.9% / +56.6%** Wtd-CF IRR | **Prob.-Weighted Gain-to-Loss Asymmetry:** **75.7x** (defined as probability-weighted expected gain `E[gain]` ÷ probability-weighted expected loss `E[loss]`; raw Bull-vs-Catastrophe payoff ratio is **17.4x**).
 
 ### Institutional Disclosures (FY2025 Form 20-F)
 - **PFIC Status:** Because cash & investments exceed 50% of assets, Yuanbao believes it was a PFIC for U.S. federal tax purposes in 2025; U.S. taxable investors should consult a tax advisor regarding QEF/mark-to-market elections.
