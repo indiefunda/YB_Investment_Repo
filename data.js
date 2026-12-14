@@ -319,7 +319,7 @@ window.YB_DATA = {
       id: "Art. 10", layer: "sep30", layerName: "Sept 30 8-Ministry Measures", status: "Effective Sept 30, 2026",
       impact: "neg", impactLabel: "Negative (Med-High — Key Art.)",
       rule: "Ban on Misleading Claims, 'Zero-Risk' Phrases & Selective First-Installment Pricing",
-      summary: "Explicitly outlaws advertising only the discounted first-month installment (e.g., 'RMB 1/month') without equally prominent full-price disclosure.",
+      summary: "Prohibits misleading claims, 'low-risk/zero-cost' inducements, exaggerating insurance benefits, and one-sided promotion of first-period fee discounts to induce consumption.",
       ybDetail: "The #1 direct headwind inside the Sept 30 Measures. Short-term medical insurance across China historically leaned on low first-month hooks; removing them reduces top-of-funnel conversion industry-wide starting Q4 2026.",
       players: ["Yuanbao (Med-High)", "Waterdrop (High)", "AntSure/WeSure (Med-High)", "Huize (Low)"]
     },
@@ -367,7 +367,7 @@ window.YB_DATA = {
       id: "Art. 16", layer: "sep30", layerName: "Sept 30 8-Ministry Measures", status: "Effective Sept 30, 2026",
       impact: "pos", impactLabel: "Positive (High — Major Tailwind)",
       rule: "Livestreams, Short Videos & Social Accounts Must Use Licensed Institutional Staff",
-      summary: "Outlaws unlicensed influencers, celebrities, and MCNs from marketing financial/insurance products on Douyin, Kuaishou, WeChat Video, and Xiaohongshu.",
+      summary: "Requires financial marketing via public accounts, livestreams, and short videos to run on an institution's own or authorized platform account using qualified, authorized institutional employees—blocking unlicensed KOLs and MCNs.",
       ybDetail: "Huge relative win for Yuanbao. Management confirmed YB does not rely on external celebrity/KOL IP—purging unlicensed MCNs removes aggressive competitors from short-video feeds.",
       players: ["KOLs & MCNs (Existential)", "Yuanbao (High Positive)", "Licensed Brokers (Positive)"]
     },
@@ -440,7 +440,7 @@ window.YB_DATA = {
       impact: "pos", impactLabel: "Positive (Medium)",
       rule: "Platforms Must Verify Advertiser Licenses & Police Content",
       summary: "Makes Douyin, Tencent, and Baidu legally responsible for verifying financial advertisers' licenses and purging violators.",
-      ybDetail: "Major platforms purged 45,000+ non-compliant financial marketing posts in Q3 2026 alone—clearing auction clutter for licensed buyers like Yuanbao.",
+      ybDetail: "Douyin alone purged 45,000+ non-compliant financial posts and 1,000+ accounts in Q3 2026 (announced Sept 16 ahead of the rule)—clearing auction clutter for licensed buyers like Yuanbao.",
       players: ["Yuanbao (Positive)", "Unlicensed Advertisers (Purged)"]
     },
     {
@@ -470,8 +470,8 @@ window.YB_DATA = {
     {
       id: "Arts. 32–35", layer: "sep30", layerName: "Sept 30 8-Ministry Measures", status: "Effective Sept 30, 2026",
       impact: "mix", impactLabel: "Neutral (Higher Stakes)",
-      rule: "Escalated Penalties: Warnings, Rectification Orders, Fines, App Shutdowns & Criminal Referral",
-      summary: "Empowers regulators to fine institutions, suspend apps/mini-programs, revoke licenses, or refer severe cases for prosecution.",
+      rule: "Escalated Penalties: Warnings, Regulatory Talks, Rectification Orders, Administrative Penalties & Criminal Referral",
+      summary: "Empowers financial, market, cyberspace, and telecom regulators to issue warnings, hold regulatory talks, order rectification, impose administrative penalties under applicable law, or refer severe cases for criminal prosecution.",
       ybDetail: "Deters reckless competitors (AntSure received a statutory RMB 300k [~$45k] regulatory fine plus RMB 70k personal fine from Zhejiang NFRA on June 3, 2026), while raising the cost of any internal compliance mistake at Yuanbao.",
       players: ["All Market Participants (Higher Stakes)"]
     },
