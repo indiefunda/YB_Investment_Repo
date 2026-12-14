@@ -521,6 +521,9 @@ table.compact-table { font-size: 0.78rem; }
 table.compact-table th { padding: 0.56rem 0.48rem; font-size: 0.67rem; }
 table.compact-table td { padding: 0.56rem 0.48rem; }
 table.compact-table th.num, table.compact-table td.num { font-size: 0.76rem; }
+.matrix-pair { grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr); }
+table.matrix-table th, table.matrix-table td { padding: 0.52rem 0.42rem; }
+table.matrix-table th.num { white-space: normal; }
 
 /* Badges */
 .badge {
@@ -1102,7 +1105,7 @@ footer.site-footer p { margin: 0 0 0.75rem; line-height: 1.62; }
   .scenario-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .people-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .four-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .sandbox-layout { grid-template-columns: minmax(0, 1fr); }
+  .sandbox-layout, .matrix-pair { grid-template-columns: minmax(0, 1fr); }
   .sm-track { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {
