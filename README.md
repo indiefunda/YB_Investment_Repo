@@ -1,14 +1,24 @@
 # Yuanbao Inc. (NASDAQ: YB) — 2031 Investment Research & Valuation Dossier
 
 **Created by:** Achilles  
-**Live Website:** https://yuanbao-yb-2031-investment.netlify.app
+**Canonical Live Site (GitHub Pages):** https://indiefunda.github.io/YB_Investment_Repo/  
+**Secondary Mirror (Netlify):** https://yuanbao-yb-2031-investment.netlify.app/
 
 Independent fundamental equity research website and downloadable reviewer dossier for **Yuanbao Inc. (NASDAQ: YB)**, featuring:
 
-- Full business overview, financials (FY2023–Q2 2026), S&M operating leverage, and balance-sheet cash purity vs. US insurtech peers.
-- Interactive 57-clause China 2026 regulatory explorer covering the Sept 30 8-Ministry Online Marketing Measures, NFRA "Ten Don'ts" Draft, and Nov 25 Enforcement Notice.
-- Ground-truth verification (Sina Black Cat consumer complaint captures + competitor earnings comparisons).
-- Interactive 4-state, 5-year (2031) USD cash-flow valuation sandbox and 3×3 operations-vs-sentiment sensitivity matrix.
-- Synchronized complete Markdown dossier ([`yuanbao-yb-2031-complete-dossier.md`](./yuanbao-yb-2031-complete-dossier.md)).
+- Full business overview, financials (FY2023–FY2025 audited 20-F & Q1–Q2 2026 unaudited 6-K), S&M operating leverage, customer concentration, and balance-sheet liquidity & SBC discipline vs. US insurtech peers.
+- Enacted-law corporate tax architecture incorporating China's permanent **100% R&D super-deduction** (MOF/STA Ann. `[2023]` No. 7) and **OECD GloBE Art. 4.3.2(e)** compatibility with Hong Kong's enacted Pillar Two IIR.
+- Interactive 50-entry China 2026 regulatory landscape explorer explicitly separating official published law (39 articles of the Sept 30 8-Ministry Measures on `gov.cn` + active P&C decrees `金发〔2025〕36号` / `68号`) from press-reported non-public drafts (NFRA "Ten Don'ts" consultation themes & Nov 2026 internal circular) with direct source links on every entry.
+- Illustrative 30-day Sina Black Cat consumer snapshot + competitor earnings comparisons (Waterdrop, Huize, AntSure/WeSure, ZhongAn).
+- Interactive 4-state, 5-year (2031) USD cash-flow valuation sandbox (with true `0.0x` no-re-rating slider support) and a 4×3 exit-multiple sensitivity matrix including a `1.0x` no-re-rating column, return decomposition, and strict-cash / dilution / catastrophe recovery stress checks.
+- Synchronized complete Markdown dossier ([`yuanbao-yb-2031-complete-dossier.md`](./yuanbao-yb-2031-complete-dossier.md)) and automated Node verification suite ([`review/verify_site.mjs`](./review/verify_site.mjs)).
+
+## Reproducible Verification
+
+Run the automated valuation & data integrity test suite locally:
+
+```bash
+node review/verify_site.mjs
+```
 
 > **Disclaimer:** Created strictly for informational and educational purposes. Not financial, investment, legal, or tax advice.

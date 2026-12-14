@@ -1,8 +1,8 @@
 /* ==========================================================================
    YUANBAO (NASDAQ: YB) — Structured Dataset
-   - All 57 Regulatory Rules (39 Sept 30 Articles + 10 NFRA Draft + 8 Nov 25 Notice)
-   - Audited Quarterly Series (Q1 2024 – Q2 2026) from SEC 20-F & 6-K filings
-   - Audited Protocol V6 Constants (Valuation Date: 2026-12-11, FX 6.6809)
+   - 50 Regulatory Entries (39 Official Sept 30 Articles + 10 Press-Reported Draft Themes + 8 Press-Reported Internal Enforcement Patterns)
+   - Quarterly Series (FY2023–25 Audited 20-F; Q1–Q2 2026 Unaudited 6-K)
+   - 2031 Valuation Constants (Valuation Date: 2026-12-11, CFETS Ref FX 6.6809)
    ========================================================================== */
 
 window.YB_DATA = {
@@ -17,11 +17,32 @@ window.YB_DATA = {
     y0EbitUsd: 265.86837052,
     y0NopatUsd: 225.98811494,
     startingExcessCashUsd: 608.67727402,
+    strictLiquidationCashUsd: 439.3,
     offshoreCashTcatUsd: 71.55323385,
     salesToCap: 40.0,
     netIntYield: 0.015,
     corpDivWht: 0.10,
-    adrFee: 0.05
+    adrFee: 0.05,
+    catDiv1: 1.07439,
+    catDiv2: 1.08361
+  },
+
+  layerSources: {
+    sep30: {
+      sourceType: "Official Final Law",
+      sourceLabel: "PBOC/NFRA et al. Ann. [2026] No. 9 (gov.cn)",
+      sourceUrl: "https://www.gov.cn/zhengce/zhengceku/202604/content_7066927.htm"
+    },
+    ten: {
+      sourceType: "Press-Reported Non-Public Draft",
+      sourceLabel: "21st Century Business Herald (Sept 24, 2026)",
+      sourceUrl: "https://www.21jingji.com/article/20260924/herald/789dc9b93fe030634cd47c1e95a79198.html"
+    },
+    nov25: {
+      sourceType: "Press-Reported Internal Circular",
+      sourceLabel: "Shanghai Securities News (Nov 26, 2026)",
+      sourceUrl: "https://www.cnstock.com/commonDetail/834305"
+    }
   },
 
   quarters: [
@@ -40,177 +61,183 @@ window.YB_DATA = {
   presets: {
     bear: {
       label: "Bear (Slower Growth & Margin Trim)",
-      cagr: 5.0, ebit: 24.0, tax: 15.0, cashCredit: 60, exitMult: 6.5, payout: 25, buyback: 3.0, catProb: 12,
+      cagr: 5.0, ebit: 24.0, tax: 12.8, cashCredit: 60, exitMult: 6.5, payout: 25, buyback: 3.0, catProb: 12,
       gs: [0.07, 0.06, 0.05, 0.04, 0.03],
       ebits: [0.285, 0.27, 0.255, 0.245, 0.24],
+      taxes: [0.119, 0.118, 0.128, 0.128, 0.128],
       gTerm: 0.025,
-      note: "Bear Case (23% probability): Revenue slows to 5.0% CAGR and EBIT margin trims ~9 pts to 24.0% on regulatory/CAC friction; 6.5x EV/NOPAT."
+      note: "Bear Case (23% weight): Revenue slows to 5.0% CAGR, EBIT trims ~9 pts to 24.0%, effective EIT 11.9%→12.8% (15% HNTE minus 80%-qualifying R&D super-deduction, floored at 12.8% in 2029–31 so +2.2% PRC WHT meets Pillar Two's 15% floor); 6.5x EV/NOPAT."
     },
     base: {
       label: "Base (Steady Compounder)",
-      cagr: 11.8, ebit: 30.0, tax: 15.0, cashCredit: 60, exitMult: 9.0, payout: 30, buyback: 7.1, catProb: 12,
+      cagr: 11.8, ebit: 30.0, tax: 12.6, cashCredit: 60, exitMult: 9.0, payout: 30, buyback: 7.1, catProb: 12,
       gs: [0.16, 0.13, 0.11, 0.10, 0.09],
       ebits: [0.315, 0.31, 0.305, 0.30, 0.30],
+      taxes: [0.122, 0.123, 0.124, 0.125, 0.126],
       gTerm: 0.035,
-      note: "Base Case (45% probability): Decaying 11.8% CAGR; AI & fixed-cost leverage offset modest fee friction to hold ~30.0% EBIT margin (matching FY25's 30.6%); 9.0x EV/NOPAT (~23% discount to EverQuote)."
+      note: "Base Case (45% weight): Decaying 11.8% CAGR; 30.0% EBIT margin (matching FY25's 30.6%); effective EIT 12.2%→12.6% (15% HNTE minus conservative 80%-qualifying R&D super-deduction; +2.6% PRC WHT clears Pillar Two's 15% floor under GloBE Art. 4.3.2(e)); 9.0x EV/NOPAT."
     },
     bull: {
       label: "Bull (Shakeout Winner)",
-      cagr: 16.9, ebit: 33.0, tax: 15.0, cashCredit: 60, exitMult: 12.0, payout: 35, buyback: 7.1, catProb: 12,
+      cagr: 16.9, ebit: 33.0, tax: 13.0, cashCredit: 60, exitMult: 12.0, payout: 35, buyback: 7.1, catProb: 12,
       gs: [0.22, 0.20, 0.17, 0.14, 0.12],
       ebits: [0.33, 0.33, 0.33, 0.33, 0.33],
+      taxes: [0.124, 0.125, 0.127, 0.129, 0.130],
       gTerm: 0.045,
-      note: "Bull Case (20% probability): Captures market share as unlicensed rivals exit, AI post-sale scales, EBIT margin holds 33.0% (current 1H26 level), valued at 12.0x EV/NOPAT."
+      note: "Bull Case (20% weight): Captures share as unlicensed rivals exit, 33.0% EBIT margin, effective EIT 12.4%→13.0% (15% HNTE minus R&D super-deduction; +3.0% WHT = 16.0% GloBE ETR); 12.0x EV/NOPAT."
     }
   },
 
-  /* All 57 regulatory clauses across all 3 layers */
+  /* 50 entries: 39 Official Sept 30 Articles + 10 Press-Reported Draft Themes + 8 Press-Reported Internal Enforcement Patterns */
   regulations: [
-    /* === LAYER 2: NFRA "TEN DON'TS" DRAFT (10 Items) — Listed first when sorting by impact === */
+    /* === LAYER 2: PRESS-REPORTED NON-PUBLIC CONSULTATION DRAFT ("Ten Don'ts" Themes — No Official Numbered Text Published) === */
     {
-      id: "Ten Don'ts #10", layer: "ten", layerName: "NFRA 'Ten Don'ts' (Draft)", status: "Draft (Builds on P&C non-motor 金发〔2025〕36号)",
+      id: "Press Analysis: Tech Fees", layer: "ten", layerName: "Press-Reported Draft / Bao Xing He Yi", status: "Press Analysis & Active P&C Rules (金发〔2025〕36号 / 金办发〔2026〕68号)",
+      sourceType: "Press Analysis + Official P&C Decrees",
+      sourceUrl: "https://www.nfra.gov.cn/cn/view/pages/governmentDetail.html?docId=1228568&itemId=861&generaltype=1",
+      sourceLabel: "NFRA 金发〔2025〕36号 (nfra.gov.cn)",
       impact: "high", impactLabel: "Key Watch Item",
-      rule: "No Using 'Technical Service Fees' to Bypass Commission Caps or Inflate Intermediary Bargaining Power",
-      summary: "Targets sham 'technical service fees' used solely to circumvent commission caps—building on NFRA's P&C non-motor Bao Xing He Yi decrees (金发〔2025〕36号, effective Nov 1, 2025; 金办发〔2026〕68号, Aug 2026, with phased product re-filing through Dec 31, 2026) amid 1H26 industry median short-term health loss ratios of ~36–39%.",
-      ybDetail: "Yuanbao's #1 company-specific watch item for 2027 (57.4% of FY25 revenue came from carrier-paid Marketing & Analytics System Services). Because P&C insurers underwrite a large share of China's short-term medical plans, Yuanbao's 30%+ growth across three quarters under active 36号 rules shows encouraging early resilience—not final proof of immunity if draft Item #10 tightens internet-insurance fee splits or pushes more carrier spend into lower-margin Advertising Services.",
+      rule: "Channel Fee Consistency ('Bao Xing He Yi') & Scrutiny of Carrier-Paid Technical Service Fees",
+      summary: "Note on sourcing: The consultation draft text of the 'Ten Don'ts' (十不得) is non-public, and no public press report confirms a verbatim numbered clause banning technical service fees. Rather, financial-press commentary links channel-management rules to NFRA's official P&C non-motor fee-consistency decrees (金发〔2025〕36号, Nov 2025; 金办发〔2026〕68号, Aug 2026, phased through Dec 31, 2026) amid 1H26 industry median short-term health loss ratios of ~36–39%.",
+      ybDetail: "Author assessment: Yuanbao's #1 company-specific 2027 watch item (57.4% of FY25 revenue came from carrier-paid Marketing & Analytics System Services). Because P&C insurers underwrite a large share of China's short-term medical plans, Yuanbao's 30%+ growth across three quarters under active 36号 rules shows encouraging early resilience—not final proof of immunity if future internet-insurance fee rules compress take-rates or shift spend into lower-margin Advertising Services.",
       players: ["Yuanbao (#1 Watch / Early Resilience)", "Waterdrop (High Exposure — 41% of Ins. Rev / 37% Total)", "AntSure/WeSure (Low)", "Huize (Low)"]
     },
     {
-      id: "Ten Don'ts #8", layer: "ten", layerName: "NFRA 'Ten Don'ts' (Draft)", status: "Draft (Industry testing tighter prompts)",
+      id: "Draft Theme: Auto-Debits", layer: "ten", layerName: "Reported 'Ten Don'ts' Draft (Non-Public)", status: "Press-Reported Consultation Draft (Sept 2026)",
       impact: "high", impactLabel: "Industry Friction",
-      rule: "No Unaware / Password-Free Auto-Deductions or Silent Auto-Renewals",
-      summary: "Bans recurring deductions without explicit informed authorization and bans silent policy renewals without affirmative consumer consent. Platform wallet authorization cannot substitute for insurance debit consent.",
-      ybDetail: "Creates moderate renewal friction across all monthly-pay short-term medical distributors (including Yuanbao, Waterdrop, AntSure, and WeSure). Reported WeChat Pay pre-debit reminder tests affect the entire short-term medical industry evenly.",
+      rule: "Restricting Unaware / Password-Free Auto-Deductions & Silent Auto-Renewals",
+      summary: "Press reports on the non-public consultation draft highlight bans on recurring deductions without explicit informed authorization and silent policy renewals without affirmative consumer consent, separating wallet authorization from insurance debit consent.",
+      ybDetail: "Author assessment: Creates moderate renewal friction across all monthly-pay short-term medical distributors (Yuanbao, Waterdrop, AntSure, WeSure). WeChat Pay's documented pre-debit notification flow affects the short-term medical industry evenly.",
       players: ["Yuanbao (Moderate)", "Waterdrop (High)", "AntSure/WeSure (Moderate-High)", "Huize (Insulated — Long-Term)"]
     },
     {
-      id: "Ten Don'ts #7", layer: "ten", layerName: "NFRA 'Ten Don'ts' (Draft)", status: "Draft (Reinforces Art. 10 & Nov 25)",
+      id: "Draft Theme: Checkout Pricing", layer: "ten", layerName: "Reported 'Ten Don'ts' Draft (Non-Public)", status: "Press-Reported Draft (Reinforces Official Art. 10)",
       impact: "neg", impactLabel: "Moderate Headwind",
-      rule: "No Hiding Actual Recurring Deduction Amounts at Checkout",
-      summary: "Mandates crystal-clear upfront disclosure of full recurring payment schedules at checkout, eliminating 'RMB 1 first month, RMB 100+ after' payment surprises.",
-      ybDetail: "Modestly lowers impulse conversion on monthly-installment policies across the industry, though higher-intent buyers renew better. Yuanbao upgraded its checkout confirmation flow in 2026—helping bring Black Cat complaints down to just 2 in 30 days.",
+      rule: "Prohibiting Hidden Recurring Deduction Amounts at Checkout",
+      summary: "Reported draft theme reinforcing official Art. 10: mandates upfront disclosure of full recurring payment schedules at checkout, eliminating 'RMB 1 first month, RMB 100+ after' payment surprises.",
+      ybDetail: "Author assessment: Modestly lowers impulse conversion on monthly-installment policies across the industry, though higher-intent buyers renew better. Yuanbao upgraded its checkout confirmation flow in 2026 with mandatory 10-second reading timers.",
       players: ["Yuanbao (Moderate)", "Waterdrop (High — Haike Bao)", "AntSure/WeSure (Moderate)", "Huize (Low)"]
     },
     {
-      id: "Ten Don'ts #4", layer: "ten", layerName: "NFRA 'Ten Don'ts' (Draft)", status: "Draft (Reinforces Nov 25 Notice)",
+      id: "Draft Theme: Easy Cancellation", layer: "ten", layerName: "Reported 'Ten Don'ts' Draft (Non-Public)", status: "Press-Reported Consultation Draft (Sept 2026)",
       impact: "neg", impactLabel: "Manageable Headwind",
-      rule: "No Obfuscated Surrender/Cancellation Paths or Buried Auto-Debit Terms",
-      summary: "Bans hiding cancellation buttons in deep app menus or burying auto-debit terms in fine print; requires straightforward cancellation.",
-      ybDetail: "Cleaner cancellation flows slightly increase early opt-outs across short-term medical platforms, while building healthier long-term customer trust. Yuanbao's ~30% net margin absorbs this far more comfortably than peers at 10% margins.",
+      rule: "Prohibiting Obfuscated Surrender/Cancellation Paths & Buried Auto-Debit Terms",
+      summary: "Press coverage reports draft restrictions against hiding cancellation buttons in deep app menus or burying auto-debit terms in fine print, requiring straightforward policy surrender paths.",
+      ybDetail: "Author assessment: Cleaner cancellation flows slightly increase early opt-outs across short-term medical platforms while improving consumer trust. Yuanbao's ~30% net margin absorbs this far more comfortably than peers at ~10% margins.",
       players: ["Yuanbao (Manageable)", "Waterdrop (Higher Impact)", "AntSure/WeSure (Manageable)", "Huize (Low)"]
     },
     {
-      id: "Ten Don'ts #6", layer: "ten", layerName: "NFRA 'Ten Don'ts' (Draft)", status: "Draft (Sept 2026)",
+      id: "Draft Theme: Fake Upgrades", layer: "ten", layerName: "Reported 'Ten Don'ts' Draft (Non-Public)", status: "Press-Reported Consultation Draft (Sept 2026)",
       impact: "neg", impactLabel: "Negative (Medium)",
-      rule: "No Disguised Price Hikes via Fake 'Product Upgrades'",
-      summary: "Prohibits marketing routine repricing or policy switches as 'comprehensive upgrades' to induce existing policyholders into higher-premium plans.",
-      ybDetail: "Constrains a common industry renewal/upsell lever for short-term medical books. Hits Yuanbao, Waterdrop, AntSure, and WeSure equally; requires genuine benefit expansion (e.g., innovative drug/rehab riders) to justify higher pricing.",
+      rule: "Restricting Disguised Price Hikes via 'Product Upgrades'",
+      summary: "Reported draft theme prohibiting marketing routine repricing or policy switches as 'comprehensive upgrades' to induce existing policyholders into higher-premium plans.",
+      ybDetail: "Author assessment: Constrains a common industry renewal/upsell lever for short-term medical books. Hits Yuanbao, Waterdrop, AntSure, and WeSure equally; requires genuine benefit expansion (e.g., innovative drug/rehab riders) to justify higher pricing.",
       players: ["Yuanbao (Med)", "Waterdrop (Med)", "AntSure/WeSure (Med)"]
     },
     {
-      id: "Ten Don'ts #5", layer: "ten", layerName: "NFRA 'Ten Don'ts' (Draft)", status: "Draft (Sept 2026)",
+      id: "Draft Theme: Filed Clauses", layer: "ten", layerName: "Reported 'Ten Don'ts' Draft (Non-Public)", status: "Press-Reported Consultation Draft (Sept 2026)",
       impact: "mix", impactLabel: "Neutral / Slight Neg",
-      rule: "No Unapproved/Unfiled Clauses or Rates & No 'Coverage Shrinkage'",
-      summary: "Forbids altering filed insurance terms/rates or designing 'hollowed-out' low-premium, high-deductible products that deny most real claims.",
-      ybDetail: "Yuanbao co-designs customized products (like zero-deductible and no-health-disclosure Complete Guardian) through carrier filing processes. Slows aggressive product-tweaking speed slightly but raises the bar against shady rivals.",
+      rule: "Enforcing Filed Clauses/Rates & Preventing 'Coverage Shrinkage'",
+      summary: "Reported draft theme forbidding unfiled alterations to insurance terms/rates or 'hollowed-out' low-premium, high-deductible products that deny most real claims.",
+      ybDetail: "Author assessment: Yuanbao co-designs customized products (like zero-deductible and no-health-disclosure Complete Guardian) through carrier filing processes. Slows aggressive product-tweaking speed slightly but raises the bar against shady rivals.",
       players: ["Yuanbao (Low-Med)", "Waterdrop (Low-Med)", "Small Carriers (High)"]
     },
     {
-      id: "Ten Don'ts #9", layer: "ten", layerName: "NFRA 'Ten Don'ts' (Draft)", status: "Draft (Reinforces Art. 5 & 20)",
+      id: "Draft Theme: Channel Boundaries", layer: "ten", layerName: "Reported 'Ten Don'ts' Draft (Non-Public)", status: "Press-Reported Draft (Reinforces Official Arts. 5 & 20)",
       impact: "pos", impactLabel: "Slight Positive (Mixed)",
-      rule: "No Unlicensed Marketing, Core-Sales Overreach, or Multi-Layer Subcontracting",
-      summary: "Bans outsourcing sales to unlicensed entities, letting tech platforms cross into core underwriting/sales, or multi-tier channel subcontracting.",
-      ybDetail: "Eliminates layered grey-market sub-brokers competing for the same traffic; requires Yuanbao to keep its external media-buying contracts strictly single-tier and compliant.",
+      rule: "Restricting Unlicensed Marketing, Core-Sales Overreach & Multi-Layer Subcontracting",
+      summary: "Reported draft theme aligning with official Arts. 5 & 20: bans outsourcing sales to unlicensed entities, letting tech platforms cross into core underwriting/sales, or multi-tier channel subcontracting.",
+      ybDetail: "Author assessment: Eliminates layered grey-market sub-brokers competing for the same traffic; requires Yuanbao to keep its external media-buying contracts strictly single-tier and compliant.",
       players: ["Yuanbao (Slight Pos)", "Sub-Brokers (Existential)", "Unlicensed Platforms (Existential)"]
     },
     {
-      id: "Ten Don'ts #3", layer: "ten", layerName: "NFRA 'Ten Don'ts' (Draft)", status: "Draft (Already curbing industry)",
+      id: "Draft Theme: Free-Gift Bait", layer: "ten", layerName: "Reported 'Ten Don'ts' Draft (Non-Public)", status: "Press-Reported Consultation Draft (Sept 2026)",
       impact: "mix", impactLabel: "Neutral / Slight Neg",
-      rule: "No Improper Free-Gift Insurance Bait ('Free Gift -> Paid Upgrade')",
-      summary: "Bans using complimentary starter policies (免费赠险) as bait to capture identity/payment authorization and convert users into paid monthly plans.",
-      ybDetail: "Hits AntSure, WeSure, Waterdrop, and gift-heavy lead funnels harder than Yuanbao's paid-feed model; affects Yuanbao only on starter-gift campaigns.",
+      rule: "Curbing Free-Gift Insurance Bait ('Free Gift -> Paid Upgrade')",
+      summary: "Reported draft theme curbing the use of complimentary starter policies (免费赠险) as bait to capture identity/payment authorization and convert users into paid monthly plans.",
+      ybDetail: "Author assessment: Hits AntSure, WeSure, Waterdrop, and gift-heavy lead funnels harder than Yuanbao's paid-feed model; affects Yuanbao only on starter-gift campaigns.",
       players: ["AntSure/WeSure (High)", "Waterdrop (High)", "Yuanbao (Low)"]
     },
     {
-      id: "Ten Don'ts #2", layer: "ten", layerName: "NFRA 'Ten Don'ts' (Draft)", status: "Draft (Reinforces Nov 25 Notice)",
+      id: "Draft Theme: Offline QR Ambush", layer: "ten", layerName: "Reported 'Ten Don'ts' Draft (Non-Public)", status: "Press-Reported Consultation Draft (Sept 2026)",
       impact: "pos", impactLabel: "Positive (Share Gain)",
-      rule: "No Unrelated Offline QR-Scan Traffic Hijacking",
-      summary: "Outlaws embedding insurance pop-ups into shared bikes, parcel lockers, parking payments, power banks, or vending machines.",
-      ybDetail: "Clear competitive win for Yuanbao, which relies on digital feed/precision ads rather than offline QR-code ambush traps. Cuts off a major cheap lead source for aggressive scene-based brokers.",
+      rule: "Curbing Unrelated Offline QR-Scan Traffic Hijacking",
+      summary: "Press reports highlight draft bans on embedding insurance pop-ups into shared bikes, parcel lockers, parking payments, power banks, or vending machines.",
+      ybDetail: "Author assessment: Clear competitive win for Yuanbao, which relies on digital feed/precision ads rather than offline QR-code ambush traps. Cuts off a major cheap lead source for aggressive scene-based brokers.",
       players: ["Scene Pop-Up Brokers (Existential)", "Yuanbao (Positive)", "Waterdrop (Mixed)"]
     },
     {
-      id: "Ten Don'ts #1", layer: "ten", layerName: "NFRA 'Ten Don'ts' (Draft)", status: "Draft (Reinforces Art. 14)",
+      id: "Draft Theme: Pop-Up Hijacking", layer: "ten", layerName: "Reported 'Ten Don'ts' Draft (Non-Public)", status: "Press-Reported Draft (Reinforces Official Art. 14)",
       impact: "pos", impactLabel: "Neutral / Slight Pos",
-      rule: "No App-Launch, Splash-Screen, or Quick-App Pop-Up Hijacking",
-      summary: "Bans confusing normal phone/app use with insurance ads, splash-screen hijacking, or system-level 'Quick App' (快应用) ambush pop-ups.",
-      ybDetail: "Wipes out the lowest-quality pop-up ad networks. Yuanbao must ensure third-party ad networks strip out any hijacking inventory, while benefitting from cleaner ad auctions.",
+      rule: "Banning App-Launch, Splash-Screen & Quick-App Pop-Up Hijacking",
+      summary: "Reported draft theme reinforcing official Art. 14: bans confusing normal phone/app use with insurance ads, splash-screen hijacking, or system-level 'Quick App' (快应用) ambush pop-ups.",
+      ybDetail: "Author assessment: Wipes out the lowest-quality pop-up ad networks. Yuanbao must ensure third-party ad networks strip out any hijacking inventory, while benefitting from cleaner ad auctions.",
       players: ["Pop-Up Networks (Existential)", "Yuanbao (Neutral-Pos)", "Waterdrop (Mixed)"]
     },
 
-    /* === LAYER 3: NOV 25, 2026 NFRA FORMAL ENFORCEMENT NOTICE (8 Practices) === */
+    /* === LAYER 3: PRESS-REPORTED INTERNAL NFRA CIRCULAR (8 Reported Improper-Sales Examples — Not Published on nfra.gov.cn) === */
     {
-      id: "Nov 25 Notice #1", layer: "nov25", layerName: "NFRA Nov 25 Enforcement Notice", status: "ACTIVE (Issued Nov 25, 2026)",
+      id: "Reported Case #1", layer: "nov25", layerName: "Reported Internal NFRA Circular", status: "Press-Reported Internal Circular (Nov 26, 2026)",
       impact: "neg", impactLabel: "Negative (Reputation/Audit)",
       rule: "Misleading Elderly Consumers by Exploiting Lower Digital Literacy",
-      summary: "Orders immediate self-inspection and rectification against sales flows that confuse senior citizens into unintended recurring insurance policies.",
-      ybDetail: "While Yuanbao's Black Cat 30-day complaints dropped to just 2 (after 2026 confirmation upgrades), media coverage in 2026 specifically flagged elderly auto-debit cases industry-wide. Expect stricter age-gated confirmation friction.",
+      summary: "Per Shanghai Securities News / NBD (Nov 26, 2026), an internal NFRA circular (《关于保险不当销售有关问题的通报》, not published on nfra.gov.cn) flagged sales flows confusing senior citizens into unintended recurring insurance policies.",
+      ybDetail: "Author assessment: Media coverage in 2026 specifically flagged elderly auto-debit cases industry-wide (including an Aug 2026 The Paper story on Yuanbao's older 2025 flow, which Yuanbao refunded and upgraded with mandatory 10-second timers). Expect stricter age-gated confirmation friction.",
       players: ["Yuanbao (Watch)", "Waterdrop (High)", "All Online Brokers (Med-High)"]
     },
     {
-      id: "Nov 25 Notice #4", layer: "nov25", layerName: "NFRA Nov 25 Enforcement Notice", status: "ACTIVE (Issued Nov 25, 2026)",
+      id: "Reported Case #4", layer: "nov25", layerName: "Reported Internal NFRA Circular", status: "Press-Reported Internal Circular (Nov 26, 2026)",
       impact: "neg", impactLabel: "Negative (Med-High)",
       rule: "Low-Price Inducement ('Only a Few RMB/Month' / 'RMB 0.1–1 First Month')",
-      summary: "Formally flags low-price promotional bait as an improper sales practice requiring mandatory rectification and internal accountability.",
-      ybDetail: "Turns Art. 10 into active NFRA inspection enforcement right in Q4 2026. Chinese financial media in Dec 2026 highlighted Waterdrop's subsidiary Haike Bao over RMB 0.1 -> RMB 89.25 billing; Yuanbao faces the same industry-wide ad-copy constraint.",
+      summary: "Press-reported internal circular flags low-price promotional teaser hooks as an improper sales practice requiring internal self-inspection and rectification.",
+      ybDetail: "Author assessment: Reinforces official Art. 10 in Q4 2026. Chinese financial media in Dec 2026 highlighted Waterdrop's subsidiary Haike Bao over RMB 0.1 -> RMB 89.25 billing; Yuanbao faces the same industry-wide ad-copy constraint.",
       players: ["Waterdrop/Haike Bao (High)", "Yuanbao (Med-High)", "AntSure/ZhongAn (Med-High)"]
     },
     {
-      id: "Nov 25 Notice #5", layer: "nov25", layerName: "NFRA Nov 25 Enforcement Notice", status: "ACTIVE (Issued Nov 25, 2026)",
+      id: "Reported Case #5", layer: "nov25", layerName: "Reported Internal NFRA Circular", status: "Press-Reported Internal Circular (Nov 26, 2026)",
       impact: "high", impactLabel: "High Risk (Checkout Friction)",
       rule: "Embedding Hidden Auto-Deductions & Default Auto-Renewals in Consumer Scenarios",
-      summary: "The notice's heaviest section: cracks down on insurance tucked into shopping, ticketing, short videos, livestreams, and lending with default-checked auto-renewal, password-free debit, or hidden cancel keys.",
-      ybDetail: "Paired with industry reports of WeChat Pay testing two-step pre-debit notification reminders, this incrementally raises opt-outs on 'passive' monthly installments across all short-term medical sellers.",
+      summary: "Press accounts highlight enforcement focus on insurance tucked into shopping, ticketing, short videos, livestreams, and lending with default-checked auto-renewal, password-free debit, or hidden cancel keys.",
+      ybDetail: "Author assessment: Paired with WeChat Pay's documented two-step pre-debit notification flow, this incrementally raises opt-outs on 'passive' monthly installments across all short-term medical sellers.",
       players: ["AntSure/WeSure (High)", "Waterdrop (High)", "Yuanbao (Med-High)", "Huize (Low)"]
     },
     {
-      id: "Nov 25 Notice #6", layer: "nov25", layerName: "NFRA Nov 25 Enforcement Notice", status: "ACTIVE (Issued Nov 25, 2026)",
+      id: "Reported Case #6", layer: "nov25", layerName: "Reported Internal NFRA Circular", status: "Press-Reported Internal Circular (Nov 26, 2026)",
       impact: "neg", impactLabel: "Negative (Medium)",
       rule: "'Black-Box' Programmatic Advertising Placement",
-      summary: "Targets opaque third-party ad buying where insurers/brokers lose visibility over ad creatives, landing pages, and traffic sub-sources.",
-      ybDetail: "Directly touches programmatic feed buying (~97% of YB's S&M spend). Because Yuanbao controls its own self-operated landing pages and HQ compliance review, it can comply—at the cost of higher audit overhead and slower creative A/B iteration.",
+      summary: "Press-reported internal circular flags opaque third-party ad buying where insurers/brokers lose visibility over ad creatives, landing pages, and traffic sub-sources.",
+      ybDetail: "Author assessment: Directly touches programmatic feed buying (~97% of YB's S&M spend). Because Yuanbao controls its own self-operated landing pages and HQ compliance review, it can comply—at the cost of higher audit overhead and slower creative A/B iteration.",
       players: ["Yuanbao (Med)", "Waterdrop (Med-High)", "Small Brokers (High)"]
     },
     {
-      id: "Nov 25 Notice #8", layer: "nov25", layerName: "NFRA Nov 25 Enforcement Notice", status: "ACTIVE (Issued Nov 25, 2026)",
+      id: "Reported Case #8", layer: "nov25", layerName: "Reported Internal NFRA Circular", status: "Press-Reported Internal Circular (Nov 26, 2026)",
       impact: "pos", impactLabel: "Positive (Hits Rival Waterdrop)",
-      rule: "Using Serious-Illness Medical Crowdfunding Platforms to Deceive/Induce Policy Purchases",
-      summary: "Explicitly names serious-illness crowdfunding platforms popping up 'RMB 0 insurance' prompts to donors and patients.",
-      ybDetail: "Zero direct exposure for Yuanbao (YB does not run a crowdfunding platform). Directly hits Waterdrop's Shuidichou (which was just featured on CCTV National Radio in Nov 2026 over a donor mistakenly enrolled in 4 policies).",
+      rule: "Using Serious-Illness Medical Crowdfunding Platforms to Induce Policy Purchases",
+      summary: "Press accounts report the internal circular specifically calls out serious-illness crowdfunding platforms popping up 'RMB 0 insurance' prompts to donors and patients.",
+      ybDetail: "Author assessment: Zero direct exposure for Yuanbao (YB does not run a crowdfunding platform). Directly hits Waterdrop's Shuidichou (featured on CCTV National Radio in Nov 2026 over a donor mistakenly enrolled in 4 policies).",
       players: ["Waterdrop / Shuidichou (Severe Hit)", "Qingsong (Med-High)", "Yuanbao (Positive / Insulated)"]
     },
     {
-      id: "Nov 25 Notice #7", layer: "nov25", layerName: "NFRA Nov 25 Enforcement Notice", status: "ACTIVE (Issued Nov 25, 2026)",
+      id: "Reported Case #7", layer: "nov25", layerName: "Reported Internal NFRA Circular", status: "Press-Reported Internal Circular (Nov 26, 2026)",
       impact: "pos", impactLabel: "Slight Positive",
       rule: "Out-of-Control Official Internet Accounts & Unsupervised Social Media Matrixes",
-      summary: "Targets insurers/intermediaries allowing unmonitored sub-accounts or third parties to run misleading campaigns under official-looking names.",
-      ybDetail: "Yuanbao operates centralized self-owned channels and does not rely on external KOL/MCN IP networks, putting it ahead of fragmented brokerages.",
+      summary: "Press-reported internal circular targets insurers/intermediaries allowing unmonitored sub-accounts or third parties to run misleading campaigns under official-looking names.",
+      ybDetail: "Author assessment: Yuanbao operates centralized self-owned channels and does not rely on external KOL/MCN IP networks, putting it ahead of fragmented brokerages.",
       players: ["Yuanbao (Slight Pos)", "MCN-Heavy Brokers (High Risk)"]
     },
     {
-      id: "Nov 25 Notice #3", layer: "nov25", layerName: "NFRA Nov 25 Enforcement Notice", status: "ACTIVE (Issued Nov 25, 2026)",
+      id: "Reported Case #3", layer: "nov25", layerName: "Reported Internal NFRA Circular", status: "Press-Reported Internal Circular (Nov 26, 2026)",
       impact: "mix", impactLabel: "Neutral (Compliance Baseline)",
       rule: "Deliberately Concealing Policy Risks/Exclusions or Exaggerating Coverage",
-      summary: "Mandates prominent disclosure of exclusions, waiting periods, and pre-existing condition rules rather than highlighting 'RMB 6 million coverage' alone.",
-      ybDetail: "Applies across the entire industry. Notably, Yuanbao's shift toward no-health-disclosure products (Complete Guardian) reduces pre-existing-condition dispute risk—though claims loss ratios must be managed closely with carriers.",
+      summary: "Press-reported internal circular reiterates prominent disclosure of exclusions, waiting periods, and pre-existing condition rules rather than highlighting 'RMB 6 million coverage' alone.",
+      ybDetail: "Author assessment: Applies across the entire industry. Yuanbao's shift toward no-health-disclosure products (Complete Guardian) reduces pre-existing-condition dispute risk—though claims loss ratios must be managed closely with carriers.",
       players: ["All Insurers & Brokers (Baseline)"]
     },
     {
-      id: "Nov 25 Notice #2", layer: "nov25", layerName: "NFRA Nov 25 Enforcement Notice", status: "ACTIVE (Issued Nov 25, 2026)",
+      id: "Reported Case #2", layer: "nov25", layerName: "Reported Internal NFRA Circular", status: "Press-Reported Internal Circular (Nov 26, 2026)",
       impact: "mix", impactLabel: "Neutral (Offline Only)",
       rule: "Using Offline 'Customer Appreciation' Seminars to Induce Impulse Buying",
-      summary: "Targets traditional offline agency/bancassurance seminar hard-selling.",
-      ybDetail: "Offline traditional agency issue—zero direct exposure for Yuanbao's 100% digital model.",
+      summary: "Press-reported internal circular flags traditional offline agency/bancassurance seminar hard-selling.",
+      ybDetail: "Author assessment: Offline traditional agency issue—zero direct exposure for Yuanbao's 100% digital model.",
       players: ["Offline Agencies (Med)", "Yuanbao (None)"]
     },
 

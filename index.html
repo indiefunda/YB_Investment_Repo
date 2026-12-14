@@ -5,12 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Yuanbao Inc. (NASDAQ: YB) — Company Deep-Dive, 2026 Regulation &amp; 2031 Fair Value</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter,sans-serif' font-weight='800' font-size='26' fill='%23FFFFFF'%3EYB%3C/text%3E%3C/svg%3E" />
-  <meta name="description" content="An independent, top-down investment research report on Yuanbao Inc. (NASDAQ: YB): introducing the business, management team, financials, S&M operating leverage, fortress balance sheet & FCF quality vs. US peers, customer concentration, China's 2026 regulations article-by-article, Black Cat consumer data, and a 2031 interactive valuation model." />
+  <meta name="description" content="An independent, top-down investment research report on Yuanbao Inc. (NASDAQ: YB): introducing the business, management team, financials, S&M operating leverage, balance-sheet liquidity & FCF quality vs. US peers, customer concentration, China's 2026 regulatory landscape, Black Cat snapshot, and a 2031 interactive valuation model." />
+  <meta property="og:title" content="Yuanbao Inc. (NASDAQ: YB) — Company Deep-Dive, 2026 Regulation & 2031 Fair Value" />
+  <meta property="og:description" content="Independent research by Achilles: $800M+ AI insurance platform at ~2.4x run-rate earnings, gross cash exceeding market cap, China 2026 regulatory explorer, and interactive 2031 valuation model." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://indiefunda.github.io/YB_Investment_Repo/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Yuanbao Inc. (NASDAQ: YB) — 2026 Regulation & 2031 Fair Value" />
+  <meta name="twitter:description" content="Independent research by Achilles covering Yuanbao's financials, China 2026 rules, peers, and interactive 2031 cash-flow model." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" integrity="sha384-JUh163oCRItcbPme8pYnROHQMC6fNKTBWtRG3I3I0erJkzNgL7uxKlNwcrcFKeqF" crossorigin="anonymous" defer></script>
   <script src="data.js" defer></script>
   <script src="app.js" defer></script>
 </head>
@@ -18,7 +25,7 @@
 
   <!-- Reading Progress Bar -->
   <div class="progress-bar-track" aria-hidden="true">
-    <div class="progress-bar-fill" id="progressFill"></div>
+    <div class="progress-bar-fill" id="readingProgress"></div>
   </div>
 
   <!-- Sticky Modern Navigation -->
@@ -33,21 +40,21 @@
         <a href="#intro">Meet Yuanbao</a>
         <a href="#why-cheap">Why So Cheap?</a>
         <a href="#regulation">2026 Rules</a>
-        <a href="#reality">Ground Truth</a>
+        <a href="#reality">Peer Check</a>
         <a href="#valuation">2031 Valuation</a>
         <a href="#watchlist">Dec 17 Watchlist</a>
       </nav>
     </div>
   </header>
 
-  <!-- ==================== HERO: THE "AMAZE ME" INTRO ==================== -->
+  <!-- ==================== HERO SECTION ==================== -->
   <main id="top">
     <header class="hero">
       <div class="prose-wrap">
-        <span class="kicker">Independent Deep-Dive &bull; By Achilles &bull; December 11, 2026</span>
-        <h1>A $800M+ AI Insurance Platform Growing 30%+ at ~2.4x Earnings — With Pure Cash Exceeding Its Market Cap</h1>
+        <span class="kicker">Independent Deep-Dive &bull; By Achilles &bull; Updated December 14, 2026</span>
+        <h1>A $800M+ AI Insurance Platform Growing 30%+ at ~2.4x Earnings — With Gross Cash &amp; Investments Exceeding Its Market Cap</h1>
         <p class="hero-subtitle">
-          Meet <strong>Yuanbao Inc. (NASDAQ: YB)</strong>: a 613-person Chinese insurtech where two-thirds of the staff are R&amp;D engineers, generating <strong>$240M in annualized net profit (~2.4x P/E, ~2.1x forward P/E on just 15% growth)</strong> and <strong>$224M in audited FY25 operating cash flow (2.6x OCF)</strong>. Unlike typical "below-book" value traps loaded with consumer loans or debt, Yuanbao carries <strong>zero consumer/credit loans, zero underwriting claims, zero financial debt, and zero goodwill</strong>—85.8% of its balance sheet is pure unrestricted liquid cash &amp; short-term investments ($769M vs. a $583M market cap).
+          Meet <strong>Yuanbao Inc. (NASDAQ: YB)</strong>: a 613-person Chinese insurtech where two-thirds of the staff are R&amp;D engineers, generating <strong>$240M in annualized 1H26 net profit (~2.4x P/E, ~2.1x forward P/E on +15% growth)</strong> and <strong>$224M in audited FY25 operating cash flow (2.6x OCF)</strong>. Unlike typical "below-book" value traps loaded with consumer loans or debt, Yuanbao carries <strong>zero consumer/credit loans, zero underwriting claims, zero financial debt, and zero goodwill</strong>—85.8% of its balance sheet is gross unrestricted cash, time deposits &amp; short-term investments ($769M vs. a $583M market cap; $609M estimated excess liquidity / $439M strict net cash after 100% of liabilities).
         </p>
         <div class="byline" style="justify-content:space-between;">
           <div style="display:flex; flex-wrap:wrap; gap:0.55rem 1.15rem;">
@@ -77,9 +84,9 @@
             <div class="kpi-sub">38.4% audited FY25 cash yield (1H26: 1.7x*)</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">Total Liquid Cash</div>
+            <div class="kpi-label">Gross Liquid Cash</div>
             <div class="kpi-value">$772.4M</div>
-            <div class="kpi-sub">86.2% of assets ($769M unrestr.) &rarr; <strong>-$25.6M EV</strong></div>
+            <div class="kpi-sub">86.2% of assets ($609M est. excess / $439M strict net)</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-label">Annual Dividend</div>
@@ -88,13 +95,13 @@
           </div>
           <div class="kpi-card accent">
             <div class="kpi-label">Base 2031 Target</div>
-            <div class="kpi-value blue">$89.37</div>
-            <div class="kpi-sub">+$9.26 divs &bull; <strong>+56.9%</strong> 5-yr IRR</div>
+            <div class="kpi-value blue">$91.68</div>
+            <div class="kpi-sub">+$9.55 divs &bull; <strong>+57.8%</strong> 5-yr IRR (w/ R&amp;D rule)</div>
           </div>
           <div class="kpi-card accent">
-            <div class="kpi-label">Prob.-Weighted IRR</div>
-            <div class="kpi-value pos">+53.5%</div>
-            <div class="kpi-sub">7.36x expected MOIC (incl. 12% tail risk)</div>
+            <div class="kpi-label">4-State Wtd-CF IRR</div>
+            <div class="kpi-value pos">+54.4%</div>
+            <div class="kpi-sub">7.54x Exp. MOIC &bull; +44.3% avg scen IRR</div>
           </div>
         </div>
       </div>
@@ -168,14 +175,14 @@
           </p>
           <div class="rev-bar-wrap">
             <div class="rev-bar">
-              <div class="rev-seg" style="width:57.4%; background:#2563EB;">57.4% AI Marketing &amp; Analytics</div>
-              <div class="rev-seg" style="width:9.4%; background:#059669;">9.4%</div>
+              <div class="rev-seg" style="width:57.4%; background:#1D4ED8;">57.4% AI Marketing &amp; Analytics</div>
+              <div class="rev-seg" style="width:9.4%; background:#047857;">9.4%</div>
               <div class="rev-seg" style="width:33.1%; background:#60A5FA; color:#0F172A;">33.1% Distribution</div>
               <div class="rev-seg" style="width:0.1%; background:#94A3B8; padding:0;"></div>
             </div>
             <div class="rev-legend">
-              <span class="rev-legend-item"><span class="rev-dot" style="background:#2563EB;"></span><strong>System Services — Marketing &amp; Analytics (57.4%):</strong> RMB 2,512.4M. AI targeting, lead matching &amp; conversion tools paid by carriers.</span>
-              <span class="rev-legend-item"><span class="rev-dot" style="background:#059669;"></span><strong>System Services — Post-Sale AI Support (9.4%):</strong> RMB 409.0M (<strong>+643% YoY</strong>). Automated claims, renewal &amp; policy servicing infrastructure.</span>
+              <span class="rev-legend-item"><span class="rev-dot" style="background:#1D4ED8;"></span><strong>System Services — Marketing &amp; Analytics (57.4%):</strong> RMB 2,512.4M. AI targeting, lead matching &amp; conversion tools paid by carriers.</span>
+              <span class="rev-legend-item"><span class="rev-dot" style="background:#047857;"></span><strong>System Services — Post-Sale AI Support (9.4%):</strong> RMB 409.0M (<strong>+643% YoY</strong>). Automated claims, renewal &amp; policy servicing infrastructure.</span>
               <span class="rev-legend-item"><span class="rev-dot" style="background:#60A5FA;"></span><strong>Insurance Distribution (33.1%):</strong> RMB 1,446.8M. Commissions on 30.66M new policies (99.6% short-term medical &amp; critical illness).</span>
               <span class="rev-legend-item"><span class="rev-dot" style="background:#94A3B8;"></span><strong>Other Services (0.1%):</strong> RMB 5.0M.</span>
             </div>
@@ -188,7 +195,7 @@
 
       <!-- YoY & Quarterly Financial Table -->
       <div class="wide-wrap" style="margin-top:2rem;">
-        <div class="table-container">
+        <div class="table-container" tabindex="0" role="region" aria-label="Yuanbao financial trajectory table FY2023 to Q2 2026">
           <div class="table-header-bar">
             <h4>Yuanbao Financial Trajectory: Annual (FY2023–FY2025) &amp; 2026 Quarterly Performance</h4>
             <span>Audited FY23–25 (20-F &amp; 424B4) &amp; Unaudited Q1–Q2 2026 (6-K) &bull; USD at Spot 6.6809 CNY/USD</span>
@@ -361,9 +368,9 @@
       <!-- Fortress Balance Sheet Purity + Extreme P/E & Cash Flow Multiples -->
       <div class="wide-wrap" style="margin-top:2rem;">
         <div class="prose-wrap" style="padding:0; max-width:none;">
-          <h3 class="subhead" style="margin-top:0;">Not a Typical "Below-Book" Value Trap — Pure Liquid Cash + ~2.4x Earnings (~2.1x Forward P/E)</h3>
+          <h3 class="subhead" style="margin-top:0;">Not a Typical "Below-Book" Value Trap — Liquid Cash Balance Sheet + ~2.4x Earnings (~2.1x Forward P/E)</h3>
           <p style="font-size:0.95rem; color:var(--ink-secondary); margin:0 0 1rem;">
-            Plenty of stocks trade "below book value"—and usually for good reason. Most below-book Chinese fintechs, banks, or insurers carry <strong>consumer/credit loans that can default, looming bond maturities, complex actuarial claims reserves, or bloated acquisition goodwill</strong>. <strong>Yuanbao has none of them:</strong> zero consumer/credit loans on the balance sheet (only RMB 18M of interest-free employee loans), zero underwriting claims liabilities, zero financial debt, and zero goodwill. Literally <strong>86.2% of Total Assets (RMB 5.16B / $772M; 85.8% unrestricted) is pure cash, time deposits, and liquid short-term investments</strong>—backed by <strong>$224M in audited FY25 operating cash flow</strong> (114% of net income) and <strong>only 1.45% SBC/revenue</strong> in 1H 2026.
+            Plenty of stocks trade "below book value"—and usually for good reason. Most below-book Chinese fintechs, banks, or insurers carry <strong>consumer/credit loans that can default, looming bond maturities, complex actuarial claims reserves, or bloated acquisition goodwill</strong>. <strong>Yuanbao has none of them:</strong> zero consumer/credit loans on the balance sheet (only RMB 18M of interest-free employee loans), zero underwriting claims liabilities, zero financial debt, and zero goodwill. Literally <strong>86.2% of Total Assets (RMB 5.16B / $772M; 85.8% unrestricted) is gross cash, time deposits, and liquid short-term investments</strong>—backed by <strong>$224M in audited FY25 operating cash flow</strong> (114% of net income) and <strong>only 1.45% SBC/revenue</strong> in 1H 2026.
           </p>
         </div>
 
@@ -386,15 +393,15 @@
           </div>
           <div class="card">
             <div class="kpi-label">Ex-Cash Multiple (EV/EBIT)</div>
-            <div style="font-family:var(--font-mono); font-size:1.55rem; font-weight:800; color:var(--accent-green); margin:0.2rem 0;">Negative</div>
-            <p style="font-size:0.78rem; margin:0;">$609M Q2 excess cash &gt; $583M mkt cap (<strong>-$25.6M EV</strong>; ~$715M+ mid-Dec est.*).</p>
+            <div style="font-family:var(--font-mono); font-size:1.55rem; font-weight:800; color:var(--accent-green); margin:0.2rem 0;">-0.1x to 0.5x</div>
+            <p style="font-size:0.78rem; margin:0;"><strong>-$25.6M EV</strong> on $609M est. excess cash; <strong>+$143.7M EV (~0.54x)</strong> on $439M strict net cash.</p>
           </div>
         </div>
 
         <div class="two-col" style="margin-top:0.75rem;">
-          <div class="table-container" style="margin:0;">
+          <div class="table-container" tabindex="0" role="region" aria-label="Q2 2026 asset purity breakdown" style="margin:0;">
             <div class="table-header-bar">
-              <h4>Q2 2026 Asset Purity (Zero Fluff)</h4>
+              <h4>Q2 2026 Asset Purity (Unaudited 6-K)</h4>
               <span>Total Assets: ¥5,984.2M ($895.7M)</span>
             </div>
             <table class="compact-table">
@@ -435,10 +442,10 @@
             </table>
           </div>
 
-          <div class="table-container" style="margin:0;">
+          <div class="table-container" tabindex="0" role="region" aria-label="Cash and SBC discipline comparison vs US insurtech peers" style="margin:0;">
             <div class="table-header-bar">
               <h4>Cash &amp; SBC Discipline vs. US Insurtechs</h4>
-              <span>Latest Audited FY2025 / 2026 Filings</span>
+              <span>Latest Audited FY2025 / Unaudited 2026 Filings</span>
             </div>
             <table class="compact-table">
               <thead>
@@ -495,37 +502,37 @@
         </p>
       </div>
 
-      <!-- The Tax Bracket Story -->
+      <!-- The Tax Bracket & Enacted R&D Super-Deduction Story -->
       <div class="wide-wrap" style="margin-top:1.75rem;">
         <div class="callout">
-          <div class="callout-title">Key Financial Detail: Graduating Into the 15% HNTE Bracket — Plus Audited Proof of Profit Repatriation</div>
+          <div class="callout-title">Key Financial Detail: 15% HNTE + China's Permanent 100% R&amp;D Super-Deduction &amp; Pillar Two Compatibility</div>
           <p>
-            In both Q1 and Q2 2026, Yuanbao's <strong>pre-tax profit jumped ~50% year-over-year</strong>, yet headline net income grew ~31–36%. That gap was <strong>not</strong> operational deceleration—it was Yuanbao graduating out of China's 2-year 0% Software Enterprise holiday into its preferential <strong>15% High and New Technology Enterprise (HNTE)</strong> bracket (renewable every 3 years; current cycle through 2027):
+            In both Q1 and Q2 2026, Yuanbao's <strong>pre-tax profit jumped ~50% year-over-year</strong>, yet headline net income grew ~31–36%. That gap was <strong>not</strong> operational deceleration—it was Yuanbao graduating out of its 2-year 0% Software Enterprise holiday into its preferential <strong>15% High and New Technology Enterprise (HNTE)</strong> bracket (renewable every 3 years; current cycle through 2027). Crucially, exiting the 0% holiday also <strong>wakes up China's permanent 100% R&amp;D Super-Deduction</strong> (<code>研发费用加计扣除</code>, MOF/STA Ann. [2023] No. 7):
           </p>
           <div class="tax-stair">
             <div class="tax-step">
-              <div class="tax-yr">FY 2023</div>
+              <div class="tax-yr">FY 2023 (15% HNTE)</div>
               <div class="tax-rate">0.1%</div>
-              <div class="tax-note">Early profitability; prior tax losses &amp; preferential status shielded earnings.</div>
+              <div class="tax-note"><strong>Empirical proof:</strong> Note 8 confirmed ¥16.32M R&amp;D super-deduction tax saved (<strong>84.7%</strong> of GAAP R&amp;D qualified).</div>
             </div>
             <div class="tax-step">
-              <div class="tax-yr">FY 2024</div>
-              <div class="tax-rate">2.9%</div>
-              <div class="tax-note">Core subsidiary Yuanbao Kechuang received 0% Software Enterprise (Year 1 of 2).</div>
+              <div class="tax-yr">FY 2024 – FY 2025</div>
+              <div class="tax-rate">2.9% &rarr; 7.2%</div>
+              <div class="tax-note">WFOE Kechuang (93.9% of R&amp;D) on 0% holiday; FY25 booked <strong>¥130M deferred dividend WHT</strong> for repatriation.</div>
             </div>
             <div class="tax-step">
-              <div class="tax-yr">FY 2025</div>
-              <div class="tax-rate">7.2%</div>
-              <div class="tax-note">Current tax was only ¥4.0M—<strong>¥130M deferred tax was accrued for dividend WHT!</strong></div>
+              <div class="tax-yr">1H 2026 (ACTUAL)</div>
+              <div class="tax-rate">13.9% ETR</div>
+              <div class="tax-note">Kechuang enters 12.5% SE (2026–28) &rarr; 15% HNTE (2029+); ad-cap DTA only ¥4.34M (Note 8(iii) clean).</div>
             </div>
             <div class="tax-step peak">
-              <div class="tax-yr">1H 2026 &rarr; NORMALIZED</div>
-              <div class="tax-rate">13.9% &rarr; ~15–17.5%</div>
-              <div class="tax-note">Kechuang on 12.5% SE (2026–28) &rarr; 15% HNTE in 2029+ (plus 5–10% WHT on upstreamed dividends).</div>
+              <div class="tax-yr">2027–2031 MODELED</div>
+              <div class="tax-rate">12.2%–12.6% Op. EIT</div>
+              <div class="tax-note">15% HNTE less ~2.4 pts R&amp;D super-ded. (80% qual.) + 10% PRC div WHT &rarr; <strong>15.2% GloBE ETR</strong> (&gt;15% Pillar Two floor).</div>
             </div>
           </div>
           <p>
-            <strong>Two huge takeaways from the 20-F tax footnote:</strong> (1) Most of the step-up from 0% toward normalized all-in corporate tax (~15%–17.5% including dividend repatriation WHT, far below China's 25% statutory rate) is <strong>already visible in 1H 2026's 13.9% ETR</strong>. (2) Accruing <strong>RMB 130M of deferred dividend withholding tax in FY2025</strong> (10% on RMB 1.3B of onshore earnings) is hard, PwC-audited proof that management is actively structuring multi-year profit repatriation to pay offshore US ADS dividends.
+            <strong>Three verified takeaways from Note 8 &amp; enacted tax law:</strong> (1) Because 93.9% of R&amp;D (¥342.7M) sits inside the profitable WFOE <em>Yuanbao Kechuang</em>, modeling a conservative <strong>80% qualifying R&amp;D ratio</strong> (below FY23's proven 84.7%) with R&amp;D/revenue smoothly scaling down from 7.6% to 6.0% reduces Base operating EIT from 15.0% to <strong>12.2%–12.6%</strong>. (2) Under Hong Kong's enacted Pillar Two IIR (June 6, 2025) and <strong>OECD GloBE Model Rules Article 4.3.2(e)</strong>, Mainland China's 10% corporate dividend WHT (~2.6%–3.0% of EBIT) allocates back to Mainland China as Adjusted Covered Taxes—meaning Base (15.2%) and Bull (16.0%) clear the 15.0% global minimum tax naturally without relying on un-enacted safe harbours (and Bear is conservatively floored at 12.8% EIT / 15.0% GloBE ETR in 2029–31). (3) We do <em>not</em> model extra tax savings from the Jan 2026 <strong>¥51.6M Hainan (Fumin Insurance Brokerage)</strong> acquisition—Hainan's 15% corporate rate matches Beijing HNTE and sits inside the breakeven VIE, making Fumin valuable for <strong>national brokerage license redundancy and Boao Lecheng innovative-drug optionality</strong> rather than tax arbitrage.
           </p>
         </div>
       </div>
@@ -544,7 +551,7 @@
           <div class="card">
             <span class="badge badge-blue" style="margin-bottom:0.5rem;">Policy Tailwind</span>
             <h4>2. Innovative-Drug &amp; Non-Standard Health</h4>
-            <p>Beijing's 2026 Commercial Insurance Innovative Drug List actively promotes private medical coverage. Yuanbao's co-designed zero-deductible &amp; no-health-disclosure plans (<em>Complete Guardian</em>) target chronic-care gaps.</p>
+            <p>Beijing's 2026 Commercial Insurance Innovative Drug List actively promotes private medical coverage. Yuanbao's co-designed zero-deductible &amp; no-health-disclosure plans (<em>Complete Guardian</em>) and Hainan/Boao Lecheng license optionality target chronic-care gaps.</p>
           </div>
           <div class="card">
             <span class="badge badge-blue" style="margin-bottom:0.5rem;">Regional Optionality</span>
@@ -564,7 +571,7 @@
         <div class="chart-card">
           <div class="chart-header">
             <h4>Ten Straight Quarters of Scale: Revenue Mix, Ad Spend &amp; GAAP Net Income</h4>
-            <span>Q1 2024 – Q2 2026 &bull; RMB Millions (Audited 20-F &amp; 6-K Filings)</span>
+            <span>Q1 2024 – Q2 2026 &bull; RMB Millions (FY24–25 Audited 20-F; Q1–Q2 26 Unaudited 6-K)</span>
           </div>
           <div class="chart-canvas-wrap">
             <canvas id="quarterlyChart"></canvas>
@@ -604,7 +611,7 @@
         </div>
 
         <!-- Audited Customer Concentration Risk Table (2023-2025 20-F!) -->
-        <div class="table-container" style="margin-top:1.5rem;">
+        <div class="table-container" tabindex="0" role="region" aria-label="Audited customer concentration FY2023 to FY2025" style="margin-top:1.5rem;">
           <div class="table-header-bar">
             <h4>Key Risk Disclosure: Audited Customer Concentration (FY2023 – FY2025)</h4>
             <span>Source: FY2025 Form 20-F (Note — Concentration of Credit Risk) &bull; Customers &ge;10% of Total Revenue</span>
@@ -683,11 +690,11 @@
           </div>
         </div>
 
-        <!-- Forensic Cash Bridge Table -->
-        <div class="table-container" style="margin-top:1.5rem;">
+        <!-- Cash Bridge Table -->
+        <div class="table-container" tabindex="0" role="region" aria-label="Cash bridge from gross unrestricted cash to estimated excess liquidity and strict net cash" style="margin-top:1.5rem;">
           <div class="table-header-bar">
-            <h4>Excess Cash Bridge: June 30 Official Baseline &amp; Real-Time Mid-December Build</h4>
-            <span>Q2 2026 Balance Sheet + FY25 20-F Consolidating Schedule &bull; Spot FX 6.6809 CNY/USD</span>
+            <h4>Cash Bridge: Unaudited June 30 Gross Cash &rarr; Author-Estimated Excess Liquidity &amp; Strict Net Cash</h4>
+            <span>Q2 2026 Unaudited 6-K + FY25 Audited 20-F Consolidating Schedule &bull; Spot FX 6.6809 CNY/USD</span>
           </div>
           <table class="compact-table">
             <thead>
@@ -700,31 +707,37 @@
             </thead>
             <tbody>
               <tr>
-                <td>Unrestricted Cash, Time Deposits &amp; ST Investments (June 30)</td>
+                <td>Unrestricted Cash, Time Deposits &amp; ST Investments (June 30, 6-K)</td>
                 <td class="num">¥5,136.2M</td>
                 <td class="num">$768.8M</td>
-                <td>Total unrestricted liquid cash + deposits + liquid wealth products (zero financial debt).</td>
+                <td>Gross unrestricted liquid cash + deposits + short-term investments (zero financial debt; excludes ¥23.9M restricted cash).</td>
               </tr>
               <tr>
                 <td><em>Less:</em> Approved Annual Dividend Payable (June 10, 2026)</td>
                 <td class="num">-¥389.7M</td>
                 <td class="num">-$58.3M</td>
-                <td>Cash earmarked for the <strong>$1.26/ADS annual cash dividend</strong> (record date July 2, 2026).</td>
+                <td>Cash earmarked for the <strong>$1.26/ADS annual cash dividend</strong> (record date July 2, 2026; paid July 28).</td>
               </tr>
               <tr>
-                <td><em>Less:</em> Estimated Fiduciary Float &amp; Operating Buffer</td>
+                <td><em>Less:</em> Estimated Fiduciary Float &amp; Working-Capital Buffer [Analyst Est.]</td>
                 <td class="num">-¥680.0M</td>
                 <td class="num">-$101.8M</td>
-                <td>Conservative deduction for carrier premium payables (¥405M at YE25, est. ¥480M Q2) + working capital (¥200M).</td>
+                <td>Analyst deduction for pass-through carrier premium payables (¥405.2M at YE25; Q2 breakdown not disclosed in 6-K) + ¥200M buffer.</td>
               </tr>
               <tr class="highlight-row">
-                <td><strong>Net Starting Excess Cash (June 30 Official Baseline)</strong></td>
+                <td><strong>Author-Estimated Excess Liquidity (Base Model Input)</strong></td>
                 <td class="num"><strong>¥4,066.5M</strong></td>
                 <td class="num"><strong>$608.7M</strong></td>
-                <td><strong>Exceeds the entire $583.1M market cap by $25.6M (Official Baseline EV = -$25.6M).</strong></td>
+                <td><strong>Analyst construct (not an audited line item): exceeds $583.1M market cap by $25.6M (-$25.6M implied EV).</strong></td>
+              </tr>
+              <tr class="total-row">
+                <td><strong>Strict Net Cash (Minus 100% of Q2 Total Liabilities)</strong></td>
+                <td class="num"><strong>¥2,935.0M</strong></td>
+                <td class="num"><strong>$439.3M</strong></td>
+                <td><strong>Deducts all ¥2,201.2M ($329.5M) of Q2 liabilities (incl. deferred tax, AP, accrued expenses) &rarr; +$143.7M EV (~0.54x EV/EBIT).</strong></td>
               </tr>
               <tr>
-                <td><em>Location Reference:</em> Offshore Cash (As of Dec 31, 2025)</td>
+                <td><em>Location Reference:</em> Offshore Cash (Audited Dec 31, 2025)</td>
                 <td class="num">¥478.0M</td>
                 <td class="num"><strong>$71.6M</strong></td>
                 <td>Per FY25 20-F (pre-July 2026 dividend): ~12% offshore, 71% WFOE, 17% VIE; ongoing WFOE repatriation funds payouts.</td>
@@ -732,22 +745,22 @@
             </tbody>
           </table>
           <div style="padding:0.75rem 1rem; font-size:0.79rem; color:var(--ink-secondary); background:var(--bg-subtle); border-top:1px solid var(--border-hairline);">
-            <strong>Strict Liquidation Stress-Check:</strong> Even deducting <strong>100% of Q2 2026 Total Liabilities (¥2,201.2M / $329.5M</strong>—including deferred taxes, payroll, AP, and all accrued expenses) from unrestricted cash ($768.8M) leaves <strong>$439.3M net cash (+$143.7M EV, ~0.54x EV/EBIT)</strong>—or <strong>$531.5M (+$51.6M EV, ~0.19x EV/EBIT)</strong> including carrier Accounts Receivable ($92.2M).
+            <strong>Valuation Sensitivity Check:</strong> Substituting the stricter <strong>$439.3M</strong> net-cash figure (after 100% of liabilities, ignoring $92.2M of carrier Accounts Receivable) moves our Base 2031 target by only <strong>-$2.28/ADS ($91.68 &rarr; $89.40, +57.1% IRR)</strong>. Including $92.2M of carrier receivables brings strict net cash to <strong>$531.5M (+$51.6M EV, ~0.19x EV/EBIT)</strong>.
           </div>
         </div>
 
-        <!-- NEW Bullish Catalyst Callout: Mid-December Real-Time Cash Build + Ongoing Buybacks + Q2 Dividend Guidance -->
+        <!-- Pro Forma Mid-December Cash Build + Capital Returns -->
         <div class="two-col" style="margin-top:1.25rem;">
           <div class="callout good" style="margin:0;">
             <div class="callout-title">Real-Time Mid-December Cash Build [Pro Forma Estimate]</div>
             <p>
-              Our valuation model conservatively anchors to the audited <strong>June 30</strong> post-dividend baseline ($608.7M excess cash). However, as of <strong>December 11</strong>, another <strong>5.5 months (~1.8 quarters)</strong> have elapsed—Q3 is complete and Q4 is ~80% done. At Yuanbao's core run-rate (~$60M/quarter in GAAP net income / core FCF, excluding fiduciary float), the company has likely accumulated another <strong>~$105M–$115M</strong> on top of the post-dividend baseline—exceeding pre-dividend June 30 liquidity and lifting real-time excess cash toward <strong>~$715M+ (real-time EV ~-$130M, or ~22% below net cash)</strong>.
+              Our valuation model anchors to the unaudited <strong>June 30 Q2</strong> post-dividend estimate ($608.7M excess liquidity). However, as of <strong>mid-December 2026</strong>, another <strong>5.5 months (~1.8 quarters)</strong> have elapsed—Q3 is complete and Q4 is nearly done. At Yuanbao's core run-rate (~$60M/quarter in GAAP net income / core FCF, excluding fiduciary float), the company has likely accumulated another <strong>~$105M–$115M</strong> on top of the post-dividend baseline—subject to confirmation in Thursday's December 17 Q3 release.
             </p>
           </div>
           <div class="callout" style="margin:0;">
-            <div class="callout-title">Active Capital Returns: Growing Dividend Intent + Stealth Buybacks</div>
+            <div class="callout-title">Active Capital Returns: Dividend Intent &amp; Authorized Buyback</div>
             <p>
-              On the Q2 2026 call, management signaled an intent to <strong>maintain or grow the $1.26/ADS annual cash dividend</strong> (10.4% yield) subject to profitability and Board approval. On buybacks, Yuanbao repurchased <strong>~114,000 ADSs for ~$1.6M in the first 82 days</strong> through Aug 31 (~$7.1M/yr pace at ~$14/ADS avg). With another 3.5 months elapsed while shares traded at <strong>$10.20–$12.10</strong>, Yuanbao has likely retired another <strong>~150k–200k+ ADSs</strong>—and its June 10 authorization explicitly permits <strong>privately negotiated block trades</strong> to absorb exiting VC stakes without shrinking the public float.
+              On the Q2 2026 call, management signaled an intent to <strong>maintain or grow the $1.26/ADS annual cash dividend</strong> (10.4% yield) subject to profitability and Board approval. On buybacks, Yuanbao disclosed repurchasing <strong>~114,000 ADSs for ~$1.6M in the first 82 days</strong> through August 31 (~$7.1M/yr pace at ~$14/ADS avg). <strong>No interim repurchase update has been filed since August 31</strong>—whether management accelerated purchases during Sept–Dec at $10.20–$12.10 (or used its June 10 authorization for <strong>privately negotiated VC block trades</strong>) will be clarified on December 17.
             </p>
           </div>
         </div>
@@ -760,73 +773,73 @@
         <div class="chapter-num">Part 03 &bull; Navigating China's 2026 Regulation</div>
         <h2 class="chapter-title">Is This a Crackdown — Or a Cleanup That Helps Licensed Leaders?</h2>
         <p>
-          Many foreign investors hear "Chinese regulation" and immediately think of the 2021 private-tutoring ban. <strong>That comparison does not fit health insurance.</strong> On his November 11, 2026 investor call (reported by Calvin Blissett), CFO Huirui (Ray) Wan highlighted that Beijing upgraded commercial health insurance language from <strong>"developmental" to "foundational"</strong> (<em>"important pillar"</em> / 重要支柱) in 2026—because private health insurance solves a fiscal burden for China's aging population rather than creating social risk. CFO Wan also confirmed that the September 30 marketing rules had <strong>effectively zero operational impact</strong> so far.
+          Many foreign investors hear "Chinese regulation" and immediately think of the 2021 private-tutoring ban. <strong>That comparison does not fit health insurance.</strong> According to a <a href="https://x.com/calvinblissett/status/2120524252721905858" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue);">secondhand investor summary of a Nov 11, 2026 call with CFO Huirui (Ray) Wan</a> (posted by Calvin Blissett on X), Beijing upgraded commercial health insurance language from <strong>"developmental" to "foundational"</strong> (<em>"important pillar"</em> / 重要支柱) in 2026—because private health insurance eases a fiscal burden for China's aging population rather than creating social risk—and management indicated the September 30 marketing rules had minimal operational impact in early trading.
         </p>
         <p>
-          Equally important is the nuance around <em>Bao Xing He Yi</em> (fee consistency): China's active non-motor fee-consistency rules (<strong><code>金发〔2025〕36号</code></strong>, effective Nov 1, 2025; escalated via <strong><code>金办发〔2026〕68号</code></strong> on Aug 21, 2026) sit under P&amp;C non-motor supervision with phased product re-filing through Dec 31, 2026—yet because P&amp;C insurers (ZhongAn, Ping An P&amp;C, Taikang Online) underwrite a large share of China's short-term medical plans, Yuanbao's three straight quarters of 30%+ growth at 32.8% EBIT margins represent <strong>encouraging early resilience</strong>. Still, with 1H26 industry median short-term health loss ratios sitting at only ~36%–39%, NFRA's draft internet-insurance "Ten Don'ts" Item #10 remains the #1 2027 watch item—not a settled issue.
+          Equally important is separating <strong>official published law</strong> from <strong>press-reported drafts</strong>. China's official non-motor fee-consistency decrees (<strong><a href="https://www.nfra.gov.cn/cn/view/pages/governmentDetail.html?docId=1228568&amp;itemId=861&amp;generaltype=1" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue);"><code>金发〔2025〕36号</code></a></strong>, effective Nov 1, 2025; escalated via <strong><a href="https://www.nfra.gov.cn/cn/view/pages/governmentDetail.html?docId=1268910&amp;itemId=861&amp;generaltype=1" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue);"><code>金办发〔2026〕68号</code></a></strong> on Aug 21, 2026) sit under P&amp;C non-motor supervision with phased product re-filing through Dec 31, 2026. Because P&amp;C insurers (ZhongAn, Ping An P&amp;C, Taikang Online) underwrite a large share of China's short-term medical plans, Yuanbao's three straight quarters of 30%+ growth at 32.8% EBIT margins represent <strong>encouraging early resilience</strong>. Still, with 1H26 industry median short-term health loss ratios sitting at only ~36%–39%, financial press coverage linking NFRA's non-public internet-insurance consultation draft to fee-split discipline makes carrier technical-service pricing the #1 2027 watch item—not a settled issue.
         </p>
       </div>
 
       <!-- 3-Layer Chronological Timeline -->
       <div class="wide-wrap">
         <div class="callout good" style="margin-top:0.5rem; margin-bottom:1.5rem;">
-          <div class="callout-title">Nuanced Early Signal: Resilient Under Active P&amp;C Non-Motor Rules (Since Nov 2025) — While Watching 2027 Item #10</div>
+          <div class="callout-title">Evidence Hierarchy &amp; Early Signal: Active P&amp;C Fee Rules (Since Nov 2025) vs. Press-Reported 2026 Drafts</div>
           <p>
-            While NFRA's non-motor fee-consistency decrees (<code>金发〔2025〕36号</code>, Nov 1, 2025; <code>金办发〔2026〕68号</code>, Aug 21, 2026) sit under P&amp;C supervision with phased re-filing through Dec 31, 2026, P&amp;C insurers underwrite a large share of China's short-term health plans. Both Yuanbao (Q4 25–Q2 26) and Waterdrop (Q3 26) continued growing system/tech-service revenue right through early enforcement—an encouraging resilience signal, though not final immunity if draft "Ten Don'ts" Item #10 tightens internet-insurance fee splits in 2027.
+            <strong>Source discipline matters:</strong> Layer 1 below (39 articles on <code>gov.cn</code>) and the P&amp;C non-motor decrees (<code>金发〔2025〕36号</code> / <code>68号</code> on <code>nfra.gov.cn</code>) are <strong>official published law</strong>. By contrast, Layer 2 (NFRA's "Ten Don'ts" internet-insurance consultation draft) and Layer 3 (NFRA's internal improper-sales circular) are <strong>non-public documents reported by Chinese financial press</strong>—their thematic summaries and press commentary on technical service fees are clearly labeled as such in the explorer below, with direct source links on every card.
           </p>
         </div>
 
         <div class="timeline">
           <div class="timeline-card">
-            <div class="timeline-date">Layer 1 &bull; Effective Sept 30, 2026</div>
+            <div class="timeline-date">Layer 1 &bull; Official Final Rule (Effective Sept 30, 2026)</div>
             <h4>8-Ministry Online Marketing Measures (39 Articles)</h4>
-            <p>Jointly issued by PBOC, NFRA, CSRC, CAC, MIIT, and SAMR. Permanently bans unlicensed entities, KOLs, MCNs, and fake "financial literacy courses" from marketing insurance online, and mandates transparent pricing disclosures (Art. 10) and clear brand separation (Art. 24).</p>
-            <span class="badge badge-pos">Net Impact on YB: Constructive vs. Rivals</span>
+            <p>Published April 21, 2026 on <a href="https://www.gov.cn/zhengce/zhengceku/202604/content_7066927.htm" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue);">gov.cn</a> by PBOC, NFRA, CSRC, CAC, MIIT &amp; SAMR. Permanently bans unlicensed entities, KOLs, MCNs, and fake "financial literacy courses" from marketing insurance online, and mandates transparent pricing (Art. 10) and brand separation (Art. 24).</p>
+            <span class="badge badge-pos">Author Read: Constructive vs. Rivals</span>
           </div>
           <div class="timeline-card layer-2">
-            <div class="timeline-date">Layer 2 &bull; Draft Circulated Sept 2026</div>
-            <h4>NFRA "Ten Don'ts" Draft (10 Prohibitions)</h4>
-            <p>Industry consultation draft targeting hidden auto-renewals (#8), misleading checkout pricing (#7), QR-code ambush ads (#2), and reinforcing active <em>Bao Xing He Yi</em> rules against sham technical service fees (#10). Not yet enacted; key 2027 watch item.</p>
-            <span class="badge badge-mix">Net Impact on YB: Watch Item #10 &amp; #8</span>
+            <div class="timeline-date">Layer 2 &bull; Press-Reported Consultation Draft (Sept 2026)</div>
+            <h4>NFRA "Ten Don'ts" Draft Themes + Press Fee Analysis</h4>
+            <p>Non-public consultation draft reported by <a href="https://www.21jingji.com/" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue);">21st Century Business Herald</a> targeting hidden auto-renewals, misleading pricing, and QR ambush ads. No official numbered text is public; press analysis connects it to active P&amp;C <em>Bao Xing He Yi</em> rules on technical service fees.</p>
+            <span class="badge badge-mix">Author Read: Watch Fee &amp; Auto-Debit Rules</span>
           </div>
           <div class="timeline-card layer-3">
-            <div class="timeline-date">Layer 3 &bull; Active Nov 25, 2026</div>
-            <h4>NFRA Enforcement Notice (8 Practices) + Payment Prompts</h4>
-            <p>Active self-inspection directive targeting elderly mis-selling, hidden deductions, "black-box" ads, and medical-crowdfunding inducement (#8—directly hitting Waterdrop). Separately, industry reports note WeChat Pay testing 1-day pre-debit cancellation reminders.</p>
-            <span class="badge badge-blue">Net Impact on YB: Industry Friction, Hits Rivals Harder</span>
+            <div class="timeline-date">Layer 3 &bull; Press-Reported Internal Circular (Nov 2026)</div>
+            <h4>Reported Improper-Sales Circular (8 Examples) + Wallet Prompts</h4>
+            <p>Internal NFRA circular reported by <a href="https://www.cnstock.com/commonDetail/834305" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue);">Shanghai Securities News</a> (Nov 26; not published on nfra.gov.cn) listing 8 improper-sales patterns including elderly mis-selling, hidden deductions, and crowdfunding inducement. Separately, WeChat Pay offers pre-debit notification tools.</p>
+            <span class="badge badge-blue">Author Read: Industry Friction, Hits Rivals Harder</span>
           </div>
         </div>
 
         <!-- Player-by-Player Impact Matrix -->
-        <div class="table-container">
+        <div class="table-container" tabindex="0" role="region" aria-label="Player by player regulatory impact matrix">
           <div class="table-header-bar">
             <h4>How the 2026 Rules Hit Each Player Differently</h4>
-            <span>Comparing Relative Competitive Position Across China's Online Insurance Ecosystem</span>
+            <span>Author Assessment Comparing Relative Position Across China's Online Insurance Ecosystem</span>
           </div>
           <table>
             <thead>
               <tr>
                 <th style="width:18%;">Market Player</th>
-                <th style="width:20%;">Sept 30 8-Ministry Rules</th>
-                <th style="width:21%;">NFRA "Ten Don'ts" Draft</th>
-                <th style="width:20%;">Nov 25 Enforcement Notice</th>
+                <th style="width:20%;">Sept 30 Official Rules (39 Arts.)</th>
+                <th style="width:21%;">Reported Draft + Active P&amp;C Fee Rules</th>
+                <th style="width:20%;">Reported Nov Internal Circular</th>
                 <th style="width:21%;">Bottom-Line Strategic Read</th>
               </tr>
             </thead>
             <tbody>
               <tr class="highlight-row">
                 <td><strong>Yuanbao (YB)</strong><br><span style="font-size:0.74rem; font-weight:400;">613 staff (67% R&amp;D) &bull; ~30% net margin</span></td>
-                <td><span class="badge badge-pos">Relative Winner</span><br><span style="font-size:0.77rem; font-weight:400;">Licensed &amp; zero KOL reliance. CFO reported ~zero operational impact so far.</span></td>
-                <td><span class="badge badge-mix">Manageable Watch</span><br><span style="font-size:0.77rem; font-weight:400;">Already passed 3 qtrs under active Nov 2025 Bao Xing He Yi law; watch #10 &amp; #8.</span></td>
-                <td><span class="badge badge-blue">Well Positioned</span><br><span style="font-size:0.77rem; font-weight:400;">Only 2 Black Cat complaints in 30d; zero crowdfunding exposure.</span></td>
-                <td><strong>Likely Market-Share Consolidator.</strong> Lean 613-person cost base and 30% margin buffer let it absorb modest compliance costs while weaker rivals retrench.</td>
+                <td><span class="badge badge-pos">Relative Winner</span><br><span style="font-size:0.77rem; font-weight:400;">Licensed &amp; zero KOL reliance. Secondhand Nov 11 CFO note cited minimal early impact.</span></td>
+                <td><span class="badge badge-mix">Key 2027 Watch</span><br><span style="font-size:0.77rem; font-weight:400;">Early resilience under active Nov 2025 P&amp;C fee rules; watch carrier fee splits &amp; auto-debit UX.</span></td>
+                <td><span class="badge badge-blue">Well Positioned</span><br><span style="font-size:0.77rem; font-weight:400;">Low recent Black Cat count (illustrative); zero crowdfunding exposure.</span></td>
+                <td><strong>Potential Market-Share Consolidator.</strong> Lean 613-person cost base and 30% margin buffer let it absorb modest compliance costs while weaker rivals retrench.</td>
               </tr>
               <tr>
                 <td><strong>Waterdrop (WDH)</strong><br><span style="font-size:0.74rem;">~3,018 staff &bull; Crowdfunding + Tech Fees &bull; 10.9% margin</span></td>
                 <td><span class="badge badge-neg">Moderate Headwind</span><br><span style="font-size:0.77rem;">Art. 10/24 friction + Art. 11/15 crowdfunding separation checks.</span></td>
                 <td><span class="badge badge-high">High Exposure</span><br><span style="font-size:0.77rem;">Tech fees hit RMB 502M (41% of insurance rev / 37% of total rev) with thinner 10.9% margin.</span></td>
-                <td><span class="badge badge-high">Direct Hit</span><br><span style="font-size:0.77rem;">Practice #8 targets crowdfunding inducement; Dec financial press spotlighted <em>Haike Bao</em>.</span></td>
-                <td><strong>Most Squeezed Listed Peer.</strong> Scaling paid traffic (+172% S&amp;M YoY) right into tighter rules with one-third of Yuanbao's margin cushion.</td>
+                <td><span class="badge badge-high">Direct Hit</span><br><span style="font-size:0.77rem;">Reported case targets crowdfunding inducement; Dec financial press spotlighted <em>Haike Bao</em>.</span></td>
+                <td><strong>More Exposed Listed Peer.</strong> Scaling paid traffic (+172% S&amp;M YoY) into tighter rules with one-third of Yuanbao's margin cushion.</td>
               </tr>
               <tr>
                 <td><strong>Huize (HUIZ)</strong><br><span style="font-size:0.74rem;">Long-term life/savings &bull; 3.5% net margin</span></td>
@@ -838,60 +851,60 @@
               <tr>
                 <td><strong>AntSure &amp; WeSure</strong><br><span style="font-size:0.74rem;">Alipay &amp; WeChat embedded agencies</span></td>
                 <td><span class="badge badge-mix">Friction Added</span><br><span style="font-size:0.77rem;">Arts. 11/12/15/24 force visual separation of wallet, credit &amp; insurance.</span></td>
-                <td><span class="badge badge-mix">Moderate Impact</span><br><span style="font-size:0.77rem;">Exposed to gift-bait (#3) &amp; wallet auto-debits (#8); low Item #10 exposure.</span></td>
-                <td><span class="badge badge-neg">Active Scrutiny</span><br><span style="font-size:0.77rem;">Press-reported June 2026 AntSure fine &amp; tighter reported wallet prompts.</span></td>
+                <td><span class="badge badge-mix">Moderate Impact</span><br><span style="font-size:0.77rem;">Exposed to gift-bait &amp; wallet auto-debit rules; low carrier tech-fee exposure.</span></td>
+                <td><span class="badge badge-neg">Active Scrutiny</span><br><span style="font-size:0.77rem;">NFRA June 3, 2026 AntSure fine (RMB 300k) &amp; tighter wallet prompts.</span></td>
                 <td><strong>Slightly Leveled Playing Field.</strong> Losing frictionless "one-tap wallet" embedding gives independent licensed platforms like Yuanbao more breathing room.</td>
               </tr>
               <tr>
                 <td><strong>Unlicensed KOLs, MCNs &amp; QR Pop-Up Brokers</strong></td>
                 <td><span class="badge badge-high">Outlawed</span><br><span style="font-size:0.77rem;">Arts. 2, 5, 16, 18, 20, 21 eliminate unlicensed lead funnels &amp; influencer sales.</span></td>
-                <td><span class="badge badge-high">Outlawed</span><br><span style="font-size:0.77rem;">Items 1, 2, 3, 9 ban bike/locker QR traps, app hijacking &amp; sub-brokering.</span></td>
-                <td><span class="badge badge-high">Purged</span><br><span style="font-size:0.77rem;">45,000+ non-compliant financial marketing posts purged in Q3 2026 alone.</span></td>
+                <td><span class="badge badge-high">Outlawed</span><br><span style="font-size:0.77rem;">Reported draft themes target bike/locker QR traps, app hijacking &amp; sub-brokering.</span></td>
+                <td><span class="badge badge-high">Purged</span><br><span style="font-size:0.77rem;">Press reported 45,000+ non-compliant financial marketing posts removed in Q3 2026.</span></td>
                 <td><strong>Exiting the Auction.</strong> Clearing out aggressive, non-compliant advertisers reduces ad-auction clutter for licensed buyers like Yuanbao.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <!-- Interactive 57-Clause Article-by-Article Explorer -->
+        <!-- Interactive Regulatory Explorer -->
         <div style="margin-top:2.2rem;">
-          <h3 class="subhead" style="margin-top:0;">Explore Every Regulation Article by Article (All 57 Clauses)</h3>
+          <h3 class="subhead" style="margin-top:0;">Explore the 2026 Regulatory Landscape (39 Official Articles + 10 Draft Themes + 8 Enforcement Examples)</h3>
           <p style="font-size:0.93rem; color:var(--ink-secondary); margin:0 0 0.75rem;">
-            Want to see exactly how each article works and which companies it hits? Filter across all <strong>39 Articles</strong> of the Sept 30 Measures, all <strong>10 Items</strong> of the NFRA "Ten Don'ts" Draft, and all <strong>8 Practices</strong> of the Nov 25 Notice—or search any keyword (e.g., <em>"technical"</em>, <em>"Waterdrop"</em>, <em>"elderly"</em>, <em>"AntSure"</em>, <em>"auto-debit"</em>, <em>"KOL"</em>).
+            Filter across all <strong>39 Official Articles</strong> of the Sept 30 Measures (<code>gov.cn</code>, grouped into 32 concise entries), <strong>10 Press-Reported Themes</strong> around the non-public NFRA "Ten Don'ts" consultation draft &amp; active P&amp;C fee rules, and <strong>8 Press-Reported Enforcement Examples</strong> from the Nov 2026 circular—with explicit source types, direct links, and separated author commentary on every card.
           </p>
 
           <div class="explorer-controls">
             <div class="filter-row">
               <span class="filter-label">Layer:</span>
-              <button class="pill-btn active" data-layer="all">All 3 Layers</button>
-              <button class="pill-btn" data-layer="ten">NFRA "Ten Don'ts" Draft (10)</button>
-              <button class="pill-btn" data-layer="nov25">Nov 25 Enforcement Notice (8)</button>
-              <button class="pill-btn" data-layer="sep30">Sept 30 8-Ministry Rules (39 Arts.)</button>
+              <button class="pill-btn active" data-layer="all" type="button">All 3 Layers (50 Entries)</button>
+              <button class="pill-btn" data-layer="ten" type="button">Reported Draft Themes &amp; Fee Analysis (10)</button>
+              <button class="pill-btn" data-layer="nov25" type="button">Reported Internal Circular (8)</button>
+              <button class="pill-btn" data-layer="sep30" type="button">Sept 30 Official Rules (39 Arts.)</button>
             </div>
             <div class="filter-row">
               <span class="filter-label">YB Impact:</span>
-              <button class="pill-btn active" data-impact="all">All Impacts</button>
-              <button class="pill-btn" data-impact="high">Key Watch / High</button>
-              <button class="pill-btn" data-impact="neg">Headwind</button>
-              <button class="pill-btn" data-impact="mix">Mixed / Neutral</button>
-              <button class="pill-btn" data-impact="pos">Tailwind / Positive</button>
+              <button class="pill-btn active" data-impact="all" type="button">All Impacts</button>
+              <button class="pill-btn" data-impact="high" type="button">Key Watch / High</button>
+              <button class="pill-btn" data-impact="neg" type="button">Headwind</button>
+              <button class="pill-btn" data-impact="mix" type="button">Mixed / Neutral</button>
+              <button class="pill-btn" data-impact="pos" type="button">Tailwind / Positive</button>
             </div>
             <input type="search" id="regSearch" class="search-input" placeholder="Search by article #, keyword, or competitor (e.g. technical, auto-debit, Waterdrop, AntSure, KOL, elderly)..." aria-label="Search regulatory articles" />
           </div>
 
           <div class="explorer-count" id="regCount">Loading regulatory database...</div>
-          <div class="reg-list" id="regList"></div>
+          <div class="reg-list" id="regList" tabindex="0" role="region" aria-label="Scrollable regulatory landscape entries"></div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== PART 4: GROUND TRUTH (BLACK CAT TOUSU & PEERS) ==================== -->
+    <!-- ==================== PART 4: ILLUSTRATIVE CONSUMER SNAPSHOT & PEER CHECK ==================== -->
     <section class="chapter tinted" id="reality">
       <div class="prose-wrap prose">
-        <div class="chapter-num">Part 04 &bull; Ground-Truth Verification</div>
-        <h2 class="chapter-title">Checking Reality: Consumer Complaints (黑猫投诉) &amp; Competitor Earnings Calls</h2>
+        <div class="chapter-num">Part 04 &bull; Consumer Snapshot &amp; Peer Verification</div>
+        <h2 class="chapter-title">Checking Reality: Illustrative Black Cat Snapshot (黑猫投诉) &amp; Competitor Earnings Calls</h2>
         <p>
-          In early 2026, several financial media stories cited "~1,200 historical consumer complaints" against Yuanbao, sparking headlines about misleading senior citizens into monthly policies. Rather than guessing, we checked the <strong>live December 2026 consumer records on Sina Black Cat (黑猫投诉)</strong>—China's most widely used consumer complaint portal—side by side against Waterdrop Insurance Mall (<code>水滴保险商城</code>):
+          In early 2026, several financial media stories cited "~1,200 historical consumer complaints" against Yuanbao, sparking headlines about misleading senior citizens into monthly policies. As an <strong>illustrative 30-day spot check (not a statistically representative complaint rate)</strong>, we captured the December 2026 profiles on Sina Black Cat (黑猫投诉) side by side for Yuanbao and Waterdrop Insurance Mall (<code>水滴保险商城</code>):
         </p>
       </div>
 
@@ -899,27 +912,27 @@
         <div class="two-col">
           <div class="tousu-card">
             <div class="tousu-card-head">
-              <strong>Yuanbao (元保) — Black Cat Profile (Captured Dec 2026)</strong>
-              <span class="badge badge-pos">2 Complaints (Last 30 Days)</span>
+              <strong>Yuanbao (元保) — Illustrative 30-Day Snapshot (Dec 2026)</strong>
+              <span class="badge badge-pos">2 Posts (Last 30 Days)</span>
             </div>
             <div class="tousu-img-wrap">
               <img src="assets/tousu-yuanbao.png" alt="Sina Black Cat Tousu profile for Yuanbao captured Dec 2026 showing 4 of 5 stars, Fast Resolution badge, and 2 complaints in the last 30 days" />
             </div>
             <div class="tousu-foot">
-              <strong>Captured Dec 2026 &bull; Last 30 days (近30天):</strong> 2 complaints, 2 replied, 1 completed &bull; <strong>4/5 ★ satisfaction</strong> &bull; Fast Resolution badge (<code>快速解决</code>). Put in perspective: 1,200 cumulative multi-year complaints across 30.66M policies/year equals roughly <strong>4 complaints per 100,000 policies</strong>.
+              <strong>Captured Dec 2026 &bull; Last 30 days (近30天):</strong> 2 complaints, 2 replied, 1 completed &bull; <strong>4/5 ★ satisfaction</strong> &bull; Fast Resolution badge (<code>快速解决</code>). For scale context, ~1,200 cumulative multi-year posts across 30.66M policies/year equals ~4 posts per 100,000 policies (though many complaints go directly to carriers or private support).
             </div>
           </div>
 
           <div class="tousu-card">
             <div class="tousu-card-head">
-              <strong>Waterdrop (水滴保险商城) — Black Cat Profile (Captured Dec 2026)</strong>
-              <span class="badge badge-neg">18 Complaints (Last 30 Days)</span>
+              <strong>Waterdrop (水滴保险商城) — Illustrative 30-Day Snapshot (Dec 2026)</strong>
+              <span class="badge badge-neg">18 Posts (Last 30 Days)</span>
             </div>
             <div class="tousu-img-wrap">
               <img src="assets/tousu-waterdrop.png" alt="Sina Black Cat Tousu profile for Waterdrop Insurance Mall captured Dec 2026 showing 4 of 5 stars, Fast Resolution badge, and 18 complaints in the last 30 days" />
             </div>
             <div class="tousu-foot">
-              <strong>Captured Dec 2026 &bull; Last 30 days (近30天):</strong> 18 complaints (<strong>9x Yuanbao's recent rate</strong>), 18 replied, 12 completed &bull; <strong>4/5 ★ satisfaction</strong> &bull; ~2,800+ cumulative complaints on Black Cat (plus Dec 2026 financial press scrutiny on subsidiary <em>Haike Bao</em>).
+              <strong>Captured Dec 2026 &bull; Last 30 days (近30天):</strong> 18 complaints (illustrative small-sample snapshot), 18 replied, 12 completed &bull; <strong>4/5 ★ satisfaction</strong> &bull; ~2,800+ cumulative complaints on Black Cat (plus Dec 2026 financial press scrutiny on subsidiary <em>Haike Bao</em>).
             </div>
           </div>
         </div>
@@ -928,43 +941,43 @@
         <div class="two-col" style="margin-top:1rem;">
           <div class="callout good" style="margin:0;">
             <div class="callout-title">What Looks Encouraging</div>
-            <p><strong>Proactive compliance appears to be working:</strong> Dropping to just <strong>2 complaints in 30 days</strong> (9x lower than Waterdrop) aligns with Yuanbao's August 2026 disclosure that it upgraded its checkout confirmation workflow ahead of the September 30 rules. Yuanbao is clearly not an outlier offender.</p>
+            <p><strong>No sign of an acute spike:</strong> Seeing only <strong>2 public Black Cat posts in 30 days</strong> aligns with Yuanbao's August 2026 disclosure that it upgraded its checkout confirmation workflow ahead of the September 30 rules. Public portal volume does not flag Yuanbao as an outlier offender.</p>
           </div>
           <div class="callout warn" style="margin:0;">
-            <div class="callout-title">Two Fair Caveats to Keep in Mind</div>
-            <p><strong>1. Carrier attribution &amp; refunds:</strong> Some policyholders complain under the underwriting carrier's name (Ping An, Taikang, ZhongAn) rather than <code>元保</code>, and fast private refunds reduce public posts. <strong>2. Friction still exists:</strong> Even a spotless checkout flow sees slightly lower impulse conversion if payment wallets add 1-day pre-debit reminders.</p>
+            <div class="callout-title">Important Sampling &amp; Attribution Caveats</div>
+            <p><strong>1. Not a representative complaint rate:</strong> A 30-day sample of 2 vs. 18 posts is illustrative only—policyholders often file complaints under the underwriting carrier's name (Ping An, Taikang, ZhongAn) rather than <code>元保</code>, and fast private refunds reduce public posts. <strong>2. Conversion friction still matters:</strong> Even a clean checkout flow can face lower impulse conversion if payment wallets add pre-debit reminders.</p>
           </div>
         </div>
 
-        <!-- Competitor Earnings Call Tabs -->
+        <!-- Competitor Earnings Call Tabs (Full WAI-ARIA Tab Pattern) -->
         <div style="margin-top:2.2rem;">
           <h3 class="subhead" style="margin-top:0;">What Competitors Just Said on Their Earnings Calls (Aug–Dec 2026)</h3>
-          <div class="tab-bar" role="tablist">
-            <button class="tab-btn active" data-tab="tab-wdh">Waterdrop (WDH &bull; Q3 2026)</button>
-            <button class="tab-btn" data-tab="tab-huiz">Huize (HUIZ &bull; H1 &amp; 9M 2026)</button>
-            <button class="tab-btn" data-tab="tab-super">AntSure &amp; WeSure (Super-Apps)</button>
-            <button class="tab-btn" data-tab="tab-za">ZhongAn (6060.HK &bull; H1 2026)</button>
+          <div class="tab-bar" role="tablist" aria-label="Competitor Earnings Comparisons">
+            <button class="tab-btn active" id="tabbtn-wdh" role="tab" aria-selected="true" aria-controls="tab-wdh" tabindex="0" data-tab="tab-wdh" type="button">Waterdrop (WDH &bull; Q3 2026)</button>
+            <button class="tab-btn" id="tabbtn-huiz" role="tab" aria-selected="false" aria-controls="tab-huiz" tabindex="-1" data-tab="tab-huiz" type="button">Huize (HUIZ &bull; H1 &amp; 9M 2026)</button>
+            <button class="tab-btn" id="tabbtn-super" role="tab" aria-selected="false" aria-controls="tab-super" tabindex="-1" data-tab="tab-super" type="button">AntSure &amp; WeSure (Super-Apps)</button>
+            <button class="tab-btn" id="tabbtn-za" role="tab" aria-selected="false" aria-controls="tab-za" tabindex="-1" data-tab="tab-za" type="button">ZhongAn (6060.HK &bull; H1 2026)</button>
           </div>
 
-          <div class="card tab-panel active" id="tab-wdh">
-            <h4>Waterdrop Inc. (NYSE: WDH) — De-Risking the #1 Bear Fear Ahead of Yuanbao's Dec 17 Print</h4>
-            <p><strong>Q3 2026 Call (Dec 2, 2026):</strong> Revenue surged <strong>+40.4% YoY to RMB 1.37B</strong>, operating profit rose +20.8%, and management <strong>raised full-year 2026 operating profit growth guidance from &gt;10% to &gt;15%</strong>. Crucially, Waterdrop saw <strong>zero Q3 regulatory cliff</strong>: its <strong>Technical Service Income grew sequentially from RMB 488M (Q2) to RMB 502.2M (Q3 — 41% of insurance rev / 37% of total rev)</strong>, and analysts raised zero alarm on the Q&amp;A over either <em>Bao Xing He Yi</em> or CCTV's Nov 29 crowdfunding piece.</p>
-            <p><strong>Bullish read-through for Yuanbao:</strong> Waterdrop's print validates both resilient carrier demand for AI-matched digital traffic and operational continuity under active fee rules—while Yuanbao executes the same playbook with ~1/5th the staff (613 vs. ~3,018), ~3x the net margin (29.7% vs. 10.9%), 9x lower recent Black Cat complaints, and zero crowdfunding exposure.</p>
+          <div class="card tab-panel active" id="tab-wdh" role="tabpanel" aria-labelledby="tabbtn-wdh">
+            <h4>Waterdrop Inc. (NYSE: WDH) — Strong YoY Growth &amp; Resilient Tech Fees, Mixed Sequential Pace</h4>
+            <p><strong>Q3 2026 Call (Dec 2, 2026):</strong> Revenue rose <strong>+40.4% YoY to RMB 1.37B</strong> (though total revenue dipped <strong>-5.5% QoQ</strong> and insurance-related revenue dipped <strong>-7.6% QoQ</strong> from Q2), operating profit grew +20.8% YoY, and management <strong>raised FY2026 operating profit growth guidance from &gt;10% to &gt;15%</strong>. Notably, Waterdrop saw <strong>no Q3 regulatory cliff</strong>: <strong>Technical Service Income grew sequentially from RMB 488M (Q2) to RMB 502.2M (Q3 — 41% of insurance rev / 37% of total rev)</strong>, and analysts raised zero alarm on the Q&amp;A over either <em>Bao Xing He Yi</em> or CCTV's Nov 29 crowdfunding piece.</p>
+            <p><strong>Balanced read-through for Yuanbao:</strong> Waterdrop's print confirms resilient carrier demand for AI-matched traffic and operational continuity through Q3 (while reminding investors to watch sequential revenue seasonality)—and Yuanbao runs a similar tech-service playbook with ~1/5th the staff (613 vs. ~3,018), ~3x the net margin (29.7% vs. 10.9%), fewer recent 30-day Black Cat complaints, and zero crowdfunding exposure.</p>
           </div>
 
-          <div class="card tab-panel" id="tab-huiz">
+          <div class="card tab-panel" id="tab-huiz" role="tabpanel" aria-labelledby="tabbtn-huiz" hidden>
             <h4>Huize Holding (NASDAQ: HUIZ) — Great Retention, Tight Commission Economics</h4>
             <p><strong>H1 &amp; 9M 2026 Results:</strong> H1 GWP rose <strong>+29.8% YoY to RMB 4.20B</strong> with elite <strong>97.5% 13-month persistency</strong> on long-term life/savings policies, and international markets (HK, Singapore, Vietnam) now contribute ~30–50% of revenue.</p>
             <p><strong>Takeaway for Yuanbao:</strong> Huize is the cleanest listed peer on short-term conduct rules—and shows both the upside of Hong Kong expansion and why Yuanbao's automated AI software/system-service model (30% net margin) is structurally far more profitable than advisor-assisted long-term brokering (3.5% net margin).</p>
           </div>
 
-          <div class="card tab-panel" id="tab-super">
+          <div class="card tab-panel" id="tab-super" role="tabpanel" aria-labelledby="tabbtn-super" hidden>
             <h4>AntSure (Alipay) &amp; WeSure (WeChat) — Super-App Convenience Slightly Curbed</h4>
-            <p><strong>2026 Regulatory Updates:</strong> On June 3, 2026, Zhejiang NFRA issued a statutory <strong>RMB 300k (~$45k) regulatory fine</strong> (+ RMB 70k individual fine) on AntSure for off-contract policyholder benefits, while WeChat Pay is grey-testing two-step pre-debit insurance reminders. Sept 30 Articles 11, 12, 15, and 24 require super-apps to visually separate wallets, lending, and insurance and add jump-page disclosures.</p>
+            <p><strong>2026 Regulatory Updates:</strong> On June 3, 2026, Zhejiang NFRA issued a statutory <strong>RMB 300k (~$45k) regulatory fine</strong> (+ RMB 70k individual fine) on AntSure for off-contract policyholder benefits, while WeChat Pay provides pre-debit payment-reminder tools for recurring deductions. Sept 30 Articles 11, 12, 15, and 24 require super-apps to visually separate wallets, lending, and insurance and add jump-page disclosures.</p>
             <p><strong>Takeaway for Yuanbao:</strong> Super-apps remain formidable giants, but losing some of their frictionless "one-tap wallet" advantage incrementally levels the playing field for focused, licensed platforms like Yuanbao.</p>
           </div>
 
-          <div class="card tab-panel" id="tab-za">
+          <div class="card tab-panel" id="tab-za" role="tabpanel" aria-labelledby="tabbtn-za" hidden>
             <h4>ZhongAn Online P&amp;C (HKEX: 6060) — Proof That the Selloff Is Sector-Wide</h4>
             <p><strong>H1 2026 Results (Aug 25):</strong> Net profit jumped <strong>+132.2% YoY to RMB 1.55B</strong> on RMB 18.3B revenue (8.5% net margin). Yet ZhongAn shares are <strong>down ~48–49% YTD</strong> (trading around HK$8.23–$8.37 in early Dec).</p>
             <p><strong>Takeaway for Yuanbao:</strong> Seeing both ZhongAn (-48–49% YTD) and Waterdrop (-47% YTD) de-rate sharply alongside Yuanbao confirms that Wall Street is applying a broad "China online insurance" discount rather than flagging a Yuanbao-specific operational breakdown.</p>
@@ -979,7 +992,7 @@
         <div class="chapter-num">Part 05 &bull; 2031 Fair Value &amp; Scenario Model</div>
         <h2 class="chapter-title">What Could Yuanbao Be Worth in 2031? A Clean, Disciplined Framework</h2>
         <p>
-          Because Yuanbao trades below its net cash at roughly <strong>2.4x annualized earnings</strong>, any optimistic spreadsheet produces big numbers. To stay disciplined—neither hyped nor artificially pessimistic—we built a clean <strong>4-state, 5-year USD cash-flow model</strong> from today's <strong>$12.10/ADS</strong> entry price (constant spot FX <code>6.6809 CNY/USD</code>). In our Base Case, fixed-cost AI operating leverage roughly balances modest regulatory and mix friction, holding operating margin at <strong>30.0%</strong> (matching audited FY2025's 30.6% and modestly below 1H26's 32.8% peak).
+          Because Yuanbao trades near its liquid cash at roughly <strong>2.4x annualized earnings</strong>, any optimistic spreadsheet produces big numbers. To stay disciplined—neither hyped nor artificially pessimistic—we built a clean <strong>4-state, 5-year USD cash-flow model</strong> from today's <strong>$12.10/ADS</strong> entry price (constant spot FX <code>6.6809 CNY/USD</code>). In our Base Case, fixed-cost AI operating leverage roughly balances modest regulatory and mix friction, holding operating margin at <strong>30.0%</strong> (matching audited FY2025's 30.6% and modestly below 1H26's 32.8%), while incorporating China's enacted <strong>100% R&amp;D super-deduction</strong> (reducing Base operating EIT from 15.0% to <strong>12.2%–12.6%</strong>, clearing Hong Kong's 15.0% Pillar Two floor via Mainland China's 10% dividend WHT under OECD GloBE Art. 4.3.2(e)).
         </p>
       </div>
 
@@ -994,29 +1007,29 @@
           <div class="card">
             <span class="badge badge-neu" style="margin-bottom:0.5rem;">Why Not a Simple 1-Year P/E?</span>
             <h4>Cash Accumulation Matters Hugely</h4>
-            <p>Slapping a 10x P/E on next year's earnings ignores that Yuanbao already holds <strong>$609M of excess cash</strong> and will generate $1B+ of additional free cash flow over the next five years—and a single P/E cannot separate normal business growth from VIE tail risk.</p>
+            <p>Slapping a 10x P/E on next year's earnings ignores that Yuanbao already holds <strong>$609M of estimated excess liquidity</strong> ($439M strict net cash) and can generate $1B+ of additional free cash flow over five years—and a single P/E cannot separate operations from VIE tail risk.</p>
           </div>
           <div class="card" style="border-color:#BFDBFE; background:#F8FAFC;">
             <span class="badge badge-blue" style="margin-bottom:0.5rem;">Our 5-Year Approach</span>
             <h4>Operating Value + Haircut Cash + Explicit Tail Risk</h4>
-            <p>We project 5 years of after-tax operating profit (NOPAT) at a <strong>15% HNTE rate</strong> (plus 10% corporate-level PRC dividend WHT on upstreamed payouts), value the 2031 business against comparable US digital insurance marketplaces (<code>EVER ~11.7x</code>, <code>MAX ~10x</code>, <code>QNST ~13.5x</code>), credit onshore cash conservatively at <strong>60%</strong>, and isolate China-ADR tail risk cleanly in a <strong>12% Catastrophe state</strong>.</p>
+            <p>We project 5 years of after-tax operating profit (NOPAT) under <strong>15% HNTE + enacted 100% R&amp;D super-deduction</strong> (plus 10% corporate-level PRC dividend WHT on upstreamed payouts), value 2031 operations across exit multiples from <strong>0.0x (no re-rating) to 12.0x</strong>, credit onshore cash conservatively at <strong>60%</strong>, and isolate China-ADR tail risk in a <strong>12% Catastrophe state</strong>.</p>
           </div>
         </div>
 
         <!-- Clean 4-State Executive Scenario Summary Table -->
-        <div class="table-container" style="margin-top:1.5rem;">
+        <div class="table-container" tabindex="0" role="region" aria-label="2031 scenario return summary table" style="margin-top:1.5rem;">
           <div class="table-header-bar">
-            <h4>2031 Scenario Return Summary (From $12.10/ADS on Dec 11, 2026)</h4>
-            <span>All Figures in USD &bull; Constant FX 6.6809 &bull; 10% Corporate PRC WHT + 0% Cayman WHT + $0.05 ADR Fee</span>
+            <h4>2031 Scenario Return Summary (From $12.10/ADS on Dec 10 Close)</h4>
+            <span>All Figures in USD &bull; Constant FX 6.6809 &bull; Enacted R&amp;D Tax Rule + 10% Corp PRC WHT + $0.05 ADR Fee</span>
           </div>
           <table class="compact-table">
             <thead>
               <tr>
-                <th>Scenario</th>
-                <th class="num">Prob.</th>
+                <th>Scenario (Analyst-Assigned Weights)</th>
+                <th class="num">Prob.*</th>
                 <th class="num">5Y CAGR</th>
                 <th class="num">2031 EBIT</th>
-                <th class="num">Multiple</th>
+                <th class="num">Exit Mult.</th>
                 <th class="num">2031 Price</th>
                 <th class="num">5Y Divs</th>
                 <th class="num">MOIC</th>
@@ -1032,10 +1045,10 @@
                 <td class="num">—</td>
                 <td class="num">Offshore Cash</td>
                 <td class="num" style="color:var(--accent-red);">$1.11</td>
-                <td class="num">$2.08</td>
-                <td class="num">0.26x</td>
-                <td class="num" style="color:var(--accent-red);">-45.2%</td>
-                <td class="num">$2,637</td>
+                <td class="num">$2.16</td>
+                <td class="num">0.27x</td>
+                <td class="num" style="color:var(--accent-red);">-44.8%</td>
+                <td class="num">$2,704</td>
               </tr>
               <tr>
                 <td><strong>Bear (Slower Growth)</strong></td>
@@ -1043,11 +1056,11 @@
                 <td class="num">5.0%</td>
                 <td class="num">24.0%</td>
                 <td class="num">6.5x</td>
-                <td class="num">$46.65</td>
-                <td class="num">$5.20</td>
-                <td class="num">4.29x</td>
-                <td class="num" style="color:var(--accent-green);">+36.5%</td>
-                <td class="num">$42,859</td>
+                <td class="num">$47.69</td>
+                <td class="num">$5.37</td>
+                <td class="num">4.39x</td>
+                <td class="num" style="color:var(--accent-green);">+37.2%</td>
+                <td class="num">$43,852</td>
               </tr>
               <tr class="highlight-row">
                 <td><strong>Base (Steady Compounder)</strong></td>
@@ -1055,11 +1068,11 @@
                 <td class="num">11.8%</td>
                 <td class="num">30.0%</td>
                 <td class="num">9.0x</td>
-                <td class="num"><strong>$89.37</strong></td>
-                <td class="num"><strong>$9.26</strong></td>
-                <td class="num"><strong>8.15x</strong></td>
-                <td class="num" style="color:var(--accent-green);"><strong>+56.9%</strong></td>
-                <td class="num"><strong>$81,517</strong></td>
+                <td class="num"><strong>$91.68</strong></td>
+                <td class="num"><strong>$9.55</strong></td>
+                <td class="num"><strong>8.37x</strong></td>
+                <td class="num" style="color:var(--accent-green);"><strong>+57.8%</strong></td>
+                <td class="num"><strong>$83,661</strong></td>
               </tr>
               <tr>
                 <td><strong>Bull (Shakeout Winner)</strong></td>
@@ -1067,24 +1080,27 @@
                 <td class="num">16.9%</td>
                 <td class="num">33.0%</td>
                 <td class="num">12.0x</td>
-                <td class="num">$148.01</td>
-                <td class="num">$13.77</td>
-                <td class="num">13.37x</td>
-                <td class="num" style="color:var(--accent-green);">+74.5%</td>
-                <td class="num">$133,696</td>
+                <td class="num">$151.33</td>
+                <td class="num">$14.14</td>
+                <td class="num">13.68x</td>
+                <td class="num" style="color:var(--accent-green);">+75.5%</td>
+                <td class="num">$136,751</td>
               </tr>
               <tr class="total-row">
-                <td><strong>Probability-Weighted Expected</strong></td>
+                <td><strong>4-State Probability-Weighted Summary</strong></td>
                 <td class="num"><strong>100%</strong></td>
-                <td class="num" colspan="3" style="text-align:center; font-family:var(--font-sans); font-weight:500;">Dated Cash-Flow Weighted (Incl. 12% Tail Risk)</td>
+                <td class="num" colspan="3" style="text-align:center; font-family:var(--font-sans); font-weight:500;">IRR of Probability-Weighted Cash Flows</td>
                 <td class="num">—</td>
                 <td class="num">—</td>
-                <td class="num"><strong>7.36x</strong></td>
-                <td class="num" style="color:var(--accent-green);"><strong>+53.5%</strong></td>
-                <td class="num"><strong>$73,596</strong></td>
+                <td class="num"><strong>7.54x</strong></td>
+                <td class="num" style="color:var(--accent-green);"><strong>+54.4%</strong></td>
+                <td class="num"><strong>$75,408</strong></td>
               </tr>
             </tbody>
           </table>
+          <div style="padding:0.75rem 1rem; font-size:0.78rem; color:var(--ink-secondary); background:var(--bg-subtle); border-top:1px solid var(--border-hairline); line-height:1.55;">
+            <strong>Three Return Metrics Shown Explicitly:</strong> (1) <strong>IRR of Probability-Weighted Dated Cash Flows: +54.4%</strong> (primary cash-flow timing metric—avoids averaging a 3-year Catastrophe IRR with 5-year survival IRRs); (2) <strong>Expected Cumulative MOIC: 7.54x</strong> ($75,408 per $10k; <strong>+49.8%</strong> 5-year annualized equivalent); (3) <strong>Weighted Average of Scenario IRRs: +44.3%</strong>. <em>*Scenario probabilities (12% / 23% / 45% / 20%) reflect transparent analyst judgment, not option-implied market odds; use the sandbox below to test any tail risk up to 65%.</em>
+          </div>
         </div>
 
         <!-- Clean 4 Scenario Cards -->
@@ -1092,26 +1108,26 @@
           <div class="scen-card" style="cursor:default; border-color:#FECACA; background:#FEF2F2;">
             <div class="scen-name" style="color:var(--accent-red);">Catastrophe (12%)</div>
             <div class="scen-price" style="color:var(--accent-red);">$1.11</div>
-            <div class="scen-irr neg">-45.2% IRR (Yr 3)</div>
-            <div class="scen-meta">VIE/delist tail &bull; 75% offshore cash + $2.08 divs &bull; 0.26x MOIC</div>
+            <div class="scen-irr neg">-44.8% IRR (Yr 3)</div>
+            <div class="scen-meta">VIE/delist tail &bull; 75% offshore cash + $2.16 divs &bull; 0.27x MOIC</div>
           </div>
           <button class="scen-card" data-preset="bear" type="button">
             <div class="scen-name">Bear (23%)</div>
-            <div class="scen-price">$46.65</div>
-            <div class="scen-irr pos">+36.5% IRR</div>
-            <div class="scen-meta">5.0% CAGR &bull; 24.0% EBIT &bull; 6.5x mult &bull; 4.29x MOIC</div>
+            <div class="scen-price">$47.69</div>
+            <div class="scen-irr pos">+37.2% IRR</div>
+            <div class="scen-meta">5.0% CAGR &bull; 24.0% EBIT &bull; 12.8% EIT &bull; 6.5x mult &bull; 4.39x MOIC</div>
           </button>
           <button class="scen-card selected" data-preset="base" type="button">
             <div class="scen-name">Base (45%)</div>
-            <div class="scen-price">$89.37</div>
-            <div class="scen-irr pos">+56.9% IRR</div>
-            <div class="scen-meta">11.8% CAGR &bull; 30.0% EBIT &bull; 9.0x mult &bull; 8.15x MOIC</div>
+            <div class="scen-price">$91.68</div>
+            <div class="scen-irr pos">+57.8% IRR</div>
+            <div class="scen-meta">11.8% CAGR &bull; 30.0% EBIT &bull; 12.6% EIT &bull; 9.0x mult &bull; 8.37x MOIC</div>
           </button>
           <button class="scen-card" data-preset="bull" type="button">
             <div class="scen-name">Bull (20%)</div>
-            <div class="scen-price">$148.01</div>
-            <div class="scen-irr pos">+74.5% IRR</div>
-            <div class="scen-meta">16.9% CAGR &bull; 33.0% EBIT &bull; 12.0x mult &bull; 13.37x MOIC</div>
+            <div class="scen-price">$151.33</div>
+            <div class="scen-irr pos">+75.5% IRR</div>
+            <div class="scen-meta">16.9% CAGR &bull; 33.0% EBIT &bull; 13.0% EIT &bull; 12.0x mult &bull; 13.68x MOIC</div>
           </button>
         </div>
 
@@ -1120,7 +1136,7 @@
           <div class="sandbox-top">
             <div>
               <h4>Test Your Own Assumptions — Interactive 2031 Fair Value Sandbox</h4>
-              <p id="sandboxPresetNote" style="font-size:0.83rem; color:var(--ink-muted); margin:0.2rem 0 0;">Click Bear, Base, or Bull above—or drag any slider below to stress-test higher tail risk (up to 65%) or upside re-rating.</p>
+              <p id="sandboxPresetNote" style="font-size:0.83rem; color:var(--ink-muted); margin:0.2rem 0 0;">Click Bear, Base, or Bull above—or drag any slider below to test true zero-re-rating (0.0x exit multiple) or tail risk up to 65%.</p>
             </div>
             <button class="reset-btn" id="resetSandbox" type="button">Reset to Base Case</button>
           </div>
@@ -1138,9 +1154,9 @@
                 <div class="slider-hint">Current 1H26 run-rate = 32.8% (FY25 = 30.6%). Bear: 24.0% | Base: 30.0% | Bull: 33.0%.</div>
               </div>
               <div class="slider-group">
-                <div class="slider-head"><label for="slTax">Long-Run Corporate Income Tax Rate</label><span id="valTax">15.0%</span></div>
-                <input type="range" id="slTax" min="12" max="25" step="0.5" value="15.0" />
-                <div class="slider-hint">15.0% HNTE statutory rate (+ 10% corporate PRC dividend WHT modeled separately on upstreamed payouts).</div>
+                <div class="slider-head"><label for="slTax">2031 Effective Operating Tax Rate (Post R&amp;D Super-Ded.)</label><span id="valTax">12.6%</span></div>
+                <input type="range" id="slTax" min="8.0" max="25.0" step="0.2" value="12.6" />
+                <div class="slider-hint">15.0% HNTE less ~2.4 pts enacted R&amp;D super-deduction = 12.6% Base (Bear 12.8%, Bull 13.0%) + 10% corp. PRC div WHT clears 15% Pillar Two floor.</div>
               </div>
               <div class="slider-group">
                 <div class="slider-head"><label for="slCash">Market Credit Given to Onshore Cash in 2031</label><span id="valCash">60%</span></div>
@@ -1149,59 +1165,60 @@
               </div>
               <div class="slider-group">
                 <div class="slider-head"><label for="slMult">2031 Exit Multiple (EV / After-Tax Operating Profit)</label><span id="valMult">9.0x</span></div>
-                <input type="range" id="slMult" min="3.0" max="16.0" step="0.5" value="9.0" />
-                <div class="slider-hint">Bear: 6.5x | Base: 9.0x (~23% below US peer EVER ~11.7x; MAX ~10x) | Bull: 12.0x | Re-rating: 15.0x.</div>
+                <input type="range" id="slMult" min="0.0" max="16.0" step="0.5" value="9.0" />
+                <div class="slider-hint">0.0x–1.0x = No Re-Rating (business valued at $0–1x) | 6.5x = Bear mult | 9.0x = Base (~23% below EVER ~11.7x) | 12.0x = Bull.</div>
               </div>
               <div class="slider-group" style="margin-bottom:0;">
                 <div class="slider-head"><label for="slCat">Catastrophe / Tail-Risk Probability (Year 3 VIE/Delist)</label><span id="valCat">12%</span></div>
                 <input type="range" id="slCat" min="0" max="65" step="1" value="12" />
-                <div class="slider-hint">Blends your active survival case above with Year 3 offshore-only recovery ($1.11/ADS + $2.08 prior dividends).</div>
+                <div class="slider-hint">2-state blend of your active survival case above with Year 3 offshore-only recovery ($1.11/ADS + $2.16 prior dividends).</div>
               </div>
             </div>
 
             <div class="sandbox-output">
               <div class="out-main">
                 <div class="out-label">2031 Implied Fair Value / ADS</div>
-                <div class="out-big" id="outPrice">$89.37</div>
-                <div style="font-family:var(--font-mono); font-size:0.95rem; font-weight:700;" id="outIrr">+56.9% / yr</div>
+                <div class="out-big" id="outPrice">$91.68</div>
+                <div style="font-family:var(--font-mono); font-size:0.95rem; font-weight:700;" id="outIrr">+57.8% / yr</div>
               </div>
-              <div class="out-row"><span>5-Year Cumulative Net Dividends</span><span id="outDivs">+$9.26 / ADS</span></div>
-              <div class="out-row"><span>Survival Return ($10k Invested)</span><span id="outMoic">8.15x ($81,517)</span></div>
-              <div class="out-row"><span>2031 After-Tax Operating Profit</span><span id="outNopat">$360.6M</span></div>
-              <div class="out-row"><span>2031 Ending Excess Cash</span><span id="outCash">$1,663M</span></div>
+              <div class="out-row"><span>5-Year Cumulative Net Dividends</span><span id="outDivs">+$9.55 / ADS</span></div>
+              <div class="out-row"><span>Survival Return ($10k Invested)</span><span id="outMoic">8.37x ($83,661)</span></div>
+              <div class="out-row"><span>2031 After-Tax Operating Profit</span><span id="outNopat">$370.8M</span></div>
+              <div class="out-row"><span>2031 Ending Excess Cash</span><span id="outCash">$1,695M</span></div>
               <div class="out-row" style="margin-top:0.5rem; padding-top:0.65rem; border-top:1px solid var(--border-strong);">
-                <span><strong>2-State Blend (Active Case + Tail Risk)</strong></span>
-                <span id="outExpIrr" style="font-size:0.95rem;">+52.9% (7.21x)</span>
+                <span><strong>2-State Wtd-CF IRR (Active + Tail)</strong></span>
+                <span id="outExpIrr" style="font-size:0.95rem;">+53.8% (7.39x)</span>
               </div>
               <p style="font-size:0.75rem; color:var(--ink-muted); margin:0.75rem 0 0; line-height:1.48;">
-                Try dragging Growth to <strong>0%</strong>, Margin to <strong>18%</strong>, Multiple to <strong>5.0x</strong>, and Tail Risk to <strong>25%</strong>: because today's $12.10 entry price assigns almost zero value to the operating business, downside comes primarily from cross-border/VIE tail risk rather than ordinary operating deceleration.
+                <strong>2-State vs. 4-State Note:</strong> This sandbox blends <em>only</em> your active survival scenario with Catastrophe (88% Base + 12% Cat = <strong>+53.8% / 7.39x</strong>), whereas the 4-state table above weights Bear, Base, Bull &amp; Catastrophe together (<strong>+54.4% / 7.54x</strong>). Try dragging <strong>Exit Multiple down to 0.0x</strong>: even if the market values Yuanbao's entire operating business at $0 in 2031, accumulated cash + dividends still produce <strong>$22.07 + $9.71 divs (+25.3% IRR)</strong>!
               </p>
             </div>
           </div>
         </div>
 
-        <!-- Payoff Chart + 3x3 Sensitivity Grid -->
+        <!-- Payoff Chart + 4x3 Operations vs Exit Multiple Matrix (Including True 1.0x No-Re-Rating) -->
         <div class="two-col">
           <div class="chart-card" style="margin:0;">
             <div class="chart-header">
               <h4>Cumulative USD Proceeds on $10,000 Invested</h4>
-              <span>Entry: $12.10/ADS (Dec 10, 2026)</span>
+              <span>Entry: $12.10/ADS (Dec 10 Close) &bull; Dynamically Synced</span>
             </div>
             <div class="chart-canvas-wrap" style="height:270px;">
               <canvas id="payoffChart"></canvas>
             </div>
           </div>
 
-          <div class="table-container" style="margin:0; display:flex; flex-direction:column; justify-content:space-between;">
+          <div class="table-container" tabindex="0" role="region" aria-label="4 by 3 exit multiple sensitivity matrix including 1.0x no re-rating column" style="margin:0; display:flex; flex-direction:column; justify-content:space-between;">
             <div>
               <div class="table-header-bar">
-                <h4>Operations vs. Sentiment: 3&times;3 Return Matrix</h4>
-                <span>2031 Price / ADS &amp; 5-Year USD IRR</span>
+                <h4>Exit Multiple Scenarios: 4&times;3 Return Matrix (Incl. No Re-Rating)</h4>
+                <span>2031 Price / ADS &amp; 5-Year USD IRR (at 60% Cash Credit)</span>
               </div>
               <table class="compact-table">
                 <thead>
                   <tr>
                     <th>Operating Path</th>
+                    <th class="num">No Re-Rate (1.0x)</th>
                     <th class="num">Bear (6.5x)</th>
                     <th class="num">Base (9.0x)</th>
                     <th class="num">Bull (12.0x)</th>
@@ -1209,28 +1226,32 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>Bear Ops</strong><br><span style="font-size:0.73rem;">$211.0M NOPAT</span></td>
-                    <td class="num">$46.65<br><span style="color:var(--accent-green);">+36.5%</span></td>
-                    <td class="num">$57.62<br><span style="color:var(--accent-green);">+41.8%</span></td>
-                    <td class="num">$70.77<br><span style="color:var(--accent-green);">+47.3%</span></td>
+                    <td><strong>Bear Ops</strong><br><span style="font-size:0.73rem;">$216.4M NOPAT</span></td>
+                    <td class="num">$22.90<br><span style="color:var(--accent-green);">+20.7%</span></td>
+                    <td class="num">$47.69<br><span style="color:var(--accent-green);">+37.2%</span></td>
+                    <td class="num">$58.94<br><span style="color:var(--accent-green);">+42.6%</span></td>
+                    <td class="num">$72.43<br><span style="color:var(--accent-green);">+48.1%</span></td>
                   </tr>
                   <tr class="highlight-row">
-                    <td><strong>Base Ops</strong><br><span style="font-size:0.73rem; font-weight:400;">$360.6M NOPAT</span></td>
-                    <td class="num">$70.62<br><span style="color:var(--accent-green);">+50.5%</span></td>
-                    <td class="num"><strong>$89.37</strong><br><span style="color:var(--accent-green);"><strong>+56.9%</strong></span></td>
-                    <td class="num">$111.85<br><span style="color:var(--accent-green);">+63.2%</span></td>
+                    <td><strong>Base Ops</strong><br><span style="font-size:0.73rem; font-weight:400;">$370.8M NOPAT</span></td>
+                    <td class="num">$29.86<br><span style="color:var(--accent-green);">+31.1%</span></td>
+                    <td class="num">$72.40<br><span style="color:var(--accent-green);">+51.5%</span></td>
+                    <td class="num"><strong>$91.68</strong><br><span style="color:var(--accent-green);"><strong>+57.8%</strong></span></td>
+                    <td class="num">$114.79<br><span style="color:var(--accent-green);">+64.2%</span></td>
                   </tr>
                   <tr>
-                    <td><strong>Bull Ops</strong><br><span style="font-size:0.73rem;">$497.3M NOPAT</span></td>
-                    <td class="num">$91.19<br><span style="color:var(--accent-green);">+60.7%</span></td>
-                    <td class="num">$117.02<br><span style="color:var(--accent-green);">+67.6%</span></td>
-                    <td class="num">$148.01<br><span style="color:var(--accent-green);">+74.5%</span></td>
+                    <td><strong>Bull Ops</strong><br><span style="font-size:0.73rem;">$509.0M NOPAT</span></td>
+                    <td class="num">$34.87<br><span style="color:var(--accent-green);">+39.0%</span></td>
+                    <td class="num">$93.17<br><span style="color:var(--accent-green);">+61.6%</span></td>
+                    <td class="num">$119.61<br><span style="color:var(--accent-green);">+68.5%</span></td>
+                    <td class="num">$151.33<br><span style="color:var(--accent-green);">+75.5%</span></td>
                   </tr>
                 </tbody>
               </table>
             </div>
-            <div style="padding:0.85rem 1rem; font-size:0.78rem; color:var(--ink-muted); background:var(--bg-subtle); border-top:1px solid var(--border-hairline);">
-              <strong>Probability Sensitivity:</strong> Shifting Base probability down by 10% (into Bear &amp; Catastrophe) moves Expected IRR to <strong>+51.1%</strong>; shifting Base up by 10% moves Expected IRR to <strong>+55.7%</strong>. Gain-to-Loss Asymmetry Ratio: <strong>73.0x</strong>.
+            <div style="padding:0.85rem 1rem; font-size:0.77rem; color:var(--ink-secondary); background:var(--bg-subtle); border-top:1px solid var(--border-hairline); line-height:1.52;">
+              <strong>Base Return Decomposition &amp; Stress Checks:</strong> At <strong>0.0x EV/NOPAT</strong> (business valued at $0), Base cash + dividends alone deliver <strong>$22.07 + $9.71 divs (+25.3% IRR)</strong>; at <strong>0.5x</strong> (today's strict-cash implied multiple), <strong>$25.97 (+28.3% IRR)</strong>. Re-rating from 0.0x &rarr; 9.0x adds +$69.45/ADS (+25.3% &rarr; +57.8%).<br />
+              <strong>Key Sensitivities:</strong> Strict Cash ($439.3M): <strong>$89.40 (+57.1%)</strong> &bull; Zero Starting Cash: <strong>$83.50 (+55.3%)</strong> &bull; +1.5%/yr Gross Dilution Stress: <strong>$85.09 (+55.5%)</strong> &bull; Catastrophe Recovery 50%/75%/100%: <strong>+54.3% / +54.4% / +54.4%</strong> &bull; Base Prob &plusmn;10%: <strong>+51.9% / +56.6%</strong> &bull; Asymmetry: <strong>75.7x</strong>.
             </div>
           </div>
         </div>
@@ -1238,18 +1259,68 @@
         <!-- Clean Collapsible Model Assumptions & Institutional Disclosures Appendix -->
         <div style="margin-top:1.75rem;">
           <details class="audit-accordion">
-            <summary>Model Methodology, Tax Mechanics &amp; Institutional Disclosures (PFIC, EGC Controls &amp; Evergreen)</summary>
+            <summary>Model Methodology, Fixed Assumptions Table &amp; Institutional Disclosures (R&amp;D Tax, PFIC, EGC Controls &amp; Dilution)</summary>
             <div class="accordion-body">
               <div class="two-col" style="margin-top:1rem;">
                 <div>
-                  <p><strong>Starting Base &amp; Share Unit:</strong> <code>1 ADS = 6 Class A ordinary shares</code>, starting from fully diluted <strong>48.19M ADSs</strong> (not 45.22M basic). Five-year compounding begins from annualized 1H 2026 revenue (<strong>$810.7M</strong>, +7.4% above TTM $754.6M). Stock-based compensation stays deducted inside GAAP EBIT (noting the 2024 Equity Incentive Plan includes a 1.5% annual evergreen provision if unallocated shares fall below 3%, and per the FY25 20-F the Board may also, at its full discretion at any time during the year, increase the unallocated pool by any amount deemed necessary and reasonable).</p>
-                  <p><strong>Corporate WHT, Buybacks &amp; ADR Fees:</strong> Per the FY25 20-F, Cayman imposes <strong>0% WHT</strong> and non-PRC ADS holders pay <strong>0% PRC WHT</strong>—the 10% PRC dividend WHT is paid at the <em>corporate level</em> when onshore subsidiaries upstream cash (deducted from corporate cash in our model). Investor dividends deduct Citibank's Deposit Agreement maximum <strong>$0.05/ADS</strong> fee. Buybacks are capped at Yuanbao's actual 82-day annualized pace (<strong>$7.1M/yr</strong> Base/Bull, $3.0M/yr Bear) using non-circular midpoint pricing.</p>
+                  <p><strong>Starting Base &amp; SBC Treatment:</strong> <code>1 ADS = 6 Class A ordinary shares</code>, starting from fully diluted <strong>48.19M ADSs</strong> (not 45.22M basic). Five-year compounding begins from annualized 1H 2026 revenue (<strong>$810.7M</strong>, +7.4% above TTM $754.6M). Stock-based compensation stays expensed 100% inside GAAP EBIT/NOPAT so it is not double-counted; separately, our <strong>+1.5%/yr unmodeled gross dilution stress test</strong> (51.17M ending ADSs) reduces Base fair value modestly to <strong>$85.09 (+55.5% IRR)</strong>. Note: per the FY25 20-F, the 2024 Equity Incentive Plan has a 1.5% annual evergreen if unallocated shares fall below 3%, and the Board may increase the unallocated pool at its discretion.</p>
+                  <p><strong>Enacted R&amp;D Super-Deduction &amp; Pillar Two Compliance:</strong> Models China's permanent <strong>100% R&amp;D super-deduction</strong> (MOF/STA Ann. [2023] No. 7) at a conservative <strong>80% qualifying ratio</strong> (below FY23 Note 8's empirical 84.7%), with R&amp;D smoothly scaling down from 7.6% of revenue (1H26) to 6.0% Base / 5.5% Bull / 6.5% Bear. Under Hong Kong's enacted Pillar Two IIR (June 6, 2025) and <strong>OECD GloBE Art. 4.3.2(e)</strong>, Mainland China's 10% corporate dividend WHT allocates back to Mainland China as Adjusted Covered Taxes—keeping Base (15.2%) and Bull (16.0%) above 15.0% naturally, while Bear is floored at 12.8% EIT / 15.0% GloBE ETR in 2029–31.</p>
                 </div>
                 <div>
-                  <p><strong>Peer Multiple Anchors &amp; China-Discount Reality Check:</strong> Valued against US digital paid-traffic insurance marketplaces—<strong>EverQuote (EVER, ~11.7x EV/NOPAT / ~9.3x EV/EBIT)</strong>, <strong>MediaAlpha (MAX, ~10x)</strong>, and <strong>QuinStreet (QNST, ~13.5x)</strong>. Our 9.0x Base multiple sits at a <strong>~23% discount to EverQuote</strong>. Skeptics rightly note Waterdrop (WDH) trades at ~5x P/E and ~0x EV/EBIT (~$359M mkt cap vs. ~$415M cash), though WDH carries 10.9% net margins, 3,018 staff, and direct crowdfunding exposure—and even if China multiples stay stuck at <strong>6.5x</strong>, our 3&times;3 matrix still shows <strong>$70.62 (+50.5% IRR)</strong> on Base operations.</p>
-                  <p><strong>Tail-Risk Isolation (12% Catastrophe):</strong> Isolates China-ADR-specific tail risks (forced unconvertible delisting, VIE invalidation, or capital-control freeze) rather than double-counting global geopolitical shocks. Recovers 75% of FY25 audited offshore cash ($71.6M &rarr; $1.11/ADS) plus Year 1–2 dividends ($2.08).</p>
+                  <p><strong>Peer Multiple Anchors &amp; True No-Re-Rating Context:</strong> Valued against US digital paid-traffic insurance marketplaces—<strong>EverQuote (EVER, ~11.7x EV/NOPAT / ~9.3x EV/EBIT)</strong>, <strong>MediaAlpha (MAX, ~10x)</strong>, and <strong>QuinStreet (QNST, ~13.5x)</strong>. Our 9.0x Base multiple sits at a <strong>~23% discount to EverQuote</strong>. Crucially, because Yuanbao currently trades near ~0x–0.5x EV/NOPAT (similar to Waterdrop at ~0x EV/EBIT / ~5x P/E), even 6.5x represents substantial re-rating—which is why our 4&times;3 matrix explicitly includes a <strong>1.0x No-Re-Rating column ($29.86 / +31.1% Base IRR)</strong> and our sandbox allows testing down to <strong>0.0x ($22.07 / +25.3% IRR)</strong>.</p>
+                  <p><strong>Tail-Risk Isolation (12% Catastrophe):</strong> Isolates China-ADR-specific tail risks (forced unconvertible delisting, VIE invalidation, or capital-control freeze). Recovers 75% of FY25 audited offshore cash ($71.6M &rarr; $1.11/ADS) plus Year 1–2 net dividends ($2.16). Testing 50% vs. 100% offshore recovery moves the 4-state Wtd-CF IRR by only 0.1 pts (+54.3% to +54.4%).</p>
                 </div>
               </div>
+
+              <!-- Fixed Model Assumptions Table -->
+              <div class="table-container" tabindex="0" role="region" aria-label="Fixed model parameters not controlled by sliders" style="margin:1rem 0 0.9rem;">
+                <div class="table-header-bar">
+                  <h4>Fixed / Unadjustable Model Parameters (Full Transparency)</h4>
+                  <span>Held Constant Inside Sandbox Solver</span>
+                </div>
+                <table class="compact-table">
+                  <thead>
+                    <tr>
+                      <th>Parameter</th>
+                      <th>Modeled Value</th>
+                      <th>Basis / Sensitivity</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Starting Excess Liquidity</strong></td>
+                      <td>$608.7M (Strict Alt: $439.3M)</td>
+                      <td>Unaudited Q2 unrestricted cash minus div &amp; est. buffer; strict $439.3M &rarr; $89.40 Base (-$2.28).</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Diluted ADS Count / FX</strong></td>
+                      <td>48.187M ADSs / 6.6809 CNY/USD</td>
+                      <td>Q2 2026 diluted ordinary shares (289.122M &divide; 6); constant spot FX through 2031.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Dividend Payout / Corp WHT / ADR Fee</strong></td>
+                      <td>25% Bear / 30% Base / 35% Bull &bull; 10% PRC WHT &bull; $0.05/ADS</td>
+                      <td>0% Cayman WHT &amp; 0% non-PRC holder WHT per FY25 20-F; 10% PRC WHT paid at corporate level.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Annual Share Buybacks</strong></td>
+                      <td>$7.1M/yr (Base/Bull) &bull; $3.0M/yr (Bear)</td>
+                      <td>Capped at actual 82-day executed pace ($1.6M Jun 10–Aug 31); retired at midpoint entry/exit price.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Cash Interest / Sales-to-Capital</strong></td>
+                      <td>1.5% net after-tax yield / 40.0x incremental</td>
+                      <td>Asset-light software reinvestment; minimal CapEx (~¥6M/yr historically).</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Scenario Weights (4-State)</strong></td>
+                      <td>12% Cat / 23% Bear / 45% Base / 20% Bull</td>
+                      <td>Analyst judgment (not option-implied); Base &plusmn;10% sensitivity = +51.9% to +56.6% Wtd-CF IRR.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
               <div style="margin-top:0.85rem; padding-top:0.85rem; border-top:1px dashed var(--border-hairline); font-size:0.83rem; color:var(--ink-secondary);">
                 <p style="margin:0 0 0.5rem;"><strong>PFIC Notice (U.S. Taxable Investors):</strong> Per the FY2025 Form 20-F, because cash and investments exceed 50% of assets, Yuanbao believes it was a Passive Foreign Investment Company (PFIC) for U.S. federal tax purposes in 2025; U.S. taxable investors should consult a tax advisor regarding QEF or mark-to-market elections.</p>
                 <p style="margin:0;"><strong>Internal Controls / EGC Note:</strong> While PwC has issued unqualified audit opinions since 2021, Item 15 of the FY2025 Form 20-F discloses an unremediated material weakness regarding insufficient U.S. GAAP technical staff for equity transactions—a standard disclosure for newly listed Emerging Growth Companies, currently under remediation.</p>
@@ -1266,7 +1337,7 @@
         <div class="chapter-num">Part 06 &bull; Looking Ahead</div>
         <h2 class="chapter-title">What to Watch on December 17 (Q3 Earnings) — And 3 Concrete Risks</h2>
         <p>
-          Yuanbao reports <strong>Q3 2026 earnings on Thursday, December 17, 2026</strong>. Because the 8-Ministry Online Marketing Measures took effect on September 30 (the final day of Q3), Q3's reported numbers will reflect pre-rule momentum—making <strong>management's live commentary on Q4 conversion, ad costs, fee mix, and buyback execution</strong> the main event.
+          Yuanbao reports <strong>Q3 2026 earnings on Thursday, December 17, 2026</strong>. Because the 8-Ministry Online Marketing Measures took effect on September 30 (the final day of Q3), Q3's reported numbers will reflect pre-rule momentum—making <strong>management's live commentary on Q4 conversion, ad costs, fee mix, tax rate, and buyback execution</strong> the main event.
         </p>
         <p>
           Stay constructive where the economics warrant it, and stay disciplined by tracking three clear, measurable risks that would challenge the thesis:
@@ -1297,9 +1368,9 @@
           <ul style="margin:0.5rem 0 0; padding-left:1.25rem; font-size:0.9rem; color:var(--ink-secondary); line-height:1.68;">
             <li><strong>Revenue Mix &amp; Carrier Fee Check:</strong> Did core System Services rebound sequentially from Q2's RMB 881.9M, and is carrier-paid Advertising Services incremental revenue or a lower-margin reclassification of System Services?</li>
             <li><strong>Disclosure Transparency Check:</strong> Post-IPO, management stopped reporting active-user retention, carrier count, and quarterly policy volumes (and declined Q2 analyst questions from Goldman Sachs &amp; Haitong on Advertising Services margin and ticket size). Restoring quarterly policy count &amp; Advertising margin transparency would be a major institutional trust catalyst.</li>
-            <li><strong>Early Q4 Regulatory Read-Through:</strong> How did conversion rates and customer acquisition costs trend in October and November following the Sept 30 rules and WeChat Pay pre-debit reminder tests?</li>
-            <li><strong>Tax Rate Confirmation:</strong> Did Q3's effective tax rate stay comfortably in the 12.5%–15.0% range, confirming the tax transition is on track?</li>
-            <li><strong>Shareholder Return &amp; VC Block-Trade Update:</strong> How many ADSs were repurchased from September through December at $10.20–$12.10, and has management used private block trades to absorb exiting VC blocks (such as HIKE Capital / Lunar Link's Dec 3 Form 144 filing for 233,007 ADSs)?</li>
+            <li><strong>Early Q4 Regulatory Read-Through:</strong> How did conversion rates and customer acquisition costs trend in October and November following the Sept 30 official rules and payment-wallet reminder prompts?</li>
+            <li><strong>Effective Tax Rate &amp; R&amp;D Super-Deduction Confirmation:</strong> Did Q3's effective tax rate stay in the ~12%–14% range, empirically confirming the R&amp;D super-deduction offset as Kechuang operates under its 12.5% SE / 15% HNTE regime?</li>
+            <li><strong>Shareholder Return &amp; VC Block-Trade Update:</strong> How many ADSs were repurchased from September through December at $10.20–$12.10 (first update since Aug 31), and has management used private block trades to absorb exiting VC blocks (such as HIKE Capital / Lunar Link's Dec 3 Form 144 filing for 233,007 ADSs)?</li>
           </ul>
         </div>
       </div>
@@ -1314,10 +1385,10 @@
         <a class="btn-download" href="yuanbao-yb-2031-complete-dossier.md" download="Yuanbao-YB-2031-Complete-Review-Dossier.md">&#8595; Download Complete Review Dossier (.md)</a>
       </div>
       <p><strong>Important Disclaimer:</strong> This independent research website was created by <strong>Achilles</strong> strictly for educational and informational purposes. It is <strong>not</strong> investment, financial, legal, or tax advice, and does not represent an offer or recommendation to buy or sell shares of Yuanbao Inc. (NASDAQ: YB) or any other security. All forward-looking projections, pro-forma estimates, scenarios, and interactive sandbox outputs are illustrative assumptions—not guarantees. Always verify primary SEC filings and consult a qualified professional before making investment decisions.</p>
-      <p><strong>Primary Sources Cited:</strong> Yuanbao Inc. Form 20-F (FY2025, audited by PwC), Form 424B4 IPO Prospectus (Apr 30, 2025), Form 6-K Earnings Releases (Q1 &amp; Q2 2026), SEC Schedule 13G/A (Qiming) &amp; Form 144 (Lunar Link / HIKE Capital, Dec 3, 2026), Lemonade FY25 10-K &amp; Q3 26, Oscar Health FY25 10-K &amp; Q3 26, EverQuote FY25 Release, Waterdrop Q3 2026 Earnings Call (Dec 2, 2026), Huize H1/9M 2026 Releases, ZhongAn H1 2026 Release, NFRA P&amp;C Non-Motor Bao Xing He Yi Directives (金发〔2025〕36号 &amp; 金办发〔2026〕68号), Zhejiang NFRA Penalty Notice (June 3, 2026), China 8-Ministry Online Marketing Measures (Sept 30, 2026), NFRA "Ten Don'ts" Consultation Draft, NFRA Improper Sales Notice (Nov 25, 2026), CFO Nov 11 Investor Call notes, and Sina Black Cat (黑猫投诉) consumer records (captured Dec 2026). Market data as of December 11, 2026 ($12.10/ADS, CFETS spot 6.6809 CNY/USD).</p>
+      <p><strong>Primary &amp; Secondary Sources Cited:</strong> Yuanbao Inc. Form 20-F (FY2025, audited by PwC), Form 424B4 IPO Prospectus (Apr 30, 2025), Unaudited Form 6-K Releases (Q1 &amp; Q2 2026), SEC Schedule 13G/A (Qiming) &amp; Form 144 (Lunar Link / HIKE Capital, Dec 3, 2026), China MOF/STA Ann. [2023] No. 7 (100% R&amp;D Super-Deduction), Hong Kong Inland Revenue (Amendment) (Minimum Tax for Multinational Enterprise Groups) Ordinance 2025 &amp; OECD GloBE Model Rules Art. 4.3.2(e), Lemonade FY25 10-K &amp; Q3 26, Oscar Health FY25 10-K &amp; Q3 26, EverQuote FY25 Release, Waterdrop Q3 2026 Call (Dec 2, 2026), Huize H1/9M 2026 Releases, ZhongAn H1 2026 Release, Official 8-Ministry Online Marketing Measures (gov.cn, Apr 21 / eff. Sept 30, 2026), Official NFRA P&amp;C Non-Motor Decrees (金发〔2025〕36号 &amp; 金办发〔2026〕68号, nfra.gov.cn), Zhejiang NFRA Penalty Notice (June 3, 2026), Financial Press Reports on non-public NFRA "Ten Don'ts" Draft (21st Century Business Herald) and internal Improper Sales Circular (Shanghai Securities News, Nov 26, 2026), Secondhand X summary of Nov 11 CFO investor call (Calvin Blissett), and illustrative Sina Black Cat (黑猫投诉) captures (Dec 2026). Market data as of Dec 10 close ($12.10/ADS, CFETS spot 6.6809 CNY/USD); report updated December 14, 2026.</p>
     </div>
   </footer>
 
-  <!-- valuation-summary-json {"valuation_date":"2026-12-11","ticker":"YB","company_name":"Yuanbao Inc.","share_class_ads_ratio":"1 ADS = 6 Class A ordinary shares","reporting_currency":"CNY","trading_currency":"USD","reporting_to_usd_fx":0.14968,"trading_to_usd_fx":1.0,"current_price_original":12.1,"current_price_usd":12.1,"diluted_shares_m":48.187,"target_year":2031,"base_price_usd":89.37,"bear_price_usd":46.65,"bull_price_usd":148.01,"catastrophe_recovery_usd":1.11,"catastrophe_year":2029,"prob_catastrophe_pct":12.0,"prob_bear_pct":23.0,"prob_base_pct":45.0,"prob_bull_pct":20.0,"catastrophe_moic":0.26,"bear_moic":4.29,"base_moic":8.15,"bull_moic":13.37,"expected_moic":7.36,"catastrophe_total_return_pct":-73.6,"bear_total_return_pct":328.6,"base_total_return_pct":715.2,"bull_total_return_pct":1237.0,"expected_total_return_pct":636.0,"catastrophe_irr_pct":-45.2,"bear_irr_pct":36.5,"base_irr_pct":56.9,"bull_irr_pct":74.5,"expected_irr_pct":53.5,"prob_capital_loss_pct":12.0,"median_outcome":"Base","fifth_percentile_outcome":"Catastrophe","asymmetry_ratio":72.98,"base_prob_minus10_irr_pct":51.1,"base_prob_plus10_irr_pct":55.7} -->
+  <!-- valuation-summary-json {"valuation_date":"2026-12-14","market_price_date":"2026-12-10","ticker":"YB","company_name":"Yuanbao Inc.","share_class_ads_ratio":"1 ADS = 6 Class A ordinary shares","reporting_currency":"CNY","trading_currency":"USD","reporting_to_usd_fx":0.14968,"trading_to_usd_fx":1.0,"current_price_original":12.1,"current_price_usd":12.1,"diluted_shares_m":48.187,"target_year":2031,"base_price_usd":91.68,"bear_price_usd":47.69,"bull_price_usd":151.33,"catastrophe_recovery_usd":1.11,"catastrophe_year":2029,"prob_catastrophe_pct":12.0,"prob_bear_pct":23.0,"prob_base_pct":45.0,"prob_bull_pct":20.0,"catastrophe_moic":0.27,"bear_moic":4.39,"base_moic":8.37,"bull_moic":13.68,"expected_moic":7.54,"catastrophe_total_return_pct":-73.0,"bear_total_return_pct":338.5,"base_total_return_pct":736.6,"bull_total_return_pct":1267.5,"expected_total_return_pct":654.1,"catastrophe_irr_pct":-44.8,"bear_irr_pct":37.2,"base_irr_pct":57.8,"bull_irr_pct":75.5,"wtd_cf_irr_pct":54.4,"avg_scenario_irr_pct":44.3,"ann_expected_moic_pct":49.8,"prob_capital_loss_pct":12.0,"median_outcome":"Base","fifth_percentile_outcome":"Catastrophe","asymmetry_ratio":75.71,"base_prob_minus10_irr_pct":51.9,"base_prob_plus10_irr_pct":56.6} -->
 </body>
 </html>

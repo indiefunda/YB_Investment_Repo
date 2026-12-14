@@ -1,10 +1,10 @@
 /* ==========================================================================
-   YUANBAO (NASDAQ: YB) — Interactive Engine (app.js)
-   - Reading progress bar & active navigation highlight
-   - 57-rule Article-by-Article Regulatory Explorer (Layer, Impact, Search)
-   - Competitor Earnings Call Tab Switcher
-   - Live 2031 Protocol V6 Valuation Sandbox (Exact Dated Cash-Flow IRR Solver)
-   - Chart.js Visualizations (Quarterly Trajectory + 2031 Payoff Distribution)
+   YUANBAO (NASDAQ: YB) — Interactive Research App
+   - Reading Progress Bar & Sticky Nav Highlight
+   - 50-Entry Regulatory Explorer (with Source Type & Primary Source Links)
+   - Competitor Earnings Tabs (Full WAI-ARIA Tab Pattern)
+   - Live 2031 Cash-Flow Valuation Sandbox (R&D Tax Vectors + Slider Round-Trip Continuity)
+   - Chart.js Visualizations (Dynamically Synced to Solver + Graceful Fallback)
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -17,29 +17,33 @@ document.addEventListener("DOMContentLoaded", () => {
 
 /* 1. Reading Progress Bar & Active Section Highlight */
 function initProgressAndNav() {
-  const fill = document.getElementById("progressFill");
-  const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
-  const sections = navLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  const bar = document.getElementById("readingProgress");
+  const navLinks = document.querySelectorAll(".nav-links a[href^='#']");
+  const sections = Array.from(navLinks)
+    .map(a => document.querySelector(a.getAttribute("href")))
+    .filter(Boolean);
 
   function onScroll() {
-    const docH = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
-    if (fill) fill.style.width = pct.toFixed(1) + "%";
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (bar && docHeight > 0) {
+      bar.style.width = `${Math.min(100, Math.max(0, (scrollTop / docHeight) * 100))}%`;
+    }
 
-    let current = sections[0];
-    const scrollPos = window.scrollY + 140;
+    let current = sections[0]?.id || "";
     for (const sec of sections) {
-      if (sec.offsetTop <= scrollPos) current = sec;
+      if (scrollTop >= sec.offsetTop - 130) current = sec.id;
     }
     navLinks.forEach(a => {
-      a.classList.toggle("active", current && a.getAttribute("href") === "#" + current.id);
+      a.classList.toggle("active", a.getAttribute("href") === `#${current}`);
     });
   }
+
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 }
 
-/* 2. Article-by-Article Regulatory Explorer */
+/* 2. Regulatory Explorer (39 Official Articles + 10 Draft Themes + 8 Enforcement Patterns) */
 function initRegExplorer() {
   const listEl = document.getElementById("regList");
   const countEl = document.getElementById("regCount");
@@ -86,6 +90,7 @@ function initRegExplorer() {
   }
 
   function render() {
+    const srcMap = window.YB_DATA.layerSources || {};
     const items = window.YB_DATA.regulations.filter(r => {
       if (activeLayer !== "all" && r.layer !== activeLayer) return false;
       if (activeImpact !== "all" && r.impact !== activeImpact) return false;
@@ -97,7 +102,7 @@ function initRegExplorer() {
     });
 
     if (countEl) {
-      countEl.textContent = `Showing ${items.length} of ${window.YB_DATA.regulations.length} rule entries (covering all 39 Sept 30 Articles + 10 NFRA Draft Items + 8 Nov 25 Enforcement Practices)`;
+      countEl.textContent = `Showing ${items.length} of ${window.YB_DATA.regulations.length} entries (39 official Sept 30 articles + 10 press-reported draft themes + 8 press-reported internal enforcement examples)`;
     }
 
     if (items.length === 0) {
@@ -105,47 +110,101 @@ function initRegExplorer() {
       return;
     }
 
-    listEl.innerHTML = items.map(r => `
+    listEl.innerHTML = items.map(r => {
+      const layerMeta = srcMap[r.layer] || {};
+      const srcType = r.sourceType || layerMeta.sourceType || "";
+      const srcUrl = r.sourceUrl || layerMeta.sourceUrl || "";
+      const srcLabel = r.sourceLabel || layerMeta.sourceLabel || "Source";
+      const srcHtml = srcUrl
+        ? `<a href="${srcUrl}" target="_blank" rel="noopener noreferrer" style="color:#1D4ED8; text-decoration:underline; margin-left:0.45rem; font-size:0.74rem;">${srcLabel} &#8599;</a>`
+        : "";
+      return `
       <article class="reg-item">
         <div class="reg-item-top">
-          <div>
+          <div style="min-width:0;">
             <span class="reg-id">${r.id}</span>
-            <span class="badge badge-neu" style="margin-left:0.4rem;">${r.layerName}</span>
-            <span style="font-size:0.74rem; color:#686872; margin-left:0.45rem;">${r.status}</span>
+            <span class="badge badge-neu" style="margin-left:0.35rem;">${srcType || r.layerName}</span>
+            <span style="font-size:0.74rem; color:#475569; margin-left:0.4rem;">${r.status}</span>
+            ${srcHtml}
           </div>
           <span class="badge ${badgeClass(r.impact)}">${r.impactLabel}</span>
         </div>
         <h5 class="reg-rule">${r.rule}</h5>
-        <p class="reg-impact"><strong>The Rule:</strong> ${r.summary}</p>
-        <p class="reg-impact" style="margin-top:0.35rem;"><strong>Impartial Reality for Yuanbao:</strong> ${r.ybDetail}</p>
+        <p class="reg-impact"><strong>Summary:</strong> ${r.summary}</p>
+        <p class="reg-impact" style="margin-top:0.35rem;"><strong>Author Assessment (Yuanbao):</strong> ${r.ybDetail}</p>
         <div class="reg-players">
           ${r.players.map(p => `<span class="player-chip">${p}</span>`).join("")}
         </div>
       </article>
-    `).join("");
+    `;
+    }).join("");
   }
 
   render();
 }
 
-/* 3. Competitor Tabs */
+/* 3. Competitor Tabs (Full WAI-ARIA Tab Pattern) */
 function initTabs() {
-  const btns = document.querySelectorAll(".tab-btn");
-  const panels = document.querySelectorAll(".tab-panel");
-  btns.forEach(btn => {
-    btn.addEventListener("click", () => {
-      const target = btn.dataset.tab;
-      btns.forEach(b => b.classList.toggle("active", b === btn));
-      panels.forEach(p => p.classList.toggle("active", p.id === target));
+  const btns = Array.from(document.querySelectorAll(".tab-btn"));
+  const panels = Array.from(document.querySelectorAll(".tab-panel"));
+  if (!btns.length) return;
+
+  function activate(btn) {
+    const target = btn.dataset.tab;
+    btns.forEach(b => {
+      const isSelected = b === btn;
+      b.classList.toggle("active", isSelected);
+      b.setAttribute("aria-selected", isSelected ? "true" : "false");
+      b.setAttribute("tabindex", isSelected ? "0" : "-1");
     });
+    panels.forEach(p => {
+      const isTarget = p.id === target;
+      p.classList.toggle("active", isTarget);
+      p.hidden = !isTarget;
+    });
+  }
+
+  btns.forEach((btn, idx) => {
+    const target = btn.dataset.tab;
+    btn.setAttribute("role", "tab");
+    btn.setAttribute("aria-controls", target);
+    const active = btn.classList.contains("active");
+    btn.setAttribute("aria-selected", active ? "true" : "false");
+    btn.setAttribute("tabindex", active ? "0" : "-1");
+
+    btn.addEventListener("click", () => activate(btn));
+    btn.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        const next = btns[(idx + 1) % btns.length];
+        activate(next);
+        next.focus();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        const prev = btns[(idx - 1 + btns.length) % btns.length];
+        activate(prev);
+        prev.focus();
+      }
+    });
+  });
+
+  panels.forEach(p => {
+    p.setAttribute("role", "tabpanel");
+    p.hidden = !p.classList.contains("active");
   });
 }
 
-/* 4. Chart.js Visualizations */
+/* 4. Chart.js Visualizations (Dynamically Synced to Valuation Solver + Fallback) */
 let payoffChartInstance = null;
 
 function initCharts() {
-  if (typeof Chart === "undefined" || !window.YB_DATA) return;
+  if (!window.YB_DATA) return;
+  if (typeof Chart === "undefined") {
+    document.querySelectorAll(".chart-canvas-wrap").forEach(wrap => {
+      wrap.innerHTML = `<p style="font-size:0.84rem; color:#475569; padding:1rem; text-align:center;">Interactive chart unavailable (Chart.js CDN could not load). All figures remain visible in the tables above.</p>`;
+    });
+    return;
+  }
 
   Chart.defaults.font.family = "'Inter', sans-serif";
   Chart.defaults.color = "#475569";
@@ -176,35 +235,36 @@ function initCharts() {
             order: 2
           },
           {
-            label: "New Ad Services (RMB M)",
+            label: "Carrier Ad Services (RMB M)",
             data: qs.map(x => x.ads),
-            backgroundColor: "#F59E0B",
+            backgroundColor: "#D97706",
             borderRadius: 3,
             stack: "rev",
             order: 2
           },
           {
+            label: "Selling & Marketing (RMB M)",
+            data: qs.map(x => x.sm),
             type: "line",
-            label: "GAAP Net Income (RMB M)",
-            data: qs.map(x => x.ni),
-            borderColor: "#059669",
-            backgroundColor: "#059669",
-            borderWidth: 2.5,
-            pointRadius: 3.5,
-            tension: 0.25,
+            borderColor: "#B45309",
+            backgroundColor: "transparent",
+            borderWidth: 2,
+            borderDash: [5, 4],
+            pointRadius: 3,
+            tension: 0.2,
             order: 1
           },
           {
+            label: "GAAP Net Income (RMB M)",
+            data: qs.map(x => x.ni),
             type: "line",
-            label: "Sales & Marketing Spend (RMB M)",
-            data: qs.map(x => x.sm),
-            borderColor: "#DC2626",
-            backgroundColor: "#DC2626",
-            borderDash: [5, 4],
-            borderWidth: 2,
-            pointRadius: 3,
-            tension: 0.25,
-            order: 1
+            borderColor: "#047857",
+            backgroundColor: "rgba(4,120,87,0.08)",
+            borderWidth: 2.5,
+            pointRadius: 4,
+            fill: false,
+            tension: 0.2,
+            order: 0
           }
         ]
       },
@@ -213,10 +273,13 @@ function initCharts() {
         maintainAspectRatio: false,
         interaction: { mode: "index", intersect: false },
         plugins: {
-          legend: { position: "bottom", labels: { boxWidth: 12, padding: 14, font: { size: 11 } } },
+          legend: {
+            position: "bottom",
+            labels: { boxWidth: 12, padding: 14, font: { size: 11 } }
+          },
           tooltip: {
             callbacks: {
-              label: ctx => `${ctx.dataset.label}: RMB ${ctx.parsed.y.toFixed(1)}M`
+              label: ctx => `${ctx.dataset.label}: ¥${ctx.parsed.y.toFixed(1)}M`
             }
           }
         },
@@ -231,28 +294,44 @@ function initCharts() {
     });
   }
 
-  // Chart B: 2031 Scenario Proceeds on $10,000 Invested Today
+  // Chart B: 2031 Scenario Proceeds on $10,000 Invested Today (Computed Dynamically From Solver)
   const pCtx = document.getElementById("payoffChart");
   if (pCtx) {
+    const m = window.YB_DATA.meta;
+    const pBear = solveScenario(window.YB_DATA.presets.bear);
+    const pBase = solveScenario(window.YB_DATA.presets.base);
+    const pBull = solveScenario(window.YB_DATA.presets.bull);
+    const catRec = (m.offshoreCashTcatUsd * 0.75) / m.dilutedAdsM;
+    const catMoic = (m.catDiv1 + m.catDiv2 + catRec) / m.priceUsd;
+    const expMoic4 = 0.12 * catMoic + 0.23 * pBear.moic + 0.45 * pBase.moic + 0.20 * pBull.moic;
+
+    const vals = [
+      Math.round(catMoic * 10000),
+      Math.round(pBear.moic * 10000),
+      Math.round(expMoic4 * 10000),
+      Math.round(pBase.moic * 10000),
+      Math.round(pBull.moic * 10000)
+    ];
+
     payoffChartInstance = new Chart(pCtx, {
       type: "bar",
       data: {
         labels: [
           "Catastrophe\n(Yr 3, 12%)",
           "Bear\n(Yr 5, 23%)",
-          "Expected\n(100% Wtd)",
+          "Expected MOIC\n(4-State Wtd)",
           "Base\n(Yr 5, 45%)",
           "Bull\n(Yr 5, 20%)"
         ],
         datasets: [{
           label: "Cumulative USD Proceeds on $10,000 Invested at $12.10",
-          data: [2637, 42859, 73596, 81517, 133696],
+          data: vals,
           backgroundColor: [
-            "#DC2626",
-            "#64748B",
-            "#4F46E5",
-            "#2563EB",
-            "#059669"
+            "#B91C1C",
+            "#475569",
+            "#4338CA",
+            "#1D4ED8",
+            "#047857"
           ],
           borderRadius: 6
         }]
@@ -287,7 +366,7 @@ function initCharts() {
 function computeIrr(cfs) {
   if (cfs.slice(1).every(c => c <= 0)) return -1.0;
   let lo = -0.9999, hi = 5.0;
-  for (let i = 0; i < 120; i++) {
+  for (let i = 0; i < 140; i++) {
     const mid = (lo + hi) / 2;
     let npv = 0;
     for (let t = 0; t < cfs.length; t++) {
@@ -304,7 +383,7 @@ function solveScenario(params) {
   const g = params.cagr / 100;
   const ebitEnd = params.ebit / 100;
   const ebitStart = 0.328; // Y0 run-rate EBIT margin
-  const tax = params.tax / 100;
+  const taxFlat = params.tax / 100;
   const cashCredit = params.cashCredit / 100;
   const exitMult = params.exitMult;
   const payout = params.payout / 100;
@@ -326,8 +405,11 @@ function solveScenario(params) {
     const ebitM = (params.ebits && params.ebits.length === 5)
       ? params.ebits[t - 1]
       : ebitStart + ((ebitEnd - ebitStart) * t) / 5;
+    const taxRate = (params.taxes && params.taxes.length === 5)
+      ? params.taxes[t - 1]
+      : taxFlat;
     const ebit = revs[t] * ebitM;
-    const nopat = ebit * (1 - tax);
+    const nopat = ebit * (1 - taxRate);
     const reinv = Math.max(revs[t + 1] - revs[t], 0) / m.salesToCap;
     const ufcf = nopat - reinv;
     const afterTaxInt = Math.max(cashP1, 0) * m.netIntYield;
@@ -368,12 +450,12 @@ function solveScenario(params) {
   const totProc = cfs.slice(1).reduce((a, b) => a + b, 0);
   const moic = totProc / m.priceUsd;
 
-  // Compute live 2-State Tail-Risk Blend (Active Survival Scenario + Year 3 Catastrophe @ catProb)
+  // Live 2-State Tail-Risk Blend (Active Survival Scenario + Year 3 Catastrophe @ catProb)
   const pCat = params.catProb / 100;
   const pSurv = 1 - pCat;
   const catRec = (m.offshoreCashTcatUsd * 0.75) / m.dilutedAdsM; // $1.1137
-  const catCfs = [-m.priceUsd, 1.03461, 1.04232, catRec, 0, 0];
-  const catTot = 1.03461 + 1.04232 + catRec;
+  const catCfs = [-m.priceUsd, m.catDiv1, m.catDiv2, catRec, 0, 0];
+  const catTot = m.catDiv1 + m.catDiv2 + catRec;
   const expCfs = [-m.priceUsd];
   for (let t = 1; t <= 5; t++) {
     expCfs.push(pCat * catCfs[t] + pSurv * cfs[t]);
@@ -389,6 +471,7 @@ function solveScenario(params) {
     cumDivs: netDivs.reduce((a, b) => a + b, 0),
     moic,
     irr,
+    cfs,
     expIrr,
     expMoic
   };
@@ -405,17 +488,22 @@ function initValuationSandbox() {
   };
   if (!sl.cagr || !window.YB_DATA) return;
 
+  let currentPresetKey = "base";
   let currentPayout = 30;
   let currentBuyback = 7.1;
-  let activeVectors = null;
 
   const scenCards = document.querySelectorAll(".scen-card[data-preset]");
   const resetBtn = document.getElementById("resetSandbox");
   const noteEl = document.getElementById("sandboxPresetNote");
 
+  function closeEq(a, b) {
+    return Math.abs(a - b) < 1e-6;
+  }
+
   function applyPreset(key) {
     const p = window.YB_DATA.presets[key];
     if (!p) return;
+    currentPresetKey = key;
     sl.cagr.value = p.cagr;
     sl.ebit.value = p.ebit;
     sl.tax.value = p.tax;
@@ -424,25 +512,47 @@ function initValuationSandbox() {
     sl.catProb.value = p.catProb;
     currentPayout = p.payout;
     currentBuyback = p.buyback;
-    activeVectors = { gs: p.gs, ebits: p.ebits, gTerm: p.gTerm };
     if (noteEl) noteEl.textContent = `${p.label}: ${p.note}`;
     scenCards.forEach(c => c.classList.toggle("selected", c.dataset.preset === key));
     recalc();
   }
 
   function recalc() {
+    const cagrVal = parseFloat(sl.cagr.value);
+    const ebitVal = parseFloat(sl.ebit.value);
+    const taxVal = parseFloat(sl.tax.value);
+    const cashVal = parseFloat(sl.cashCredit.value);
+    const multVal = parseFloat(sl.exitMult.value);
+    const catVal = parseFloat(sl.catProb.value);
+
+    // Preserve/restore preset vectors whenever a slider matches the active preset's value (eliminates round-trip path discontinuity)
+    const ref = window.YB_DATA.presets[currentPresetKey];
+    const useGs = ref && closeEq(cagrVal, ref.cagr);
+    const useEbits = ref && closeEq(ebitVal, ref.ebit);
+    const useTaxes = ref && closeEq(taxVal, ref.tax);
+    const exactPresetMatch = ref && useGs && useEbits && useTaxes &&
+      closeEq(cashVal, ref.cashCredit) && closeEq(multVal, ref.exitMult) && closeEq(catVal, ref.catProb);
+
+    scenCards.forEach(c => c.classList.toggle("selected", exactPresetMatch && c.dataset.preset === currentPresetKey));
+    if (noteEl && ref) {
+      noteEl.textContent = exactPresetMatch
+        ? `${ref.label}: ${ref.note}`
+        : `Custom Scenario (anchored to ${ref.label} payout ${currentPayout}% / $${currentBuyback.toFixed(1)}M/yr buyback) — returning sliders to preset values restores exact preset paths.`;
+    }
+
     const params = {
-      cagr: parseFloat(sl.cagr.value),
-      ebit: parseFloat(sl.ebit.value),
-      tax: parseFloat(sl.tax.value),
-      cashCredit: parseFloat(sl.cashCredit.value),
-      exitMult: parseFloat(sl.exitMult.value),
-      catProb: parseFloat(sl.catProb.value),
+      cagr: cagrVal,
+      ebit: ebitVal,
+      tax: taxVal,
+      cashCredit: cashVal,
+      exitMult: multVal,
+      catProb: catVal,
       payout: currentPayout,
       buyback: currentBuyback,
-      gs: activeVectors ? activeVectors.gs : null,
-      ebits: activeVectors ? activeVectors.ebits : null,
-      gTerm: activeVectors ? activeVectors.gTerm : null
+      gs: useGs ? ref.gs : null,
+      ebits: useEbits ? ref.ebits : null,
+      taxes: useTaxes ? ref.taxes : null,
+      gTerm: useGs ? ref.gTerm : null
     };
 
     document.getElementById("valCagr").textContent = `${params.cagr.toFixed(1)}%`;
@@ -456,7 +566,7 @@ function initValuationSandbox() {
     document.getElementById("outPrice").textContent = `$${res.tvUsd.toFixed(2)}`;
     const irrEl = document.getElementById("outIrr");
     irrEl.textContent = `${res.irr >= 0 ? "+" : ""}${(res.irr * 100).toFixed(1)}% / yr`;
-    irrEl.style.color = res.irr >= 0 ? "#059669" : "#DC2626";
+    irrEl.style.color = res.irr >= 0 ? "#047857" : "#B91C1C";
 
     document.getElementById("outDivs").textContent = `+$${res.cumDivs.toFixed(2)} / ADS`;
     document.getElementById("outMoic").textContent = `${res.moic.toFixed(2)}x ($${Math.round(res.moic * 10000).toLocaleString()})`;
@@ -465,16 +575,11 @@ function initValuationSandbox() {
 
     const expEl = document.getElementById("outExpIrr");
     expEl.textContent = `${res.expIrr >= 0 ? "+" : ""}${(res.expIrr * 100).toFixed(1)}% (${res.expMoic.toFixed(2)}x)`;
-    expEl.style.color = res.expIrr >= 0 ? "#059669" : "#DC2626";
+    expEl.style.color = res.expIrr >= 0 ? "#047857" : "#B91C1C";
   }
 
   Object.values(sl).forEach(el => {
-    el.addEventListener("input", () => {
-      activeVectors = null;
-      scenCards.forEach(c => c.classList.remove("selected"));
-      if (noteEl) noteEl.textContent = "Custom Scenario — live 5-year cash-flow solver active.";
-      recalc();
-    });
+    el.addEventListener("input", () => recalc());
   });
 
   scenCards.forEach(card => {
