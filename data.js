@@ -1,31 +1,31 @@
 /* ==========================================================================
    YUANBAO (NASDAQ: YB) — Structured Dataset
-   - 50 Regulatory Entries (39 Official Sept 30 Articles + 9 Press-Reported Draft Themes + 1 Related Fee-Rule Watch Item + 8 Press-Reported Internal Enforcement Patterns)
-   - Quarterly Series (FY2023–25 Audited 20-F; Q1–Q2 2026 Unaudited 6-K)
-   - 2031 Valuation Constants (Valuation Date: 2026-12-14; Market Price Date: 2026-12-10; CFETS Ref FX 6.6809)
+   - 52 Regulatory Entries (39 Official Sept 30 Articles + 2 Official Fall 2026 P&C Decrees + 9 Press-Reported Draft Themes + 1 Related Fee-Rule Watch Item + 8 Press-Reported Internal Enforcement Patterns)
+   - Quarterly Series (FY2023–25 Audited 20-F; Q1–Q3 2026 Unaudited 6-K)
+   - 2031 Valuation Constants (Valuation Date: 2026-12-17; Market Price Date: 2026-12-16; Q3 6-K Fed H.10 FX 6.7045)
    ========================================================================== */
 
 window.YB_DATA = {
   meta: {
-    valuationDate: "2026-12-14",
-    marketPriceDate: "2026-12-10",
-    priceUsd: 12.10,
-    fxUsdCny: 6.6809,
-    fxCnyUsd: 1 / 6.6809,
-    dilutedAdsM: 48.1870605,
-    basicAdsM: 45.2248892,
-    y0RevUsd: 810.68239309,
-    y0EbitUsd: 265.86837052,
-    y0NopatUsd: 225.98811494,
-    startingExcessCashUsd: 608.67727402,
-    strictLiquidationCashUsd: 439.3,
+    valuationDate: "2026-12-17",
+    marketPriceDate: "2026-12-16",
+    priceUsd: 12.77,
+    fxUsdCny: 6.7045,
+    fxCnyUsd: 1 / 6.7045,
+    dilutedAdsM: 47.270,
+    basicAdsM: 44.495,
+    y0RevUsd: 824.11812961,
+    y0EbitUsd: 276.35568151,
+    y0NopatUsd: 234.90232928,
+    startingExcessCashUsd: 680.63451413,
+    strictLiquidationCashUsd: 500.2,
     offshoreCashTcatUsd: 71.55323385,
     salesToCap: 40.0,
     netIntYield: 0.015,
     corpDivWht: 0.10,
     adrFee: 0.05,
-    catDiv1: 1.07439,
-    catDiv2: 1.08361
+    catDiv1: 1.11595,
+    catDiv2: 1.12702
   },
 
   layerSources: {
@@ -47,51 +47,74 @@ window.YB_DATA = {
   },
 
   quarters: [
-    { q: "Q1 24", rev: 674.5, dist: 221.9, sys: 451.7, ads: 0,    os: 38.3, sm: 428.9, ni: 132.9, cash: 0 },
-    { q: "Q2 24", rev: 854.5, dist: 282.3, sys: 571.2, ads: 0,    os: 40.8, sm: 527.5, ni: 195.9, cash: 0 },
-    { q: "Q3 24", rev: 866.8, dist: 289.8, sys: 574.9, ads: 0,    os: 44.8, sm: 459.6, ni: 244.6, cash: 0 },
-    { q: "Q4 24", rev: 888.8, dist: 287.3, sys: 596.4, ads: 0,    os: 42.6, sm: 374.0, ni: 292.3, cash: 2335.9 },
-    { q: "Q1 25", rev: 970.1, dist: 321.8, sys: 647.0, ads: 0,    os: 44.8, sm: 493.2, ni: 295.1, cash: 2766.7 },
-    { q: "Q2 25", rev: 1069.9,dist: 350.6, sys: 718.2, ads: 0,    os: 40.9, sm: 602.1, ni: 304.7, cash: 3418.7 },
-    { q: "Q3 25", rev: 1157.9,dist: 373.3, sys: 783.5, ads: 0,    os: 45.1, sm: 569.6, ni: 370.4, cash: 3697.8 },
-    { q: "Q4 25", rev: 1175.3,dist: 401.1, sys: 774.1, ads: 0,    os: 36.7, sm: 552.3, ni: 337.4, cash: 3986.9 },
-    { q: "Q1 26", rev: 1315.9,dist: 411.3, sys: 904.6, ads: 0,    os: 47.5, sm: 638.2, ni: 387.6, cash: 4689.7 },
-    { q: "Q2 26", rev: 1392.2,dist: 457.4, sys: 881.9, ads: 52.8, os: 97.8, sm: 679.3, ni: 413.2, cash: 5160.1 }
+    { q: "Q1 24", rev: 674.5, dist: 221.9, sys: 451.7, ads: 0,    os: 38.3,  sm: 428.9, ni: 132.9, cash: 0 },
+    { q: "Q2 24", rev: 854.5, dist: 282.3, sys: 571.2, ads: 0,    os: 40.8,  sm: 527.5, ni: 195.9, cash: 0 },
+    { q: "Q3 24", rev: 866.8, dist: 289.8, sys: 574.9, ads: 0,    os: 44.8,  sm: 459.6, ni: 244.6, cash: 0 },
+    { q: "Q4 24", rev: 888.8, dist: 287.3, sys: 596.4, ads: 0,    os: 42.6,  sm: 374.0, ni: 292.3, cash: 2335.9 },
+    { q: "Q1 25", rev: 970.1, dist: 321.8, sys: 647.0, ads: 0,    os: 44.8,  sm: 493.2, ni: 295.1, cash: 2766.7 },
+    { q: "Q2 25", rev: 1069.9,dist: 350.6, sys: 718.2, ads: 0,    os: 40.9,  sm: 602.1, ni: 304.7, cash: 3418.7 },
+    { q: "Q3 25", rev: 1157.9,dist: 373.3, sys: 783.5, ads: 0,    os: 45.1,  sm: 569.6, ni: 370.4, cash: 3697.8 },
+    { q: "Q4 25", rev: 1175.3,dist: 401.1, sys: 774.1, ads: 0,    os: 36.7,  sm: 552.3, ni: 337.4, cash: 3986.9 },
+    { q: "Q1 26", rev: 1315.9,dist: 411.3, sys: 904.6, ads: 0,    os: 47.5,  sm: 638.2, ni: 387.6, cash: 4689.7 },
+    { q: "Q2 26", rev: 1392.2,dist: 457.4, sys: 881.9, ads: 52.8, os: 97.8,  sm: 679.3, ni: 413.2, cash: 5160.1 },
+    { q: "Q3 26", rev: 1435.9,dist: 428.7, sys: 788.1, ads: 219.1,os: 231.0, sm: 515.9, ni: 449.7, cash: 5320.0 }
   ],
 
   presets: {
     bear: {
       label: "Bear (Slower Growth & Margin Trim)",
-      cagr: 5.0, ebit: 24.0, tax: 12.8, cashCredit: 60, exitMult: 6.5, payout: 25, buyback: 3.0, catProb: 12,
+      cagr: 5.0, ebit: 24.0, tax: 12.8, cashCredit: 60, exitMult: 6.5, payout: 25, buyback: 5.0, catProb: 10,
       gs: [0.07, 0.06, 0.05, 0.04, 0.03],
       ebits: [0.285, 0.27, 0.255, 0.245, 0.24],
       taxes: [0.119, 0.118, 0.128, 0.128, 0.128],
       gTerm: 0.025,
-      note: "Bear Case (23% weight): Revenue slows to 5.0% CAGR, EBIT trims ~9 pts to 24.0%, effective EIT 11.9%→12.8% (15% HNTE minus 80%-qualifying R&D super-deduction, floored at 12.8% in 2029–31 so +2.2% PRC WHT meets Pillar Two's 15% floor); 6.5x EV/NOPAT."
+      note: "Bear Case (23% weight — held intact post-Q3 call): Revenue slows to 5.0% CAGR under P&C fee rules (68号/88号) & rising health loss ratios, EBIT trims ~11 pts from Q3's 34.9% to 24.0%, effective EIT 11.9%→12.8% (floored at 12.8% in 2029–31 so +2.2% PRC WHT meets Pillar Two's 15% floor); $5M/yr buybacks; 6.5x EV/NOPAT."
     },
     base: {
       label: "Base (Steady Compounder)",
-      cagr: 11.8, ebit: 30.0, tax: 12.6, cashCredit: 60, exitMult: 9.0, payout: 30, buyback: 7.1, catProb: 12,
+      cagr: 11.8, ebit: 30.0, tax: 12.6, cashCredit: 60, exitMult: 9.0, payout: 30, buyback: 12.0, catProb: 10,
       gs: [0.16, 0.13, 0.11, 0.10, 0.09],
       ebits: [0.315, 0.31, 0.305, 0.30, 0.30],
       taxes: [0.122, 0.123, 0.124, 0.125, 0.126],
       gTerm: 0.035,
-      note: "Base Case (45% weight): Decaying 11.8% CAGR; 30.0% EBIT margin (matching FY25's 30.6%); effective EIT 12.2%→12.6% (15% HNTE minus conservative 80%-qualifying R&D super-deduction; +2.6% PRC WHT clears Pillar Two's 15% floor under GloBE Art. 4.3.2(e)); 9.0x EV/NOPAT."
+      note: "Base Case (47% weight): Decaying 11.8% CAGR; 30.0% EBIT margin (conservative ~350–490 bps below 9M/Q3 actuals, backed by management's Q3 margin-first pledge); effective EIT 12.2%→12.6% (+2.6% WHT clears 15% Pillar Two floor under GloBE Art. 4.3.2(e)); $12M/yr buybacks (vs $10.6M executed in 5.5 mos); 9.0x EV/NOPAT."
     },
     bull: {
       label: "Bull (Shakeout Winner)",
-      cagr: 16.9, ebit: 33.0, tax: 13.0, cashCredit: 60, exitMult: 12.0, payout: 35, buyback: 7.1, catProb: 12,
+      cagr: 16.9, ebit: 33.0, tax: 13.0, cashCredit: 60, exitMult: 12.0, payout: 35, buyback: 12.0, catProb: 10,
       gs: [0.22, 0.20, 0.17, 0.14, 0.12],
       ebits: [0.33, 0.33, 0.33, 0.33, 0.33],
       taxes: [0.124, 0.125, 0.127, 0.129, 0.130],
       gTerm: 0.045,
-      note: "Bull Case (20% weight): Captures share as unlicensed rivals exit, 33.0% EBIT margin, effective EIT 12.4%→13.0% (15% HNTE minus R&D super-deduction; +3.0% WHT = 16.0% GloBE ETR); 12.0x EV/NOPAT."
+      note: "Bull Case (20% weight): Captures share as unlicensed rivals exit while scaling Advertising Services & family plans, 33.0% EBIT margin (below Q3's 34.9%), effective EIT 12.4%→13.0% (+3.0% WHT = 16.0% GloBE ETR); $12M/yr buybacks; 12.0x EV/NOPAT."
     }
   },
 
-  /* 50 entries: 39 Official Sept 30 Articles + 9 Press-Reported Draft Themes + 1 Related Fee-Rule Watch Item + 8 Press-Reported Internal Enforcement Patterns */
+  /* 52 entries: 39 Official Sept 30 Articles (32 cards) + 2 Official Fall 2026 P&C Decrees + 9 Press-Reported Draft Themes + 1 Related Fee-Rule Watch Item + 8 Press-Reported Internal Enforcement Patterns */
   regulations: [
-    /* === LAYER 2: PRESS-REPORTED NON-PUBLIC CONSULTATION DRAFT ("Ten Don'ts" Themes — No Official Numbered Text Published) === */
+    /* === LAYER 2: ACTIVE OFFICIAL P&C RULES & PRESS-REPORTED CONSULTATION DRAFT ("Ten Don'ts" Themes) === */
+    {
+      id: "Official P&C: 金办发〔2026〕88号", layer: "ten", layerName: "Official P&C Expense Allocation Rule", status: "Official Final Rule (Issued Nov 6 / Pub. Nov 13, 2026)",
+      sourceType: "Official Final Law (NFRA)",
+      sourceUrl: "https://www.nfra.gov.cn/cn/view/pages/governmentDetail.html?docId=1279049&itemId=861&generaltype=1",
+      sourceLabel: "NFRA 金办发〔2026〕88号 (nfra.gov.cn)",
+      impact: "high", impactLabel: "Key 2027 Watch",
+      rule: "P&C Insurer Expense Allocation & Anti-Circumvention of Filed Expense Ratios ('Bao Xing He Yi')",
+      summary: "Cited directly by Yuanbao management on the Dec 17 Q3 call: requires P&C insurers to embed auditable expense-allocation rules directly into financial, actuarial, and core business IT systems to enforce 'Bao Xing He Yi' (报行合一) and penalizes fictitious expense booking or disguised circumvention of filed product expense ratios.",
+      ybDetail: "Author assessment: Closes carrier-side accounting workarounds for shifting acquisition fees across product lines. Directly relevant to watching how P&C carriers structure both System Services and Yuanbao's rapidly growing Advertising Services (¥219.1M in Q3 26) through 2027.",
+      players: ["Yuanbao (Key 2027 Watch)", "Waterdrop (High Exposure — Tech Fees)", "P&C Carriers (System Audit)", "Huize (Low — Long-Term Life)"]
+    },
+    {
+      id: "Official P&C: Product Dev Rules", layer: "ten", layerName: "Official P&C Product Governance", status: "Official Final Rule (Sept 30 / Eff. Nov 1, 2026)",
+      sourceType: "Official Final Law (NFRA)",
+      sourceUrl: "https://www.nfra.gov.cn/cn/view/pages/governmentDetail.html?docId=1274236&itemId=861&generaltype=1",
+      sourceLabel: "NFRA P&C Product Dev Provisions (nfra.gov.cn)",
+      impact: "neg", impactLabel: "Moderate Headwind",
+      rule: "Provisions on Administration of Insurance Product Development by P&C Companies",
+      summary: "Cited by Yuanbao management on the Dec 17 Q3 call: establishes executive Product Management Committees, enforces standard industry clauses and benchmark pure-risk loss rates, restricts rider/add-on proliferation, and prohibits altering filed terms or rates via side agreements.",
+      ybDetail: "Author assessment: Aligns with management's Q3 call expectation of a structural rise in health insurance loss ratios (better consumer value, tighter carrier expense budgets). Raises the bar on product co-design—favoring licensed scale partners with strong claims/retention data while compressing aggressive short-term teaser structures.",
+      players: ["Yuanbao (Moderate — Focus on LTV)", "Waterdrop (Moderate)", "Small P&C Carriers (High)", "Huize (Low)"]
+    },
     {
       id: "Press Analysis: Tech Fees", layer: "ten", layerName: "Press-Reported Draft / Bao Xing He Yi", status: "Press Analysis & Active P&C Rules (金发〔2025〕36号 / 金办发〔2026〕68号)",
       sourceType: "Press Analysis + Official P&C Decrees",
@@ -99,9 +122,9 @@ window.YB_DATA = {
       sourceLabel: "NFRA 金发〔2025〕36号 (nfra.gov.cn)",
       impact: "high", impactLabel: "Key Watch Item",
       rule: "Channel Fee Consistency ('Bao Xing He Yi') & Scrutiny of Carrier-Paid Technical Service Fees",
-      summary: "Note on sourcing: The consultation draft text of the 'Ten Don'ts' (十不得) is non-public, and no public press report confirms a verbatim numbered clause banning technical service fees. Rather, financial-press commentary links channel-management rules to NFRA's official P&C non-motor fee-consistency decrees (金发〔2025〕36号, Nov 2025; 金办发〔2026〕68号, Aug 2026, phased through Dec 31, 2026) amid 1H26 industry median short-term health loss ratios of ~36–39%.",
-      ybDetail: "Author assessment: Yuanbao's #1 company-specific 2027 watch item (57.4% of FY25 revenue came from carrier-paid Marketing & Analytics System Services). Because P&C insurers underwrite a large share of China's short-term medical plans, Yuanbao's 30%+ growth across three quarters under active 36号 rules shows encouraging early resilience—not final proof of immunity if future internet-insurance fee rules compress take-rates or shift spend into lower-margin Advertising Services.",
-      players: ["Yuanbao (#1 Watch / Early Resilience)", "Waterdrop (High Exposure — 41% of Ins. Rev / 37% Total)", "AntSure/WeSure (Low)", "Huize (Low)"]
+      summary: "Note on sourcing: The consultation draft text of the 'Ten Don'ts' (十不得) is non-public, and no public press report confirms a verbatim numbered clause banning technical service fees. Rather, financial-press commentary links channel-management rules to NFRA's official P&C non-motor fee-consistency decrees (金发〔2025〕36号, Nov 2025; 金办发〔2026〕68号, Aug 2026, phased through Dec 31, 2026; reinforced by 88号 in Nov 2026).",
+      ybDetail: "Author assessment: Yuanbao's #1 company-specific 2027 watch item. In Q3 2026, legacy System Services flattened (+0.6% YoY / -10.6% QoQ to ¥788.1M) while carrier-paid Advertising Services surged 4.15x QoQ to ¥219.1M (15.3% of rev). Crucially, combined (O&S + S&M) improved -380 bps QoQ to 52.0% and EBIT hit a record 34.9%—showing strong early margin resilience even as carrier contracts evolve.",
+      players: ["Yuanbao (#1 Watch / Margin Resilient)", "Waterdrop (High Exposure — 41% of Ins. Rev / 37% Total)", "AntSure/WeSure (Low)", "Huize (Low)"]
     },
     {
       id: "Draft Theme: Auto-Debits", layer: "ten", layerName: "Reported 'Ten Don'ts' Draft (Non-Public)", status: "Press-Reported Consultation Draft (Sept 2026)",

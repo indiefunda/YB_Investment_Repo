@@ -43,81 +43,81 @@ function approx(actual, expected, tol, label) {
   );
 }
 
-// 1. Verify exact preset outputs (v7 enacted R&D super-deduction)
-const bear = solveScenario({ ...YB.presets.bear, catProb: 12 });
-const base = solveScenario({ ...YB.presets.base, catProb: 12 });
-const bull = solveScenario({ ...YB.presets.bull, catProb: 12 });
+// 1. Verify exact preset outputs (v8 post-Q3 2026 / enacted R&D super-deduction)
+const bear = solveScenario({ ...YB.presets.bear, catProb: 10 });
+const base = solveScenario({ ...YB.presets.base, catProb: 10 });
+const bull = solveScenario({ ...YB.presets.bull, catProb: 10 });
 
-approx(bear.tvUsd, 47.69, 0.01, "Bear TV");
-approx(bear.cumDivs, 5.37, 0.01, "Bear Divs");
+approx(bear.tvUsd, 50.47, 0.01, "Bear TV");
+approx(bear.cumDivs, 5.59, 0.01, "Bear Divs");
 approx(bear.moic, 4.39, 0.01, "Bear MOIC");
 approx(bear.irr * 100, 37.2, 0.1, "Bear IRR");
-approx(bear.y5Nopat, 216.4, 0.1, "Bear NOPAT");
-approx(bear.y5Cash, 1445, 1, "Bear Cash");
+approx(bear.y5Nopat, 220.0, 0.1, "Bear NOPAT");
+approx(bear.y5Cash, 1526, 1, "Bear Cash");
 
-approx(base.tvUsd, 91.68, 0.01, "Base TV");
-approx(base.cumDivs, 9.55, 0.01, "Base Divs");
-approx(base.moic, 8.37, 0.01, "Base MOIC");
-approx(base.irr * 100, 57.8, 0.1, "Base IRR");
-approx(base.y5Nopat, 370.8, 0.1, "Base NOPAT");
-approx(base.y5Cash, 1695, 1, "Base Cash");
+approx(base.tvUsd, 96.45, 0.01, "Base TV");
+approx(base.cumDivs, 9.96, 0.01, "Base Divs");
+approx(base.moic, 8.33, 0.01, "Base MOIC");
+approx(base.irr * 100, 57.6, 0.1, "Base IRR");
+approx(base.y5Nopat, 377.0, 0.1, "Base NOPAT");
+approx(base.y5Cash, 1765, 1, "Base Cash");
 
-approx(bull.tvUsd, 151.33, 0.01, "Bull TV");
-approx(bull.cumDivs, 14.14, 0.01, "Bull Divs");
-approx(bull.moic, 13.68, 0.01, "Bull MOIC");
-approx(bull.irr * 100, 75.5, 0.1, "Bull IRR");
-approx(bull.y5Nopat, 509.0, 0.1, "Bull NOPAT");
-approx(bull.y5Cash, 1863, 1, "Bull Cash");
+approx(bull.tvUsd, 158.30, 0.01, "Bull TV");
+approx(bull.cumDivs, 14.71, 0.01, "Bull Divs");
+approx(bull.moic, 13.55, 0.01, "Bull MOIC");
+approx(bull.irr * 100, 75.1, 0.1, "Bull IRR");
+approx(bull.y5Nopat, 517.5, 0.1, "Bull NOPAT");
+approx(bull.y5Cash, 1936, 1, "Bull Cash");
 
-// 2. Verify 4-state metrics and 2-state sandbox default
+// 2. Verify 4-state metrics and 2-state sandbox default (10/23/47/20 weights)
 const m = YB.meta;
 assert.equal(m.salesToCap, 40.0, "salesToCap must match Fixed Assumptions table");
 assert.equal(m.netIntYield, 0.015, "netIntYield must match Fixed Assumptions table");
 const catRecUsd = (0.75 * m.offshoreCashTcatUsd) / m.dilutedAdsM;
-approx(catRecUsd, 1.11, 0.01, "Catastrophe offshore recovery");
+approx(catRecUsd, 1.14, 0.01, "Catastrophe offshore recovery");
 const catCfs = [-m.priceUsd, m.catDiv1, m.catDiv2, catRecUsd, 0, 0];
 const catMoic = (m.catDiv1 + m.catDiv2 + catRecUsd) / m.priceUsd;
 const catIrr = computeIrr([-m.priceUsd, m.catDiv1, m.catDiv2, catRecUsd]);
-approx(catMoic, 0.27, 0.01, "Cat MOIC");
-approx(catIrr * 100, -44.8, 0.1, "Cat IRR");
+approx(catMoic, 0.26, 0.01, "Cat MOIC");
+approx(catIrr * 100, -45.3, 0.1, "Cat IRR");
 
 const wtdCfs = [0, 1, 2, 3, 4, 5].map(
-  i => 0.12 * catCfs[i] + 0.23 * bear.cfs[i] + 0.45 * base.cfs[i] + 0.20 * bull.cfs[i]
+  i => 0.10 * catCfs[i] + 0.23 * bear.cfs[i] + 0.47 * base.cfs[i] + 0.20 * bull.cfs[i]
 );
 const wtdCfIrr = computeIrr(wtdCfs) * 100;
-const expMoic = 0.12 * catMoic + 0.23 * bear.moic + 0.45 * base.moic + 0.20 * bull.moic;
-const avgScenIrr = (0.12 * catIrr + 0.23 * bear.irr + 0.45 * base.irr + 0.20 * bull.irr) * 100;
+const expMoic = 0.10 * catMoic + 0.23 * bear.moic + 0.47 * base.moic + 0.20 * bull.moic;
+const avgScenIrr = (0.10 * catIrr + 0.23 * bear.irr + 0.47 * base.irr + 0.20 * bull.irr) * 100;
 const annExpMoic = (Math.pow(expMoic, 1 / 5) - 1) * 100;
 
-approx(wtdCfIrr, 54.4, 0.1, "4-State Wtd-CF IRR");
-approx(expMoic, 7.54, 0.01, "4-State Exp MOIC");
-approx(avgScenIrr, 44.3, 0.1, "4-State Avg Scenario IRR");
-approx(annExpMoic, 49.8, 0.1, "4-State Ann Exp MOIC");
+approx(wtdCfIrr, 54.8, 0.1, "4-State Wtd-CF IRR");
+approx(expMoic, 7.66, 0.01, "4-State Exp MOIC");
+approx(avgScenIrr, 46.1, 0.1, "4-State Avg Scenario IRR");
+approx(annExpMoic, 50.3, 0.1, "4-State Ann Exp MOIC");
 
-approx(base.expIrr * 100, 53.8, 0.1, "2-State Sandbox Wtd-CF IRR");
-approx(base.expMoic, 7.39, 0.01, "2-State Sandbox MOIC");
+approx(base.expIrr * 100, 54.3, 0.1, "2-State Sandbox Wtd-CF IRR");
+approx(base.expMoic, 7.53, 0.01, "2-State Sandbox MOIC");
 
 // 3. Verify all 12 cells of the 4x3 Exit Multiple Matrix + 0.0x and 0.5x no-re-rating
 const expectedGrid = {
-  bear: { 1.0: [22.90, 20.7], 6.5: [47.69, 37.2], 9.0: [58.94, 42.6], 12.0: [72.43, 48.1] },
-  base: { 1.0: [29.86, 31.1], 6.5: [72.40, 51.5], 9.0: [91.68, 57.8], 12.0: [114.79, 64.2] },
-  bull: { 1.0: [34.87, 39.0], 6.5: [93.17, 61.6], 9.0: [119.61, 68.5], 12.0: [151.33, 75.5] }
+  bear: { 1.0: [24.73, 21.1], 6.5: [50.47, 37.2], 9.0: [62.14, 42.5], 12.0: [76.14, 47.9] },
+  base: { 1.0: [32.24, 31.4], 6.5: [76.45, 51.4], 9.0: [96.45, 57.6], 12.0: [120.42, 64.0] },
+  bull: { 1.0: [37.46, 39.2], 6.5: [98.00, 61.3], 9.0: [125.42, 68.2], 12.0: [158.30, 75.1] }
 };
 for (const [k, cols] of Object.entries(expectedGrid)) {
   for (const [multStr, [expTv, expIrr]] of Object.entries(cols)) {
-    const r = solveScenario({ ...YB.presets[k], exitMult: Number(multStr), catProb: 12 });
+    const r = solveScenario({ ...YB.presets[k], exitMult: Number(multStr), catProb: 10 });
     approx(r.tvUsd, expTv, 0.01, `Grid ${k} @ ${multStr}x TV`);
     approx(r.irr * 100, expIrr, 0.1, `Grid ${k} @ ${multStr}x IRR`);
   }
 }
 
-const baseZero = solveScenario({ ...YB.presets.base, exitMult: 0.0, catProb: 12 });
-approx(baseZero.tvUsd, 22.07, 0.01, "Base @ 0.0x TV");
-approx(baseZero.irr * 100, 25.3, 0.1, "Base @ 0.0x IRR");
+const baseZero = solveScenario({ ...YB.presets.base, exitMult: 0.0, catProb: 10 });
+approx(baseZero.tvUsd, 24.11, 0.01, "Base @ 0.0x TV");
+approx(baseZero.irr * 100, 25.9, 0.1, "Base @ 0.0x IRR");
 
-const baseHalf = solveScenario({ ...YB.presets.base, exitMult: 0.5, catProb: 12 });
-approx(baseHalf.tvUsd, 25.97, 0.01, "Base @ 0.5x TV");
-approx(baseHalf.irr * 100, 28.3, 0.1, "Base @ 0.5x IRR");
+const baseHalf = solveScenario({ ...YB.presets.base, exitMult: 0.5, catProb: 10 });
+approx(baseHalf.tvUsd, 28.18, 0.01, "Base @ 0.5x TV");
+approx(baseHalf.irr * 100, 28.8, 0.1, "Base @ 0.5x IRR");
 
 // 4. Verify 20,000 sampled slider combinations (including 0.0x exit multiple) produce finite outputs
 let seed = 42;
@@ -133,7 +133,7 @@ for (let i = 0; i < 20000; i++) {
     cashCredit: i === 0 ? 0 : Math.round(rand() * 20) * 5,
     exitMult: i < 100 ? 0.0 : rand() * 16,
     payout: 25 + rand() * 15,
-    buyback: 3 + rand() * 5,
+    buyback: 5 + rand() * 10,
     catProb: Math.floor(rand() * 66)
   };
   const r = solveScenario(params);
@@ -141,7 +141,7 @@ for (let i = 0; i < 20000; i++) {
 }
 
 // 5. Verify Regulatory Dataset Integrity & Source Attribution
-assert.equal(YB.regulations.length, 50, "Regulatory dataset should have 50 entries");
+assert.equal(YB.regulations.length, 52, "Regulatory dataset should have 52 entries");
 const counts = { sep30: 0, ten: 0, nov25: 0 };
 for (const reg of YB.regulations) {
   counts[reg.layer] = (counts[reg.layer] || 0) + 1;
@@ -152,7 +152,7 @@ for (const reg of YB.regulations) {
   assert.ok(srcUrl && srcUrl.startsWith("https://"), `Missing/invalid sourceUrl on ${reg.id}`);
   assert.ok(!reg.id.includes("Ten Don'ts #10"), `Invented clause ID must not exist: ${reg.id}`);
 }
-assert.deepEqual(counts, { sep30: 32, ten: 10, nov25: 8 }, "Layer entry counts must be 32/10/8");
+assert.deepEqual(counts, { sep30: 32, ten: 12, nov25: 8 }, "Layer entry counts must be 32/12/8");
 
 // 6. Verify HTML & Dossier Invariants
 assert.ok(html.includes('id="readingProgress"'), "index.html must include id=readingProgress matching app.js");
@@ -161,18 +161,19 @@ assert.ok(html.includes('role="tab"') && html.includes('role="tabpanel"'), "Stat
 assert.ok(html.includes('id="slMult" min="0.0"'), "Exit multiple slider must allow 0.0x");
 assert.ok(!html.includes("Ten Don'ts #10"), "Invented 'Ten Don'ts #10' must not appear in index.html");
 assert.ok(!html.includes("All 57 Clauses"), "'All 57 Clauses' must be replaced in index.html");
-assert.ok(html.includes("$91.68") && html.includes("+54.4%"), "v7 Base target and Wtd-CF IRR must appear in index.html");
-assert.ok(dossier.includes("$91.68") && dossier.includes("+54.4%") && !dossier.includes("Ten Don'ts #10"), "Dossier must be synced to v7 and cleaned of invented clause IDs");
+assert.ok(html.includes("$96.45") && html.includes("+54.8%"), "v8 Base target and Wtd-CF IRR must appear in index.html");
+assert.ok(dossier.includes("$96.45") && dossier.includes("+54.8%") && !dossier.includes("Ten Don'ts #10"), "Dossier must be synced to v8 and cleaned of invented clause IDs");
+assert.ok(html.includes("金办发〔2026〕88号") && dossier.includes("金办发〔2026〕88号"), "Official P&C Decree 88号 must appear in both index.html and dossier");
 
 const readme = fs.readFileSync(path.join(ROOT, "README.md"), "utf8");
 const jsonMatch = html.match(/<!-- valuation-summary-json (\{.*?\}) -->/);
 assert.ok(jsonMatch, "valuation-summary-json comment must exist");
 const summaryJson = JSON.parse(jsonMatch[1]);
-assert.equal(summaryJson.base_price_usd, 91.68, "summary JSON base_price_usd");
-assert.equal(summaryJson.bear_price_usd, 47.69, "summary JSON bear_price_usd");
-assert.equal(summaryJson.bull_price_usd, 151.33, "summary JSON bull_price_usd");
-assert.equal(summaryJson.wtd_cf_irr_pct, 54.4, "summary JSON wtd_cf_irr_pct");
-assert.equal(summaryJson.avg_scenario_irr_pct, 44.3, "summary JSON avg_scenario_irr_pct");
+assert.equal(summaryJson.base_price_usd, 96.45, "summary JSON base_price_usd");
+assert.equal(summaryJson.bear_price_usd, 50.47, "summary JSON bear_price_usd");
+assert.equal(summaryJson.bull_price_usd, 158.30, "summary JSON bull_price_usd");
+assert.equal(summaryJson.wtd_cf_irr_pct, 54.8, "summary JSON wtd_cf_irr_pct");
+assert.equal(summaryJson.avg_scenario_irr_pct, 46.1, "summary JSON avg_scenario_irr_pct");
 assert.equal(YB.meta.valuationDate, summaryJson.valuation_date, "data.js valuationDate must match summary JSON valuation_date");
 assert.equal(YB.meta.marketPriceDate, summaryJson.market_price_date, "data.js marketPriceDate must match summary JSON market_price_date");
 assert.ok(html.includes("fgk.chinatax.gov.cn") && html.includes("ird.gov.hk") && html.includes("oecd.org"), "Primary tax source links must appear in index.html");
@@ -186,4 +187,4 @@ console.log(`  Bull: $${bull.tvUsd.toFixed(2)} (+${(bull.irr * 100).toFixed(1)}%
 console.log(`  4-State: +${wtdCfIrr.toFixed(1)}% Wtd-CF IRR | ${expMoic.toFixed(2)}x Exp MOIC (+${annExpMoic.toFixed(1)}% 5Y ann) | +${avgScenIrr.toFixed(1)}% Avg Scen IRR`);
 console.log(`  2-State Sandbox Default: +${(base.expIrr * 100).toFixed(1)}% (${base.expMoic.toFixed(2)}x)`);
 console.log(`  Base 0.0x No-Re-Rating: $${baseZero.tvUsd.toFixed(2)} (+${(baseZero.irr * 100).toFixed(1)}% IRR)`);
-console.log(`  20,000 Monte-Carlo slider samples: 100% finite | 50 regulatory entries: 100% sourced.`);
+console.log(`  20,000 Monte-Carlo slider samples: 100% finite | 52 regulatory entries: 100% sourced.`);

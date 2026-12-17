@@ -102,7 +102,7 @@ function initRegExplorer() {
     });
 
     if (countEl) {
-      countEl.textContent = `Showing ${items.length} of ${window.YB_DATA.regulations.length} entries (39 official Sept 30 articles + 9 press-reported draft themes + 1 related fee-rule watch item + 8 press-reported internal enforcement examples)`;
+      countEl.textContent = `Showing ${items.length} of ${window.YB_DATA.regulations.length} entries (39 official Sept 30 articles + 2 official Fall 2026 P&C decrees + 9 press-reported draft themes + 1 related fee-rule watch item + 8 press-reported internal enforcement examples)`;
     }
 
     if (items.length === 0) {
@@ -303,7 +303,7 @@ function initCharts() {
     const pBull = solveScenario(window.YB_DATA.presets.bull);
     const catRec = (m.offshoreCashTcatUsd * 0.75) / m.dilutedAdsM;
     const catMoic = (m.catDiv1 + m.catDiv2 + catRec) / m.priceUsd;
-    const expMoic4 = 0.12 * catMoic + 0.23 * pBear.moic + 0.45 * pBase.moic + 0.20 * pBull.moic;
+    const expMoic4 = 0.10 * catMoic + 0.23 * pBear.moic + 0.47 * pBase.moic + 0.20 * pBull.moic;
 
     const vals = [
       Math.round(catMoic * 10000),
@@ -317,14 +317,14 @@ function initCharts() {
       type: "bar",
       data: {
         labels: [
-          "Catastrophe\n(Yr 3, 12%)",
+          "Catastrophe\n(Yr 3, 10%)",
           "Bear\n(Yr 5, 23%)",
           "Expected MOIC\n(4-State Wtd)",
-          "Base\n(Yr 5, 45%)",
+          "Base\n(Yr 5, 47%)",
           "Bull\n(Yr 5, 20%)"
         ],
         datasets: [{
-          label: "Cumulative USD Proceeds on $10,000 Invested at $12.10",
+          label: `Cumulative USD Proceeds on $10,000 Invested at $${m.priceUsd.toFixed(2)}`,
           data: vals,
           backgroundColor: [
             "#B91C1C",
@@ -382,7 +382,7 @@ function solveScenario(params) {
   const m = window.YB_DATA.meta;
   const g = params.cagr / 100;
   const ebitEnd = params.ebit / 100;
-  const ebitStart = 0.328; // Y0 run-rate EBIT margin
+  const ebitStart = 0.335; // Y0 9M26 run-rate EBIT margin (Q3 standalone: 34.9%)
   const taxFlat = params.tax / 100;
   const cashCredit = params.cashCredit / 100;
   const exitMult = params.exitMult;
@@ -490,7 +490,7 @@ function initValuationSandbox() {
 
   let currentPresetKey = "base";
   let currentPayout = 30;
-  let currentBuyback = 7.1;
+  let currentBuyback = 12.0;
 
   const scenCards = document.querySelectorAll(".scen-card[data-preset]");
   const resetBtn = document.getElementById("resetSandbox");
