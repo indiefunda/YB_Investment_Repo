@@ -180,6 +180,12 @@ assert.equal(summaryJson.catastrophe_irr_pct, -45.4, "summary JSON catastrophe_i
 assert.equal(summaryJson.asymmetry_ratio, 91.55, "summary JSON asymmetry_ratio");
 assert.equal(YB.meta.valuationDate, summaryJson.valuation_date, "data.js valuationDate must match summary JSON valuation_date");
 assert.equal(YB.meta.marketPriceDate, summaryJson.market_price_date, "data.js marketPriceDate must match summary JSON market_price_date");
+const ebitCells = [...html.matchAll(/class="num ebit-cell" style="--bar:([0-9.]+)%;--heat:([0-9.]+);">.*?<strong class="ebit-pct">([0-9.]+)%<\/strong>/g)];
+assert.equal(ebitCells.length, 7, "EBIT margin heat row must have seven cells");
+for (const [, bar, heat, pct] of ebitCells) {
+  approx(Number(bar), Number(pct) * 2.5, 0.001, `EBIT bar width for ${pct}%`);
+  approx(Number(heat), Number(pct) * 0.004, 0.00001, `EBIT heat tint for ${pct}%`);
+}
 assert.ok(html.includes("fgk.chinatax.gov.cn") && html.includes("ird.gov.hk") && html.includes("oecd.org"), "Primary tax source links must appear in index.html");
 assert.ok(html.includes("Cloudflare Web Analytics"), "Cloudflare Web Analytics disclosure must appear in index.html");
 assert.ok(!/netlify/i.test(readme) && !/netlify/i.test(dossier) && !/netlify/i.test(html), "No Netlify references should remain in README, dossier, or index.html");
