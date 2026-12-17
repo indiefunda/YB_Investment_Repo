@@ -19,7 +19,7 @@ window.YB_DATA = {
     y0NopatUsd: 234.90232928,
     startingExcessCashUsd: 680.63451413,
     strictLiquidationCashUsd: 500.2,
-    offshoreCashTcatUsd: 71.55323385,
+    offshoreCashTcatUsd: 71.29539861287195,
     salesToCap: 40.0,
     netIntYield: 0.015,
     corpDivWht: 0.10,
@@ -519,7 +519,7 @@ window.YB_DATA = {
       impact: "mix", impactLabel: "Timing Checkpoint",
       rule: "Joint 8-Ministry Interpretation & September 30, 2026 Effective Date",
       summary: "Officially puts all 39 articles into force on September 30, 2026.",
-      ybDetail: "Crucial timing insight: Q3 2026 ended Sept 30, meaning financial P&L impacts on conversion and CAC will only begin appearing in Q4 2026 and 1H 2027—making Dec 17 Q3 call commentary on Q4 trends vital.",
+      ybDetail: "Crucial timing insight: Q3 2026 ended Sept 30, meaning financial P&L impacts on conversion and CAC would only begin appearing in Q4 2026 and 1H 2027. On the Dec 17 Q3 call, management declined to provide Q4 run-rate color or 2027 guidance, leaving Q4 2026 results (expected around March 2027) as the first real P&L test.",
       players: ["All Players (Q4 2026 Inflection)"]
     }
   ]

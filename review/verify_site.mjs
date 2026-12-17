@@ -74,12 +74,12 @@ const m = YB.meta;
 assert.equal(m.salesToCap, 40.0, "salesToCap must match Fixed Assumptions table");
 assert.equal(m.netIntYield, 0.015, "netIntYield must match Fixed Assumptions table");
 const catRecUsd = (0.75 * m.offshoreCashTcatUsd) / m.dilutedAdsM;
-approx(catRecUsd, 1.14, 0.01, "Catastrophe offshore recovery");
+approx(catRecUsd, 1.13, 0.01, "Catastrophe offshore recovery");
 const catCfs = [-m.priceUsd, m.catDiv1, m.catDiv2, catRecUsd, 0, 0];
 const catMoic = (m.catDiv1 + m.catDiv2 + catRecUsd) / m.priceUsd;
 const catIrr = computeIrr([-m.priceUsd, m.catDiv1, m.catDiv2, catRecUsd]);
 approx(catMoic, 0.26, 0.01, "Cat MOIC");
-approx(catIrr * 100, -45.3, 0.1, "Cat IRR");
+approx(catIrr * 100, -45.4, 0.1, "Cat IRR");
 
 const wtdCfs = [0, 1, 2, 3, 4, 5].map(
   i => 0.10 * catCfs[i] + 0.23 * bear.cfs[i] + 0.47 * base.cfs[i] + 0.20 * bull.cfs[i]
@@ -174,6 +174,10 @@ assert.equal(summaryJson.bear_price_usd, 50.47, "summary JSON bear_price_usd");
 assert.equal(summaryJson.bull_price_usd, 158.30, "summary JSON bull_price_usd");
 assert.equal(summaryJson.wtd_cf_irr_pct, 54.8, "summary JSON wtd_cf_irr_pct");
 assert.equal(summaryJson.avg_scenario_irr_pct, 46.1, "summary JSON avg_scenario_irr_pct");
+assert.equal(summaryJson.catastrophe_recovery_usd, 1.13, "summary JSON catastrophe_recovery_usd");
+assert.equal(summaryJson.catastrophe_total_return_pct, -73.6, "summary JSON catastrophe_total_return_pct");
+assert.equal(summaryJson.catastrophe_irr_pct, -45.4, "summary JSON catastrophe_irr_pct");
+assert.equal(summaryJson.asymmetry_ratio, 91.55, "summary JSON asymmetry_ratio");
 assert.equal(YB.meta.valuationDate, summaryJson.valuation_date, "data.js valuationDate must match summary JSON valuation_date");
 assert.equal(YB.meta.marketPriceDate, summaryJson.market_price_date, "data.js marketPriceDate must match summary JSON market_price_date");
 assert.ok(html.includes("fgk.chinatax.gov.cn") && html.includes("ird.gov.hk") && html.includes("oecd.org"), "Primary tax source links must appear in index.html");

@@ -1,7 +1,7 @@
 /* ==========================================================================
    YUANBAO (NASDAQ: YB) — Interactive Research App
    - Reading Progress Bar & Sticky Nav Highlight
-   - 50-Entry Regulatory Explorer (with Source Type & Primary Source Links)
+   - 52-Entry Regulatory Explorer (39 Sept 30 Articles + 2 Official Fall 2026 P&C Decrees + 9 Draft Themes + 1 Fee-Rule Watch + 8 Enforcement Patterns)
    - Competitor Earnings Tabs (Full WAI-ARIA Tab Pattern)
    - Live 2031 Cash-Flow Valuation Sandbox (R&D Tax Vectors + Slider Round-Trip Continuity)
    - Chart.js Visualizations (Dynamically Synced to Solver + Graceful Fallback)
@@ -43,7 +43,7 @@ function initProgressAndNav() {
   onScroll();
 }
 
-/* 2. Regulatory Explorer (39 Official Articles + 9 Draft Themes + 1 Fee-Rule Watch Item + 8 Enforcement Patterns) */
+/* 2. Regulatory Explorer (39 Official Sept 30 Articles + 2 Official Fall 2026 P&C Decrees + 9 Draft Themes + 1 Fee-Rule Watch Item + 8 Enforcement Patterns) */
 function initRegExplorer() {
   const listEl = document.getElementById("regList");
   const countEl = document.getElementById("regCount");
@@ -453,7 +453,7 @@ function solveScenario(params) {
   // Live 2-State Tail-Risk Blend (Active Survival Scenario + Year 3 Catastrophe @ catProb)
   const pCat = params.catProb / 100;
   const pSurv = 1 - pCat;
-  const catRec = (m.offshoreCashTcatUsd * 0.75) / m.dilutedAdsM; // $1.1137
+  const catRec = (m.offshoreCashTcatUsd * 0.75) / m.dilutedAdsM; // $1.1312
   const catCfs = [-m.priceUsd, m.catDiv1, m.catDiv2, catRec, 0, 0];
   const catTot = m.catDiv1 + m.catDiv2 + catRec;
   const expCfs = [-m.priceUsd];
