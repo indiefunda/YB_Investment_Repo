@@ -1,6 +1,6 @@
 /* ==========================================================================
    YUANBAO (NASDAQ: YB) — Structured Dataset
-   - 52 Regulatory Entries (39 Official Sept 30 Articles + 2 Official Fall 2026 P&C Decrees + 9 Press-Reported Draft Themes + 1 Related Fee-Rule Watch Item + 8 Press-Reported Internal Enforcement Patterns)
+   - 52 Regulatory Entries (39 Official Sept 30 Articles grouped into 32 cards + 2 Official Fall 2026 P&C Decrees + 9 Press-Reported Draft Themes + 1 Related Fee-Rule Watch Item + 8 Press-Reported Internal Enforcement Patterns)
    - Quarterly Series (FY2023–25 Audited 20-F; Q1–Q3 2026 Unaudited 6-K)
    - 2031 Valuation Constants (Valuation Date: 2026-12-17; Market Price Date: 2026-12-16; Q3 6-K Fed H.10 FX 6.7045)
    ========================================================================== */
@@ -16,7 +16,6 @@ window.YB_DATA = {
     basicAdsM: 44.495,
     y0RevUsd: 824.11812961,
     y0EbitUsd: 276.35568151,
-    y0NopatUsd: 234.90232928,
     startingExcessCashUsd: 680.63451413,
     strictLiquidationCashUsd: 500.2,
     offshoreCashTcatUsd: 71.29539861287195,
@@ -90,7 +89,7 @@ window.YB_DATA = {
     }
   },
 
-  /* 52 entries: 39 Official Sept 30 Articles (32 cards) + 2 Official Fall 2026 P&C Decrees + 9 Press-Reported Draft Themes + 1 Related Fee-Rule Watch Item + 8 Press-Reported Internal Enforcement Patterns */
+  /* 52 entries: 39 Official Sept 30 Articles (grouped into 32 cards) + 2 Official Fall 2026 P&C Decrees + 9 Press-Reported Draft Themes + 1 Related Fee-Rule Watch Item + 8 Press-Reported Internal Enforcement Patterns */
   regulations: [
     /* === LAYER 2: ACTIVE OFFICIAL P&C RULES & PRESS-REPORTED CONSULTATION DRAFT ("Ten Don'ts" Themes) === */
     {
@@ -123,7 +122,7 @@ window.YB_DATA = {
       impact: "high", impactLabel: "Key Watch Item",
       rule: "Channel Fee Consistency ('Bao Xing He Yi') & Scrutiny of Carrier-Paid Technical Service Fees",
       summary: "Note on sourcing: The consultation draft text of the 'Ten Don'ts' (十不得) is non-public, and no public press report confirms a verbatim numbered clause banning technical service fees. Rather, financial-press commentary links channel-management rules to NFRA's official P&C non-motor fee-consistency decrees (金发〔2025〕36号, Nov 2025; 金办发〔2026〕68号, Aug 2026, phased through Dec 31, 2026; reinforced by 88号 in Nov 2026).",
-      ybDetail: "Author assessment: Yuanbao's #1 company-specific 2027 watch item. In Q3 2026, legacy System Services flattened (+0.6% YoY / -10.6% QoQ to ¥788.1M) while carrier-paid Advertising Services surged 4.15x QoQ to ¥219.1M (15.3% of rev). Crucially, combined (O&S + S&M) improved -380 bps QoQ to 52.0% and EBIT hit a record 34.9%—showing strong early margin resilience even as carrier contracts evolve.",
+      ybDetail: "Author assessment: Yuanbao's #1 company-specific 2027 watch item. In Q3 2026, legacy System Services flattened (+0.6% YoY / -10.6% QoQ to ¥788.1M) while carrier-paid Advertising Services jumped 4.15x QoQ to ¥219.1M (15.3% of rev). Even so, combined (O&S + S&M) improved -380 bps QoQ to 52.0% and EBIT hit a record 34.9%—showing early margin resilience as carrier contracts evolve.",
       players: ["Yuanbao (#1 Watch / Margin Resilient)", "Waterdrop (High Exposure — 41% of Ins. Rev / 37% Total)", "AntSure/WeSure (Low)", "Huize (Low)"]
     },
     {

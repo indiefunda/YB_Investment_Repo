@@ -31,7 +31,6 @@ vm.runInContext(appCode, sandbox);
 const YB = sandbox.window.YB_DATA;
 const solveScenario = sandbox.solveScenario;
 const computeIrr = sandbox.computeIrr;
-const computeBlendedReturn = sandbox.computeBlendedReturn;
 
 assert.ok(YB, "YB_DATA must load");
 assert.equal(typeof solveScenario, "function", "solveScenario must be defined");
