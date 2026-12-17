@@ -163,6 +163,9 @@ assert.ok(!html.includes("All 57 Clauses"), "'All 57 Clauses' must be replaced i
 assert.ok(html.includes("$96.45") && html.includes("+54.8%"), "v8 Base target and Wtd-CF IRR must appear in index.html");
 assert.ok(dossier.includes("$96.45") && dossier.includes("+54.8%") && !dossier.includes("Ten Don'ts #10"), "Dossier must be synced to v8 and cleaned of invented clause IDs");
 assert.ok(html.includes("金办发〔2026〕88号") && dossier.includes("金办发〔2026〕88号"), "Official P&C Decree 88号 must appear in both index.html and dossier");
+assert.ok(html.includes("Plain-English decoder: what 金办发〔2026〕88号 actually does"), "index.html must explain 金办发〔2026〕88号 in plain English");
+assert.ok(dossier.includes("Plain-English Decoder: What `金办发〔2026〕88号` Actually Means"), "dossier must explain 金办发〔2026〕88号 in plain English");
+assert.ok(YB.regulations.some(r => r.id.includes("Expense Allocation Notice") && r.summary.includes("not Article 88 or 88 rules")), "the regulatory card must explain the 88号 document number and its indirect impact");
 
 const readme = fs.readFileSync(path.join(ROOT, "README.md"), "utf8");
 const jsonMatch = html.match(/<!-- valuation-summary-json (\{.*?\}) -->/);

@@ -67,7 +67,7 @@ window.YB_DATA = {
       ebits: [0.285, 0.27, 0.255, 0.245, 0.24],
       taxes: [0.119, 0.118, 0.128, 0.128, 0.128],
       gTerm: 0.025,
-      note: "Bear Case (23% weight — held intact post-Q3 call): Revenue slows to 5.0% CAGR under P&C fee rules (68号/88号) & rising health loss ratios, EBIT trims ~11 pts from Q3's 34.9% to 24.0%, effective EIT 11.9%→12.8% (floored at 12.8% in 2029–31 so +2.2% PRC WHT meets Pillar Two's 15% floor); $5M/yr buybacks; 6.5x EV/NOPAT."
+      note: "Bear Case (23% weight — held intact post-Q3 call): Revenue slows to 5.0% CAGR under P&C fee-consistency and expense-allocation rules & rising health loss ratios, EBIT trims ~11 pts from Q3's 34.9% to 24.0%, effective EIT 11.9%→12.8% (floored at 12.8% in 2029–31 so +2.2% PRC WHT meets Pillar Two's 15% floor); $5M/yr buybacks; 6.5x EV/NOPAT."
     },
     base: {
       label: "Base (Steady Compounder)",
@@ -93,14 +93,14 @@ window.YB_DATA = {
   regulations: [
     /* === LAYER 2: ACTIVE OFFICIAL P&C RULES & PRESS-REPORTED CONSULTATION DRAFT ("Ten Don'ts" Themes) === */
     {
-      id: "Official P&C: 金办发〔2026〕88号", layer: "ten", layerName: "Official P&C Expense Allocation Rule", status: "Official Final Rule (Issued Nov 6 / Pub. Nov 13, 2026)",
+      id: "Official P&C: Expense Allocation Notice (金办发〔2026〕88号)", layer: "ten", layerName: "P&C Expense Allocation Notice", status: "Official Final Rule (Issued Nov 6 / Pub. Nov 13, 2026)",
       sourceType: "Official Final Law (NFRA)",
       sourceUrl: "https://www.nfra.gov.cn/cn/view/pages/governmentDetail.html?docId=1279049&itemId=861&generaltype=1",
-      sourceLabel: "NFRA 金办发〔2026〕88号 (nfra.gov.cn)",
+      sourceLabel: "NFRA P&C Expense Allocation Notice 金办发〔2026〕88号 (nfra.gov.cn)",
       impact: "high", impactLabel: "Key 2027 Watch",
-      rule: "P&C Insurer Expense Allocation & Anti-Circumvention of Filed Expense Ratios ('Bao Xing He Yi')",
-      summary: "Cited directly by Yuanbao management on the Dec 17 Q3 call: requires P&C insurers to embed auditable expense-allocation rules directly into financial, actuarial, and core business IT systems to enforce 'Bao Xing He Yi' (报行合一) and penalizes fictitious expense booking or disguised circumvention of filed product expense ratios.",
-      ybDetail: "Author assessment: Closes carrier-side accounting workarounds for shifting acquisition fees across product lines. Directly relevant to watching how P&C carriers structure both System Services and Yuanbao's rapidly growing Advertising Services (¥219.1M in Q3 26) through 2027.",
+      rule: "P&C Insurer Expense Allocation Rule — How Carrier Budgets Account for Yuanbao's Fees",
+      summary: "Plain English: '金办发〔2026〕88号' is a document number, not Article 88 or 88 rules. This NFRA General Office notice requires P&C insurers to assign costs to the products and channels that cause them, keep the allocation rules stable and auditable, and embed the calculations in finance, actuarial and core IT systems. It targets false or delayed expense booking, and shifting costs between products or channels to bypass filed rate and expense limits. In 'Bao Xing He Yi' (报行合一), filed assumptions must match actual execution. Cited by management on the Dec 17 Q3 call.",
+      ybDetail: "Author assessment: applies to P&C insurers, not directly to brokers like Yuanbao. It matters indirectly through carrier budgets: if Yuanbao's System Services or marketing fees count as acquisition costs for a policy, the carrier has less room to pay above the expense envelope it filed for that product. It does not ban technical-service or advertising fees, or cap broker commissions. Carrier-paid marketing/analytics was 57.4% of FY25 revenue; watch whether the rule compresses fees or shifts them from System Services (¥788.1M in Q3, -10.6% QoQ) to Advertising Services (¥219.1M).",
       players: ["Yuanbao (Key 2027 Watch)", "Waterdrop (High Exposure — Tech Fees)", "P&C Carriers (System Audit)", "Huize (Low — Long-Term Life)"]
     },
     {
@@ -115,13 +115,13 @@ window.YB_DATA = {
       players: ["Yuanbao (Moderate — Focus on LTV)", "Waterdrop (Moderate)", "Small P&C Carriers (High)", "Huize (Low)"]
     },
     {
-      id: "Press Analysis: Tech Fees", layer: "ten", layerName: "Press-Reported Draft / Bao Xing He Yi", status: "Press Analysis & Active P&C Rules (金发〔2025〕36号 / 金办发〔2026〕68号)",
+      id: "Press Analysis: Tech Fees", layer: "ten", layerName: "Press-Reported Draft / Fee Consistency", status: "Press Analysis & Active P&C Rules (Non-Auto Supervision Notice & Governance Action Plan)",
       sourceType: "Press Analysis + Official P&C Decrees",
       sourceUrl: "https://www.nfra.gov.cn/cn/view/pages/governmentDetail.html?docId=1228568&itemId=861&generaltype=1",
-      sourceLabel: "NFRA 金发〔2025〕36号 (nfra.gov.cn)",
+      sourceLabel: "NFRA Non-Auto Insurance Supervision Notice 金发〔2025〕36号 (nfra.gov.cn)",
       impact: "high", impactLabel: "Key Watch Item",
       rule: "Channel Fee Consistency ('Bao Xing He Yi') & Scrutiny of Carrier-Paid Technical Service Fees",
-      summary: "Note on sourcing: The consultation draft text of the 'Ten Don'ts' (十不得) is non-public, and no public press report confirms a verbatim numbered clause banning technical service fees. Rather, financial-press commentary links channel-management rules to NFRA's official P&C non-motor fee-consistency decrees (金发〔2025〕36号, Nov 2025; 金办发〔2026〕68号, Aug 2026, phased through Dec 31, 2026; reinforced by 88号 in Nov 2026).",
+      summary: "Note on sourcing: The consultation draft text of the 'Ten Don'ts' (十不得) is non-public, and no public press report confirms a verbatim numbered clause banning technical service fees. Rather, financial-press commentary links channel-management rules to three official P&C documents: the Non-Auto Insurance Supervision Notice (金发〔2025〕36号), the Non-Auto Insurance Comprehensive Governance Action Plan (金办发〔2026〕68号), and the Nov 2026 P&C Expense Allocation Notice (金办发〔2026〕88号), which tightens how carriers attribute costs to products and channels.",
       ybDetail: "Author assessment: Yuanbao's #1 company-specific 2027 watch item. In Q3 2026, legacy System Services flattened (+0.6% YoY / -10.6% QoQ to ¥788.1M) while carrier-paid Advertising Services jumped 4.15x QoQ to ¥219.1M (15.3% of rev). Even so, combined (O&S + S&M) improved -380 bps QoQ to 52.0% and EBIT hit a record 34.9%—showing early margin resilience as carrier contracts evolve.",
       players: ["Yuanbao (#1 Watch / Margin Resilient)", "Waterdrop (High Exposure — 41% of Ins. Rev / 37% Total)", "AntSure/WeSure (Low)", "Huize (Low)"]
     },
