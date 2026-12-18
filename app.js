@@ -1,7 +1,7 @@
 /* ==========================================================================
    YUANBAO (NASDAQ: YB) — Interactive Research App
    - Reading Progress Bar & Sticky Nav Highlight
-   - 52-Entry Regulatory Explorer (39 Sept 30 Articles grouped into 32 cards + 2 Official Fall 2026 P&C Decrees + 9 Draft Themes + 1 Fee-Rule Watch + 8 Enforcement Patterns)
+   - 52-Entry Regulatory Explorer (39 Sept 30 Articles in 32 cards + 3 Official P&C Rules + 9 Draft Themes + 8 Internal Memo Examples)
    - Competitor Earnings Tabs (Full WAI-ARIA Tab Pattern)
    - Live 2031 Cash-Flow Valuation Sandbox (R&D Tax Vectors + Slider Round-Trip Continuity)
    - Chart.js Visualizations (Dynamically Synced to Solver + Graceful Fallback)
@@ -43,7 +43,7 @@ function initProgressAndNav() {
   onScroll();
 }
 
-/* 2. Regulatory Explorer (39 Official Sept 30 Articles grouped into 32 cards + 2 Official Fall 2026 P&C Decrees + 9 Draft Themes + 1 Fee-Rule Watch Item + 8 Enforcement Patterns) */
+/* 2. Regulatory Explorer (39 Official Sept 30 Articles in 32 cards + 3 Official P&C Rules + 9 Draft Themes + 8 Internal Memo Examples) */
 function initRegExplorer() {
   const listEl = document.getElementById("regList");
   const countEl = document.getElementById("regCount");
@@ -102,7 +102,7 @@ function initRegExplorer() {
     });
 
     if (countEl) {
-      countEl.textContent = `Showing ${items.length} of ${window.YB_DATA.regulations.length} entries (39 official Sept 30 articles grouped into 32 cards + 2 official Fall 2026 P&C decrees + 9 press-reported draft themes + 1 related fee-rule watch item + 8 press-reported internal enforcement examples)`;
+      countEl.textContent = `Showing ${items.length} of ${window.YB_DATA.regulations.length} entries (39 official Sept 30 articles in 32 cards + 3 official P&C rules + 9 press-reported draft themes + 8 press-reported internal memo examples)`;
     }
 
     if (items.length === 0) {
