@@ -360,6 +360,155 @@ function initCharts() {
       }
     });
   }
+
+  // Chart C: Waterdrop Tab — Quarterly Revenue vs. S&M Spend (RMB M, Q3 25 – Q3 26)
+  const wsCtx = document.getElementById("wdhSmRevChart");
+  if (wsCtx && window.YB_DATA.wdhCompare) {
+    const wc = window.YB_DATA.wdhCompare.quarters;
+    new Chart(wsCtx, {
+      type: "bar",
+      data: {
+        labels: wc.map(x => x.q),
+        datasets: [
+          {
+            label: "YB Revenue (¥M)",
+            data: wc.map(x => x.ybRev),
+            backgroundColor: "rgba(37, 99, 235, 0.85)",
+            borderRadius: 4,
+            barPercentage: 0.78,
+            categoryPercentage: 0.68,
+            order: 2
+          },
+          {
+            label: "WDH Revenue (¥M)",
+            data: wc.map(x => x.wdhRev),
+            backgroundColor: "rgba(148, 163, 184, 0.75)",
+            borderRadius: 4,
+            barPercentage: 0.78,
+            categoryPercentage: 0.68,
+            order: 2
+          },
+          {
+            label: "YB S&M Spend (¥M)",
+            data: wc.map(x => x.ybSm),
+            type: "line",
+            borderColor: "#047857",
+            backgroundColor: "#047857",
+            borderWidth: 2.5,
+            pointRadius: 3.5,
+            tension: 0.2,
+            fill: false,
+            order: 1
+          },
+          {
+            label: "WDH S&M Spend (¥M)",
+            data: wc.map(x => x.wdhSm),
+            type: "line",
+            borderColor: "#DC2626",
+            backgroundColor: "#DC2626",
+            borderWidth: 2.5,
+            borderDash: [5, 4],
+            pointRadius: 3.5,
+            tension: 0.2,
+            fill: false,
+            order: 0
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: "index", intersect: false },
+        plugins: {
+          legend: {
+            position: "bottom",
+            labels: { boxWidth: 11, padding: 12, font: { size: 11 } }
+          },
+          tooltip: {
+            callbacks: {
+              label: ctx => `${ctx.dataset.label}: ¥${ctx.parsed.y.toFixed(1)}M`
+            }
+          }
+        },
+        scales: {
+          x: { grid: { display: false } },
+          y: {
+            beginAtZero: true,
+            suggestedMax: 1600,
+            grid: { color: "#E2E8F0" },
+            ticks: { callback: v => `¥${v}M` }
+          }
+        }
+      }
+    });
+  }
+
+  // Chart D: Waterdrop Tab — Q3 2026 Cost & EBIT Stack (% of Revenue)
+  const wcCtx = document.getElementById("wdhCostStackChart");
+  if (wcCtx && window.YB_DATA.wdhCompare) {
+    const st = window.YB_DATA.wdhCompare.q3StackPct;
+    new Chart(wcCtx, {
+      type: "bar",
+      data: {
+        labels: ["Yuanbao (YB)\n¥1,435.9M", "Waterdrop (WDH)\n¥1,368.6M"],
+        datasets: [
+          {
+            label: "O&S / Ops Costs",
+            data: [st.yb.direct, st.wdh.direct],
+            backgroundColor: "#64748B",
+            borderRadius: 2
+          },
+          {
+            label: "Sales & Marketing",
+            data: [st.yb.sm, st.wdh.sm],
+            backgroundColor: "#F59E0B",
+            borderRadius: 2
+          },
+          {
+            label: "R&D + G&A",
+            data: [st.yb.rdGa, st.wdh.rdGa],
+            backgroundColor: "#93C5FD",
+            borderRadius: 2
+          },
+          {
+            label: "Operating Profit (EBIT)",
+            data: [st.yb.ebit, st.wdh.ebit],
+            backgroundColor: "#047857",
+            borderRadius: 2
+          }
+        ]
+      },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: "bottom",
+            labels: { boxWidth: 10, padding: 8, font: { size: 10.5 } }
+          },
+          tooltip: {
+            callbacks: {
+              label: ctx => `${ctx.dataset.label}: ${ctx.parsed.x.toFixed(1)}% of revenue`
+            }
+          }
+        },
+        scales: {
+          x: {
+            stacked: true,
+            max: 100,
+            grid: { color: "#E2E8F0" },
+            ticks: { callback: v => `${v}%` }
+          },
+          y: {
+            stacked: true,
+            grid: { display: false },
+            ticks: { font: { weight: "600", size: 11 } }
+          }
+        }
+      }
+    });
+  }
 }
 
 /* 5. Live Interactive 2031 Valuation Sandbox */

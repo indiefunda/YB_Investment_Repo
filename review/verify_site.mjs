@@ -189,6 +189,15 @@ for (const [, bar, heat, pct] of ebitCells) {
   approx(Number(heat), Number(pct) * 0.004, 0.00001, `EBIT heat tint for ${pct}%`);
 }
 assert.ok(html.includes('id="peer-benchmark"'), "The detailed YB-vs-WDH peer benchmark must be present");
+const wdhTabIdx = html.indexOf('id="tab-wdh"');
+const benchmarkIdx = html.indexOf('id="peer-benchmark"');
+const huizTabIdx = html.indexOf('id="tab-huiz"');
+assert.ok(wdhTabIdx > -1 && benchmarkIdx > wdhTabIdx && benchmarkIdx < huizTabIdx, "#peer-benchmark must be nested inside #tab-wdh so it only shows when Waterdrop is selected");
+assert.ok(/id="tabbtn-wdh"[^>]*class="tab-btn active"|class="tab-btn active"[^>]*id="tabbtn-wdh"/.test(html), "Waterdrop tab must be active by default");
+assert.ok(html.includes('id="wdhSmRevChart"') && html.includes('id="wdhCostStackChart"'), "Waterdrop comparison Chart.js canvases must be present");
+assert.ok(YB.wdhCompare && YB.wdhCompare.quarters.length === 5, "YB_DATA.wdhCompare must hold 5 quarters");
+assert.ok(!html.includes("$381.0M short-term loans") && !html.includes("$20.6M lease liabilities"), "Currency unit typo ($381.0M/$20.6M instead of RMB) must be fixed");
+assert.ok(html.includes("RMB 381.0M ($56.8M)") && html.includes("RMB 20.6M ($3.1M)"), "WDH debt note must show RMB and USD equivalents");
 assert.ok(html.includes("364.95M") && html.includes("3,649.5M ord."), "Peer table must use WDH Q3 diluted ADSs, not the Q2 count");
 assert.ok(!html.includes("$367.3M") && !html.includes("$189.8M"), "Stale WDH Q2 diluted market cap / EV must not remain in peer tables");
 assert.ok(html.includes("2.50×") && html.includes("4.57×") && html.includes("45% cheaper"), "Peer GAAP P/E comparison must use the corrected WDH share count");

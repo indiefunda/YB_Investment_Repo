@@ -59,6 +59,23 @@ window.YB_DATA = {
     { q: "Q3 26", rev: 1435.9,dist: 428.7, sys: 788.1, ads: 219.1,os: 231.0, sm: 515.9, ni: 449.7, cash: 5320.0 }
   ],
 
+  /* Verified YB vs. Waterdrop (NYSE: WDH) 5-quarter series (RMB M) for Part 04 peer tab charts.
+     WDH Q2 26 uses restated Q3-release lines (OC 539.4, S&M 630.4); Q1 26 reflects implied 9M26
+     reclassification (OC 488.6, S&M 536.9; total opex unchanged at 1,162.3). */
+  wdhCompare: {
+    quarters: [
+      { q: "Q3 25", ybRev: 1157.9, ybSm: 569.6, wdhRev: 974.9,  wdhSm: 243.0 },
+      { q: "Q4 25", ybRev: 1175.3, ybSm: 552.3, wdhRev: 1411.2, wdhSm: 506.8 },
+      { q: "Q1 26", ybRev: 1315.9, ybSm: 638.2, wdhRev: 1242.2, wdhSm: 536.9 },
+      { q: "Q2 26", ybRev: 1392.2, ybSm: 679.3, wdhRev: 1448.2, wdhSm: 630.4 },
+      { q: "Q3 26", ybRev: 1435.9, ybSm: 515.9, wdhRev: 1368.6, wdhSm: 659.9 }
+    ],
+    q3StackPct: {
+      yb:  { direct: 16.1, sm: 35.9, rdGa: 13.1, ebit: 34.9 },
+      wdh: { direct: 31.8, sm: 48.2, rdGa: 9.9,  ebit: 10.0 }
+    }
+  },
+
   presets: {
     bear: {
       label: "Bear (Slower Growth & Margin Trim)",
