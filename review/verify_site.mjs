@@ -202,6 +202,8 @@ assert.ok(html.includes("364.95M") && html.includes("3,649.5M ord."), "Peer tabl
 assert.ok(!html.includes("$367.3M") && !html.includes("$189.8M"), "Stale WDH Q2 diluted market cap / EV must not remain in peer tables");
 assert.ok(html.includes("2.50×") && html.includes("4.57×") && html.includes("45% cheaper"), "Peer GAAP P/E comparison must use the corrected WDH share count");
 assert.ok(html.includes("0.17×") && html.includes("2.94× current-cash-only") && html.includes("0.35×"), "Peer EV/EBITDA and EV/FCF must use corrected WDH diluted shares");
+assert.ok(!html.includes("compressing GAAP net profit") && html.includes("Operating profit still rose +20.8%"), "Waterdrop net-profit wording must not attribute the GAAP decline to S&M");
+assert.ok(!html.includes("thicker trading liquidity"), "Unsupported WDH liquidity claim must not remain");
 assert.ok(html.includes("fgk.chinatax.gov.cn") && html.includes("ird.gov.hk") && html.includes("oecd.org"), "Primary tax source links must appear in index.html");
 assert.ok(html.includes("Cloudflare Web Analytics"), "Cloudflare Web Analytics disclosure must appear in index.html");
 assert.ok(!/netlify/i.test(readme) && !/netlify/i.test(dossier) && !/netlify/i.test(html), "No Netlify references should remain in README, dossier, or index.html");
