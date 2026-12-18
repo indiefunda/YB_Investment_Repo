@@ -538,7 +538,7 @@ tr.ebit-row > td:first-child { color: #065F46; }
   letter-spacing: 0.02em;
   text-transform: uppercase;
   color: #047857;
-  opacity: 0.88;
+  opacity: 1;
 }
 .ebit-cell { background: rgba(16, 185, 129, var(--heat)); }
 .ebit-amt {
@@ -648,7 +648,7 @@ tr.ebit-row > td:first-child { color: #065F46; }
   font-size: 0.82rem;
   color: var(--ink-secondary);
 }
-.rev-legend-item { display: inline-flex; align-items: center; gap: 0.45rem; }
+.rev-legend-item { display: inline-flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 .rev-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
 
 /* Tax Step-Up Visual */
