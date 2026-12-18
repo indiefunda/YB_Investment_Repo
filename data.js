@@ -1,8 +1,10 @@
 /* ==========================================================================
    YUANBAO (NASDAQ: YB) — Structured Dataset
-   - 52 Regulatory Entries (39 Official Sept 30 Articles in 32 cards + 3 Official P&C Rules + 9 Draft Themes + 8 Internal Memo Examples)
-   - Quarterly Series (FY2023–25 Audited 20-F; Q1–Q3 2026 Unaudited 6-K)
-   - 2031 Valuation Constants (Valuation Date: 2026-12-17; Market Price Date: 2026-12-16; Q3 6-K Fed H.10 FX 6.7045)
+   - 52 Regulatory Entries (32 sep30 / 39 Arts. + 3 pc_official + 9 draft + 8 nov25)
+   - Quarterly Series (FY2023–FY2025 Audited 20-F; Q1–Q3 2026 Unaudited 6-K)
+   - Peer Datasets: Waterdrop (NYSE: WDH) & ZhongAn (HKEX: 6060)
+   - Plain-English Glossary Dictionary (Hover / Tap Tooltips)
+   - 2031 Valuation Constants (Valuation Date: 2026-12-17; Market Price Date: 2026-12-16; Q3 2026 6-K Fed H.10 FX 6.7045)
    ========================================================================== */
 
 window.YB_DATA = {
@@ -30,10 +32,15 @@ window.YB_DATA = {
   layerSources: {
     sep30: {
       sourceType: "Official Final Law",
-      sourceLabel: "8-Ministry Ann. [2026] No. 9 (gov.cn / cac.gov.cn)",
+      sourceLabel: "8-Ministry Ann. [2026] No. 9 (cac.gov.cn / gov.cn)",
       sourceUrl: "https://www.cac.gov.cn/2026-04/24/c_1778769008779432.htm"
     },
-    ten: {
+    pc_official: {
+      sourceType: "Official Final Law (NFRA)",
+      sourceLabel: "NFRA Official Notice (nfra.gov.cn)",
+      sourceUrl: "https://www.nfra.gov.cn/cn/view/pages/governmentDetail.html?docId=1279049&itemId=861&generaltype=1"
+    },
+    draft: {
       sourceType: "Press-Reported Non-Public Draft",
       sourceLabel: "21st Century Business Herald (Sept 21, 2026, via STCN) & Securities Daily (Sept 24, 2026)",
       sourceUrl: "https://www.stcn.com/article/detail/4192922.html"
@@ -60,7 +67,7 @@ window.YB_DATA = {
   ],
 
   /* Verified YB vs. Waterdrop (NYSE: WDH) 5-quarter series (RMB M) for Part 04 peer tab charts.
-     WDH Q2 26 uses restated Q3-release lines (OC 539.4, S&M 630.4); Q1 26 reflects implied 9M26
+     WDH Q2 2026 uses restated Q3 2026-release lines (OC 539.4, S&M 630.4); Q1 2026 reflects implied 9M 2026
      reclassification (OC 488.6, S&M 536.9; total opex unchanged at 1,162.3). */
   wdhCompare: {
     quarters: [
@@ -76,6 +83,52 @@ window.YB_DATA = {
     }
   },
 
+  /* Verified YB vs. ZhongAn Online P&C (HKEX: 6060) series for Part 04 ZhongAn tab charts.
+     Sources: ZhongAn FY2024–FY2025 Annual Reports & H1 2026 Interim Report (HKEXnews PDF, Sept 7, 2026). */
+  zaCompare: {
+    periods: ["FY2024", "FY2025", "H1 2026"],
+    ybRevGrowthPct: [60.6, 33.1, 32.7],
+    zaRevGrowthPct: [15.3, 5.5, 12.9],
+    ybNetMarginPct: [26.4, 29.9, 29.6],
+    zaNetMarginPct: [1.9, 3.3, 8.5],
+    zaUnderwritingMarginH126: 4.5,
+    rawRmbM: {
+      fy2023: { ybRev: 2045.2, ybNi: 205.2, zaRev: 27535.0, zaNi: 4078.0 },
+      fy2024: { ybRev: 3284.5, ybNi: 865.8, zaRev: 31744.0, zaNi: 603.5 },
+      fy2025: { ybRev: 4373.2, ybNi: 1307.5, zaRev: 33485.0, zaNi: 1102.0 },
+      h12026: { ybRev: 2708.0, ybNi: 800.8, zaInsRev: 16989.0, zaTotalInc: 18300.0, zaGwp: 16558.0, zaNi: 1550.0, zaUwProfit: 773.0, zaInvInc: 1596.0 }
+    }
+  },
+
+  /* Plain-English Jargon Glossary (used by hover/tap tooltips in app.js) */
+  glossary: {
+    etr: { title: "ETR — Effective Tax Rate", text: "The actual percentage of pre-tax profit recorded as income tax on the income statement (including both current taxes owed now and deferred taxes owed later)." },
+    eit: { title: "EIT — Enterprise Income Tax", text: "China's standard corporate income tax on business profits (25% normal rate, or 15% for certified High-Tech firms)." },
+    dtl: { title: "DTL — Deferred Tax Liability", text: "A balance-sheet tax IOU expected to be paid later—at Yuanbao, mostly China's 10% withholding tax on profits planned to move overseas." },
+    dta: { title: "DTA — Deferred Tax Asset", text: "A balance-sheet tax credit representing future tax reductions the company expects to claim." },
+    wht: { title: "WHT — Withholding Tax", text: "A tax deducted when cash dividends cross borders. Mainland China generally charges 10% when a Chinese subsidiary sends profits to a Hong Kong parent." },
+    hnte: { title: "HNTE — High-Tech Status", text: "China's High and New Technology Enterprise certificate. Cuts corporate income tax from 25% to 15% and is renewed every 3 years." },
+    pillar2: { title: "Pillar Two / GloBE / IIR", text: "Global 15% minimum corporate tax for large multinationals (€750M+ revenue), enacted in Hong Kong via the Income Inclusion Rule (IIR). If effective tax drops below 15%, the parent jurisdiction collects the gap." },
+    wfoe: { title: "WFOE — Wholly Foreign-Owned Entity", text: "A Mainland China subsidiary 100% legally owned by the offshore holding company. Most of Yuanbao's tech and system-service profit sits inside its WFOE." },
+    vie: { title: "VIE — Variable Interest Entity", text: "A contract structure U.S.-listed Chinese firms use to control domestic businesses in sectors that restrict direct foreign ownership (such as insurance brokerage)." },
+    ads: { title: "ADS — American Depositary Share", text: "A U.S.-traded share representing foreign stock. For Yuanbao, 1 ADS = 6 Class A ordinary shares. For Waterdrop, 1 ADS = 10 ordinary shares." },
+    sbc: { title: "SBC — Stock-Based Compensation", text: "Paying employees in shares or options instead of cash. It is a real economic cost because it dilutes existing shareholders over time." },
+    ocf: { title: "OCF — Operating Cash Flow", text: "Actual cash generated by day-to-day operations after working capital changes—harder to dress up than accounting profit." },
+    fcf: { title: "FCF — Free Cash Flow", text: "Operating cash flow minus capital spending on equipment or software. Cash actually available for dividends, buybacks, or reserves." },
+    ebit: { title: "EBIT — Operating Profit", text: "Earnings before interest and income taxes—profit from core business operations before cash interest or tax rates." },
+    ebitda: { title: "EBITDA", text: "Operating profit plus non-cash depreciation and amortization. Useful for quick comparisons across capital-light businesses." },
+    nopat: { title: "NOPAT — After-Tax Operating Profit", text: "Operating profit (EBIT) minus operating income tax. Shows what the core business earns before excess-cash interest." },
+    ev: { title: "EV — Enterprise Value", text: "Market cap minus net cash (plus debt). A negative EV means net cash alone is larger than the entire market value of the stock." },
+    ttm: { title: "TTM — Trailing Twelve Months", text: "The last four reported quarters added together (here Q4 2025 through Q3 2026)." },
+    moic: { title: "MOIC — Multiple on Invested Capital", text: "Total cash returned (ending stock price + dividends) divided by starting price. For example, 8.33x turns $10,000 into $83,300." },
+    irr: { title: "IRR — Internal Rate of Return", text: "Annualized compound return per year, accounting for the exact timing of dividends and the final sale price." },
+    pfic: { title: "PFIC — Passive Foreign Investment Co.", text: "A U.S. tax label triggered when a foreign company holds over 50% of assets in cash/investments. U.S. taxable investors should ask a tax advisor about elections." },
+    os: { title: "O&S — Operations & Support", text: "Direct fulfillment costs (similar to COGS), including ad space Yuanbao buys on behalf of carriers for Carrier Advertising Services." },
+    sm: { title: "S&M — Sales & Marketing", text: "Advertising and promotion spent to acquire insurance shoppers for Yuanbao's own platform." },
+    bxhy: { title: "Bao Xing He Yi (报行合一)", text: "China's insurance rule meaning 'what you file with the regulator must match what you actually pay'—stopping insurers from paying hidden commissions above filed expense caps." },
+    comb: { title: "Combined Ratio", text: "Used for insurance underwriters (like ZhongAn): claims paid plus operating expenses divided by premiums earned. Below 100% means underwriting makes a profit." }
+  },
+
   presets: {
     bear: {
       label: "Bear (Slower Growth & Margin Trim)",
@@ -84,7 +137,7 @@ window.YB_DATA = {
       ebits: [0.285, 0.27, 0.255, 0.245, 0.24],
       taxes: [0.119, 0.118, 0.128, 0.128, 0.128],
       gTerm: 0.025,
-      note: "Bear Case (23% weight — held intact post-Q3 call): Revenue slows to 5.0% CAGR under P&C fee-consistency and expense-allocation rules & rising health loss ratios, EBIT trims ~11 pts from Q3's 34.9% to 24.0%, effective EIT 11.9%→12.8% (floored at 12.8% in 2029–31 so +2.2% PRC WHT meets Pillar Two's 15% floor); $5M/yr buybacks; 6.5x EV/NOPAT."
+      note: "Bear Case (23% weight — held intact post-Q3 2026 call): Revenue slows to 5.0% CAGR under P&C fee-consistency and expense-allocation rules & rising health loss ratios, EBIT trims ~11 pts from Q3 2026's 34.9% to 24.0%, effective EIT 11.9%→12.8% (floored at 12.8% in 2029–2031 so +2.2% PRC WHT meets Pillar Two's 15% floor); $5M/yr buybacks; 6.5x EV/NOPAT."
     },
     base: {
       label: "Base (Steady Compounder)",
@@ -93,7 +146,7 @@ window.YB_DATA = {
       ebits: [0.315, 0.31, 0.305, 0.30, 0.30],
       taxes: [0.122, 0.123, 0.124, 0.125, 0.126],
       gTerm: 0.035,
-      note: "Base Case (47% weight): Decaying 11.8% CAGR; 30.0% EBIT margin (conservative ~350–490 bps below 9M/Q3 actuals, backed by management's Q3 margin-first pledge); effective EIT 12.2%→12.6% (+2.6% WHT clears 15% Pillar Two floor under GloBE Art. 4.3.2(e)); $12M/yr buybacks (vs $10.6M executed in 5.5 mos); 9.0x EV/NOPAT."
+      note: "Base Case (47% weight): Decaying 11.8% CAGR; 30.0% EBIT margin (~350–490 bps below 9M/Q3 2026 actuals, backed by management's margin-first pledge); effective EIT 12.2%→12.6% (+2.6% WHT clears 15% Pillar Two floor under GloBE Art. 4.3.2(e)); $12M/yr buybacks (vs. $10.6M executed in 5.5 mos); 9.0x EV/NOPAT."
     },
     bull: {
       label: "Bull (Shakeout Winner)",
@@ -102,26 +155,26 @@ window.YB_DATA = {
       ebits: [0.33, 0.33, 0.33, 0.33, 0.33],
       taxes: [0.124, 0.125, 0.127, 0.129, 0.130],
       gTerm: 0.045,
-      note: "Bull Case (20% weight): Captures share as unlicensed rivals exit while scaling Advertising Services & family plans, 33.0% EBIT margin (below Q3's 34.9%), effective EIT 12.4%→13.0% (+3.0% WHT = 16.0% GloBE ETR); $12M/yr buybacks; 12.0x EV/NOPAT."
+      note: "Bull Case (20% weight): Captures share as unlicensed rivals exit while scaling Advertising Services & family plans, 33.0% EBIT margin (below Q3 2026's 34.9%), effective EIT 12.4%→13.0% (+3.0% WHT = 16.0% GloBE ETR); $12M/yr buybacks; 12.0x EV/NOPAT."
     }
   },
 
-  /* 52 entries: 39 Official Sept 30 Articles in 32 cards + 3 Official P&C Rules + 9 Press-Reported Draft Themes + 8 Press-Reported Internal Memo Examples */
+  /* 52 entries: 32 sep30 (39 Arts.) + 3 pc_official + 9 draft + 8 nov25 */
   regulations: [
     /* === LAYER 2: OFFICIAL P&C RULES & PRESS-REPORTED "TEN DON'TS" DRAFT === */
     {
-      id: "Official P&C: Expense Allocation Notice (金办发〔2026〕88号)", layer: "ten", layerName: "Official P&C Rule", status: "Issued Nov 6 / Pub. Nov 13, 2026",
+      id: "Official P&C: Expense Allocation Notice (金办发〔2026〕88号)", layer: "pc_official", layerName: "Official P&C Rule", status: "Issued Nov 6 / Pub. Nov 13, 2026",
       sourceType: "Official Final Law (NFRA)",
       sourceUrl: "https://www.nfra.gov.cn/cn/view/pages/governmentDetail.html?docId=1279049&itemId=861&generaltype=1",
       sourceLabel: "NFRA 金办发〔2026〕88号 (nfra.gov.cn)",
       impact: "high", impactLabel: "Key 2027 Watch",
       rule: "P&C Insurers Must Track Costs by Product and Channel",
-      summary: "Plain English: '金办发〔2026〕88号' is just a document number, not Article 88 or 88 rules. It tells property-and-casualty (P&C) insurers to assign costs to the actual product and channel that caused them, and keep those records auditable inside their IT systems (backed by actuarial association guidelines). It stops insurers from shifting costs around to hide expenses.",
-      ybDetail: "Author take: Applies to P&C insurers, not directly to brokers like Yuanbao. It does not ban tech or ad fees. The risk is indirect: if an insurer must count Yuanbao's fees inside a policy's filed expense budget, it has less room to pay extra. Since it came out after Q3 ended, none of its effect is in Q3 numbers yet. Watch System Services (¥788.1M in Q3, -10.6% QoQ) vs. Advertising Services (¥219.1M).",
+      summary: "Requires property-and-casualty (P&C) insurers to record and audit expenses by the exact product and sales channel that generated them inside their core finance and actuarial IT systems (supported by actuarial-association guidelines), stopping cost-shifting between products or channels.",
+      ybDetail: "Author take: Applies to P&C insurers, not directly to brokers like Yuanbao. It does not ban tech or ad fees. The risk is indirect: if an insurer must count Yuanbao's fees inside a policy's filed expense budget, it has less room to pay extra. Since it came out after Q3 2026 ended, none of its effect is in Q3 2026 numbers yet. Watch System Services (¥788.1M in Q3 2026, -10.6% QoQ) vs. Advertising Services (¥219.1M).",
       players: ["Yuanbao (Key 2027 Watch)", "Waterdrop (High — Tech Fees)", "P&C Insurers (Direct)", "Huize (Low — Long-Term Life)"]
     },
     {
-      id: "Official P&C: Product Dev Rules (金规〔2026〕9号)", layer: "ten", layerName: "Official P&C Rule", status: "Dated Sept 30 / Pub. Oct 9 / Eff. Nov 1, 2026",
+      id: "Official P&C: Product Dev Rules (金规〔2026〕9号)", layer: "pc_official", layerName: "Official P&C Rule", status: "Dated Sept 30, 2026 / Pub. Oct 9, 2026 / Eff. Nov 1, 2026",
       sourceType: "Official Final Law (NFRA)",
       sourceUrl: "https://www.nfra.gov.cn/cn/view/pages/governmentDetail.html?docId=1274236&itemId=861&generaltype=1",
       sourceLabel: "NFRA 金规〔2026〕9号 (nfra.gov.cn)",
@@ -132,18 +185,18 @@ window.YB_DATA = {
       players: ["Yuanbao (Moderate)", "Waterdrop (Moderate)", "Small P&C Insurers (High)", "Huize (Low)"]
     },
     {
-      id: "Official P&C Fee Rule: Tech & Ad Fees", layer: "ten", layerName: "Official P&C Fee Rule", status: "Active (Oct 2025 & Aug 2026 NFRA Rules)",
+      id: "Official P&C Fee Rule: Tech & Ad Fees", layer: "pc_official", layerName: "Official P&C Fee Rule", status: "Active (Oct 10, 2025 & Aug 21, 2026 NFRA Rules)",
       sourceType: "Official Final Law (NFRA)",
       sourceUrl: "https://www.nfra.gov.cn/cn/view/pages/ItemDetail.html?docId=1268910&itemId=928",
       sourceLabel: "NFRA 金办发〔2026〕68号 (nfra.gov.cn)",
       impact: "high", impactLabel: "#1 Watch Item",
       rule: "Ban on Hiding Extra Commissions Inside 'Ad' or 'Tech' Fees",
       summary: "Two official P&C rules—Oct 2025 (金发〔2025〕36号) and Aug 2026 (金办发〔2026〕68号)—say insurers must not disguise extra sales commissions as advertising fees, technical-service fees, or risk-prevention fees ('严禁通过宣传费、技术服务费、防预费等变相支付手续费'). Both follow China's 'filed-equals-actual' fee principle (报行合一).",
-      ybDetail: "Author take: Yuanbao's #1 company-specific 2027 watch item. Legitimate tech and ad services are NOT banned—only fake disguised commissions. Still, carrier-paid marketing/tech fees were 57.4% of FY25 revenue. In Q3, System Services flattened (+0.6% YoY / -10.6% QoQ) while Advertising jumped 4.15x QoQ to ¥219.1M—yet combined (O&S + S&M) fell to 52.0% and EBIT hit 34.9%.",
+      ybDetail: "Author take: Yuanbao's #1 company-specific 2027 watch item. Legitimate tech and ad services are NOT banned—only fake disguised commissions. Still, carrier-paid marketing/tech fees were 57.4% of FY2025 revenue. In Q3 2026, System Services flattened (+0.6% YoY / -10.6% QoQ) while Advertising jumped 4.15x QoQ to ¥219.1M—yet combined (O&S + S&M) fell to 52.0% and EBIT hit 34.9%.",
       players: ["Yuanbao (#1 Watch)", "Waterdrop (High — 37% of Rev)", "AntSure/WeSure (Low)", "Huize (Low)"]
     },
     {
-      id: "Draft Theme: Auto-Debits", layer: "ten", layerName: "Non-Public Draft (Press Report)", status: "Consultation Draft (Sept 2026)",
+      id: "Draft Theme: Auto-Debits", layer: "draft", layerName: "Non-Public Draft (Press Report)", status: "Consultation Draft (Sept 2026)",
       impact: "high", impactLabel: "Industry Friction",
       rule: "No Silent Auto-Pay or Automatic Renewals",
       summary: "Reported draft bans taking money automatically without clear, separate user approval. General wallet auto-pay (like WeChat Pay) cannot double as insurance debit consent, and policies cannot silently renew on their own.",
@@ -151,7 +204,7 @@ window.YB_DATA = {
       players: ["Yuanbao (Moderate)", "Waterdrop (High)", "AntSure/WeSure (Mod-High)", "Huize (Low)"]
     },
     {
-      id: "Draft Theme: Checkout Pricing", layer: "ten", layerName: "Non-Public Draft (Press Report)", status: "Consultation Draft (Reinforces Art. 10)",
+      id: "Draft Theme: Checkout Pricing", layer: "draft", layerName: "Non-Public Draft (Press Report)", status: "Consultation Draft (Reinforces Art. 10)",
       sourceType: "Press-Reported Non-Public Draft",
       sourceUrl: "https://www.stcn.com/article/detail/4192922.html",
       sourceLabel: "21st Century / STCN (Sept 21, 2026)",
@@ -162,7 +215,7 @@ window.YB_DATA = {
       players: ["Yuanbao (Moderate)", "Waterdrop (High — Haikebao)", "AntSure/WeSure (Moderate)", "Huize (Low)"]
     },
     {
-      id: "Draft Theme: Easy Cancellation", layer: "ten", layerName: "Non-Public Draft (Press Report)", status: "Consultation Draft (Sept 2026)",
+      id: "Draft Theme: Easy Cancellation", layer: "draft", layerName: "Non-Public Draft (Press Report)", status: "Consultation Draft (Sept 2026)",
       sourceType: "Press-Reported Non-Public Draft",
       sourceUrl: "https://jrj.wuhan.gov.cn/ztzl_57/xyrd/bxy/202609/t20260924_2853527.shtml",
       sourceLabel: "Securities Daily (Sept 24, 2026)",
@@ -173,18 +226,18 @@ window.YB_DATA = {
       players: ["Yuanbao (Manageable)", "Waterdrop (Higher Impact)", "AntSure/WeSure (Manageable)", "Huize (Low)"]
     },
     {
-      id: "Draft Theme: Hollowed-Out Products", layer: "ten", layerName: "Non-Public Draft (Press Report)", status: "Consultation Draft (Sept 2026)",
+      id: "Draft Theme: Hollowed-Out Products", layer: "draft", layerName: "Non-Public Draft (Press Report)", status: "Consultation Draft (Sept 2026)",
       sourceType: "Press-Reported Non-Public Draft",
       sourceUrl: "https://jrj.wuhan.gov.cn/ztzl_57/xyrd/bxy/202609/t20260924_2853527.shtml",
       sourceLabel: "Securities Daily (Sept 24, 2026)",
       impact: "mix", impactLabel: "Neutral / Slight Neg",
       rule: "No High-Deductible, Low-Payout 'Gimmick' Policies",
       summary: "Reported verbatim draft line: insurers cannot design policies with deductibles so high and payout ratios so low that buyers rarely collect real claims ('不得开发免赔额过高、赔付比例过低的保险产品').",
-      ybDetail: "Author take: Replaces an earlier unverified card ('Fake Upgrades') with this confirmed Securities Daily rule. Pushes the market toward higher real payouts—consistent with management's Q3 comment that health loss ratios should rise over time. Favors platforms selling genuine protection like zero-deductible plans.",
+      ybDetail: "Author take: Pushes the market toward higher real payouts—consistent with management's Q3 2026 call comment that health loss ratios should rise over time. Favors platforms selling genuine protection like zero-deductible plans.",
       players: ["All Short-Term Medical Sellers (Mod)", "Low-Value Gimmick Policies (High)"]
     },
     {
-      id: "Draft Theme: Filed Clauses", layer: "ten", layerName: "Non-Public Draft (Press Report)", status: "Consultation Draft (Sept 2026)",
+      id: "Draft Theme: Filed Clauses", layer: "draft", layerName: "Non-Public Draft (Press Report)", status: "Consultation Draft (Sept 2026)",
       sourceType: "Press-Reported Non-Public Draft",
       sourceUrl: "https://jrj.wuhan.gov.cn/ztzl_57/xyrd/bxy/202609/t20260924_2853527.shtml",
       sourceLabel: "Securities Daily (Sept 24, 2026)",
@@ -195,7 +248,7 @@ window.YB_DATA = {
       players: ["Yuanbao (Low-Med)", "Waterdrop (Low-Med)", "Small Insurers (High)"]
     },
     {
-      id: "Draft Theme: Channel Boundaries", layer: "ten", layerName: "Non-Public Draft (Press Report)", status: "Consultation Draft (Reinforces Arts. 5 & 20)",
+      id: "Draft Theme: Channel Boundaries", layer: "draft", layerName: "Non-Public Draft (Press Report)", status: "Consultation Draft (Reinforces Arts. 5 & 20)",
       sourceType: "Press-Reported Non-Public Draft",
       sourceUrl: "https://jrj.wuhan.gov.cn/ztzl_57/xyrd/bxy/202609/t20260924_2853527.shtml",
       sourceLabel: "Securities Daily (Sept 24, 2026)",
@@ -206,7 +259,7 @@ window.YB_DATA = {
       players: ["Yuanbao (Slight Pos)", "Sub-Brokers (Existential)", "Unlicensed Sites (Existential)"]
     },
     {
-      id: "Draft Theme: Free-Gift Bait", layer: "ten", layerName: "Non-Public Draft (Press Report)", status: "Consultation Draft (Sept 2026)",
+      id: "Draft Theme: Free-Gift Bait", layer: "draft", layerName: "Non-Public Draft (Press Report)", status: "Consultation Draft (Sept 2026)",
       sourceType: "Press-Reported Non-Public Draft",
       sourceUrl: "https://www.stcn.com/article/detail/4192922.html",
       sourceLabel: "21st Century / STCN (Sept 21, 2026)",
@@ -217,18 +270,18 @@ window.YB_DATA = {
       players: ["AntSure/WeSure (High)", "Waterdrop (High)", "Yuanbao (Low)"]
     },
     {
-      id: "Draft Theme: Offline QR Ambush", layer: "ten", layerName: "Non-Public Draft (Press Report)", status: "Consultation Draft (Sept 2026)",
+      id: "Draft Theme: Offline QR Ambush", layer: "draft", layerName: "Non-Public Draft (Press Report)", status: "Consultation Draft (Sept 2026)",
       sourceType: "Press-Reported Non-Public Draft",
       sourceUrl: "https://www.stcn.com/article/detail/4192922.html",
       sourceLabel: "21st Century / STCN (Sept 21, 2026)",
       impact: "pos", impactLabel: "Positive (Share Gain)",
       rule: "No Insurance Traps Inside Everyday QR Scans",
-      summary: "Reported draft bans popping up insurance offers when people scan QR codes for shared bikes, parking fees, parcel lockers, or vending machines—unrelated moments with no real insurance intent. (EV charging piles were also cited in Nov 29 China News coverage.)",
+      summary: "Reported draft bans popping up insurance offers when people scan QR codes for shared bikes, parking fees, parcel lockers, or vending machines—unrelated moments with no real insurance intent. (EV charging piles were also cited in Nov 29, 2026 China News coverage.)",
       ybDetail: "Author take: Clear relative win for Yuanbao, which buys online feed ads rather than relying on offline QR-code traps. Cuts off a cheap lead source used by aggressive rivals.",
       players: ["QR Pop-Up Brokers (Existential)", "Yuanbao (Positive)", "Waterdrop (Mixed)"]
     },
     {
-      id: "Draft Theme: Pop-Up Hijacking", layer: "ten", layerName: "Non-Public Draft (Press Report)", status: "Consultation Draft (Reinforces Art. 14)",
+      id: "Draft Theme: Pop-Up Hijacking", layer: "draft", layerName: "Non-Public Draft (Press Report)", status: "Consultation Draft (Reinforces Art. 14)",
       sourceType: "Press-Reported Non-Public Draft",
       sourceUrl: "https://www.stcn.com/article/detail/4192922.html",
       sourceLabel: "21st Century / STCN (Sept 21, 2026)",
@@ -313,13 +366,13 @@ window.YB_DATA = {
       impact: "pos", impactLabel: "Positive (Hits Waterdrop)",
       rule: "Pushing Policies to Donors on Medical Crowdfunding Sites",
       summary: "Flags serious-illness crowdfunding apps showing 'free insurance' or 'my ¥330k protection fund' pop-ups that trick donors/patients into recurring paid policies—even for already-sick relatives who can't claim.",
-      ybDetail: "Author take: Zero exposure for Yuanbao (no crowdfunding business). Hits rival Waterdrop's Shuidichou directly: China National Radio (Nov 29) reported donors Ms. Song (enrolled in 4 policies) and Ms. Zhang (¥10 donation → ¥180+ debit) plus Mr. Fang's EV-charger pop-up (3 policies).",
+      ybDetail: "Author take: Zero exposure for Yuanbao (no crowdfunding business). Hits rival Waterdrop's Shuidichou directly: China National Radio (Nov 29, 2026) reported donors Ms. Song (enrolled in 4 policies) and Ms. Zhang (¥10 donation → ¥180+ debit) plus Mr. Fang's EV-charger pop-up (3 policies).",
       players: ["Waterdrop / Shuidichou (Severe)", "Qingsong (Med-High)", "Yuanbao (Insulated)"]
     },
 
     /* === LAYER 1: SEPT 30, 2026 8-MINISTRY ONLINE MARKETING MEASURES (All 39 Articles in 32 Cards) === */
     {
-      id: "Art. 1", layer: "sep30", layerName: "Sept 30 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 1", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
       impact: "mix", impactLabel: "Neutral (Framework)",
       rule: "Purpose & Legal Basis (8 Ministries)",
       summary: "Sets out the legal foundation for China's 8 regulators—PBOC, MIIT, SAMR, NFRA, CSRC, CNIPA (IP), CAC (Internet), and SAFE (FX)—to jointly police online financial marketing.",
@@ -327,7 +380,7 @@ window.YB_DATA = {
       players: ["All Financial Sector (Neutral)"]
     },
     {
-      id: "Art. 2", layer: "sep30", layerName: "Sept 30 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 2", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
       impact: "pos", impactLabel: "Positive (Med-High)",
       rule: "Only Licensed Firms & Hired Platforms May Market",
       summary: "Outside organizations and individuals are flatly banned from marketing financial products online, directly or indirectly.",
@@ -335,7 +388,7 @@ window.YB_DATA = {
       players: ["Yuanbao (Positive)", "Huize (Positive)", "Unlicensed Lead-Gen (Existential)"]
     },
     {
-      id: "Art. 3", layer: "sep30", layerName: "Sept 30 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 3", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
       impact: "mix", impactLabel: "Neutral",
       rule: "Key Definitions",
       summary: "Defines licensed financial institutions, financial products (including insurance), self-operated platforms, and third-party internet platforms.",
@@ -343,7 +396,7 @@ window.YB_DATA = {
       players: ["All Platforms (Neutral)"]
     },
     {
-      id: "Art. 4", layer: "sep30", layerName: "Sept 30 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 4", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
       impact: "mix", impactLabel: "Neutral",
       rule: "Fair & Honest Conduct Standard",
       summary: "All online financial marketing must be lawful, honest, fair, and protect consumers.",
@@ -351,7 +404,7 @@ window.YB_DATA = {
       players: ["All Financial Sector (Neutral)"]
     },
     {
-      id: "Art. 5", layer: "sep30", layerName: "Sept 30 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 5", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
       impact: "mix", impactLabel: "Mixed (Medium)",
       rule: "License Scope, No Subcontracting & Mandatory Jump-Page Timer",
       summary: "Three rules in one: (1) market only what your license covers and respect regional limits; (2) ad platforms cannot subcontract the work to someone else; (3) traffic links must jump straight to the institution's own platform, with a clear warning and forced reading timer before checkout.",
@@ -359,7 +412,7 @@ window.YB_DATA = {
       players: ["Yuanbao (Mixed)", "Layered Ad Resellers (Existential)"]
     },
     {
-      id: "Art. 6", layer: "sep30", layerName: "Sept 30 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 6", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
       impact: "mix", impactLabel: "Neutral / Constraint",
       rule: "No Marketing Illegal or Unlicensed Foreign Products",
       summary: "Bans promoting unlicensed financial products online—including offshore firms selling into mainland China without a permit—and bans mass-market online ads for private funds or OTC derivatives.",
@@ -367,7 +420,7 @@ window.YB_DATA = {
       players: ["Yuanbao HK (Constraint)", "Offshore Grey Brokers (High)"]
     },
     {
-      id: "Art. 7", layer: "sep30", layerName: "Sept 30 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 7", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
       impact: "mix", impactLabel: "Neutral (Compliance)",
       rule: "HQ Must Approve & Archive Every Ad",
       summary: "Company headquarters must pre-approve all online ads and archive the approvals. Neither third-party platforms nor staff on WeChat, livestreams, or short videos may edit the approved content.",
@@ -375,7 +428,7 @@ window.YB_DATA = {
       players: ["Yuanbao (Low)", "Waterdrop (Low)", "Huize (Low)"]
     },
     {
-      id: "Art. 8", layer: "sep30", layerName: "Sept 30 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 8", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
       impact: "neg", impactLabel: "Slight Negative",
       rule: "Ads Must Match the Contract on Core Facts",
       summary: "Key details in ads—product name, provider/seller name, product type, interest/fee rates, and risk warnings—must match the actual contract and be clearly displayed, with nothing key hidden or cropped.",
@@ -383,7 +436,7 @@ window.YB_DATA = {
       players: ["All Online Brokers (Low-Med)"]
     },
     {
-      id: "Art. 9", layer: "sep30", layerName: "Sept 30 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 9", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
       impact: "mix", impactLabel: "Neutral",
       rule: "Public Lists of Products, Partners & Phone Numbers",
       summary: "Institutions must publicly list their online products, ad-platform partners, and official marketing phone/SMS numbers so users can verify them. Platforms must show who the licensed seller is, plus its website and hotline.",
@@ -391,15 +444,15 @@ window.YB_DATA = {
       players: ["All Licensed Brokers (Low)"]
     },
     {
-      id: "Art. 10", layer: "sep30", layerName: "Sept 30 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 10", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
       impact: "neg", impactLabel: "Negative (Med-High — Key Art.)",
       rule: "No 'Low-Risk/No-Cost' Hype or One-Sided First-Month Discounts",
       summary: "Bans false claims, exaggerated insurance payouts or comparisons to bank deposits (clause 4), using words like 'low-risk' or 'no-cost' (clause 7), and hyping a cheap first installment without clearly showing later payments (clause 6).",
-      ybDetail: "The #1 headwind in the Sept 30 law. Short-term medical insurance across China leaned heavily on cheap first-month ads; dropping them lowers top-of-funnel sign-ups starting Q4 2026.",
+      ybDetail: "The #1 headwind in the Sept 30, 2026 law. Short-term medical insurance across China leaned heavily on cheap first-month ads; dropping them lowers top-of-funnel sign-ups starting Q4 2026.",
       players: ["Yuanbao (Med-High)", "Waterdrop (High)", "AntSure/WeSure (Med-High)", "Huize (Low)"]
     },
     {
-      id: "Art. 11", layer: "sep30", layerName: "Sept 30 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 11", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
       impact: "pos", impactLabel: "Slight Positive",
       rule: "Separate Zones for Different Financial Products",
       summary: "Apps selling multiple categories (payments, loans, wealth, insurance) must put each product type in its own clearly separate display zone.",
@@ -407,7 +460,7 @@ window.YB_DATA = {
       players: ["AntSure/WeSure (Neg)", "Yuanbao (Slight Pos)", "Huize (Neutral)"]
     },
     {
-      id: "Art. 12", layer: "sep30", layerName: "Sept 30 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 12", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
       impact: "mix", impactLabel: "Neutral (Super-Apps)",
       rule: "Payment Apps Can't Put Loans or Wealth Funds Inside Payment Options",
       summary: "Bars payment processors (like Alipay or WeChat Pay) from listing loans or wealth-management products as payment options or promoting them there. (Debate focused on separating money-market funds like Yu'e Bao/Lingqiantong—not insurance.)",
@@ -415,7 +468,7 @@ window.YB_DATA = {
       players: ["Ant/Tencent/Meituan Pay (Neg)", "Yuanbao (Neutral)"]
     },
     {
-      id: "Art. 13", layer: "sep30", layerName: "Sept 30 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 13", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
       impact: "neg", impactLabel: "Slight Negative (Low-Med)",
       rule: "Algorithm Limits + Mandatory Opt-Out for Ads, Texts & Calls",
       summary: "Algorithms cannot push excessive spending and must offer a non-personalized toggle. Also, any marketing SMS or telemarketing call must include an opt-out—once a user opts out, you cannot hit them the same way again.",
@@ -423,7 +476,7 @@ window.YB_DATA = {
       players: ["Yuanbao (Low-Med)", "Waterdrop (Low-Med)", "Ad Platforms (Med)"]
     },
     {
-      id: "Art. 14", layer: "sep30", layerName: "Sept 30 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 14", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
       impact: "neg", impactLabel: "Slight Negative (Low)",
       rule: "No Disruptive Pop-Ups; Clear One-Click Close Button",
       summary: "Ads cannot disrupt normal phone or web use. Pop-ups must show a clear, easy-to-tap one-click close button.",
@@ -431,7 +484,7 @@ window.YB_DATA = {
       players: ["Pop-Up Networks (High)", "Yuanbao (Low)"]
     },
     {
-      id: "Art. 15", layer: "sep30", layerName: "Sept 30 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 15", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
       impact: "neg", impactLabel: "Neutral / Slight Neg",
       rule: "No Sneaky Bundling or Pre-Checked Boxes",
       summary: "Bundled financial products must be clearly flagged. Illegal tie-ins and pre-checked 'agree' boxes are banned.",
@@ -439,7 +492,7 @@ window.YB_DATA = {
       players: ["Travel/Lending Checkouts (High)", "AntSure/WeSure (Med)", "Yuanbao (Low-Med)"]
     },
     {
-      id: "Art. 16", layer: "sep30", layerName: "Sept 30 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 16", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
       impact: "pos", impactLabel: "Positive (High — Major Tailwind)",
       rule: "Only Licensed Staff May Sell via Social, Livestreams & Short Video",
       summary: "Social/video marketing must run on official accounts using qualified, authorized employees. Firms must archive video/audio/text for audits, and platforms must display credentials on account pages and shut down violators.",
@@ -447,7 +500,7 @@ window.YB_DATA = {
       players: ["KOLs & MCNs (Existential)", "Yuanbao (High Pos)", "Licensed Brokers (Pos)"]
     },
     {
-      id: "Art. 17", layer: "sep30", layerName: "Sept 30 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 17", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
       impact: "pos", impactLabel: "Slight Positive",
       rule: "Strict Ad-Law Rules on Expert & Celebrity Endorsements",
       summary: "Using academic groups, industry associations, professionals, or public figures/celebrities to endorse financial products must follow China's Advertising Law endorsement rules.",
@@ -455,7 +508,7 @@ window.YB_DATA = {
       players: ["Celebrity Campaigns (Neg)", "Yuanbao (Slight Pos)"]
     },
     {
-      id: "Art. 18", layer: "sep30", layerName: "Sept 30 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 18", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
       impact: "pos", impactLabel: "Positive (Medium)",
       rule: "No Fake 'Insurance' or 'Finance' Words in Unlicensed App Names",
       summary: "Unlicensed firms cannot use regulated words like 'insurance', 'finance', 'bank', 'fund', or 'loan' in websites, apps, or social-account names (note: 'broker' is not on the statutory list).",
@@ -463,7 +516,7 @@ window.YB_DATA = {
       players: ["Copycat Accounts (Existential)", "Yuanbao (Positive)"]
     },
     {
-      id: "Art. 19", layer: "sep30", layerName: "Sept 30 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 19", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
       impact: "mix", impactLabel: "Neutral",
       rule: "Same Word Ban for Trademarks",
       summary: "Unlicensed firms cannot use those regulated financial words in trademarks unless the trademark clearly means something else and won't mislead users.",
@@ -471,7 +524,7 @@ window.YB_DATA = {
       players: ["Licensed Firms (Slight Pos)"]
     },
     {
-      id: "Art. 20", layer: "sep30", layerName: "Sept 30 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 20", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
       impact: "pos", impactLabel: "Positive (Med-High)",
       rule: "Hard Firewall: Ad Platforms Can't Sell, Advise, or Overcharge",
       summary: "Third-party platforms may NOT handle contract signing, money transfers, suitability tests, loan-limit checks, or interactive sales advice. Also states platform marketing fees must be 'reasonably priced and match service quality' (合理定价、质价相符).",
@@ -479,7 +532,7 @@ window.YB_DATA = {
       players: ["Yuanbao (Positive)", "Shadow Tech Brokers (Existential)", "Ad Platforms (Fee Rule)"]
     },
     {
-      id: "Art. 21", layer: "sep30", layerName: "Sept 30 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 21", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
       impact: "pos", impactLabel: "Positive (Medium)",
       rule: "Vet Ad Partners First + Ban Fake 'Course/Education' Funnels",
       summary: "Firms must vet platforms before hiring them. Explicitly bans paying platforms to disguise marketing as 'investor education' or 'training courses'.",
@@ -487,7 +540,7 @@ window.YB_DATA = {
       players: ["Course-Funnel MCNs (Existential)", "Yuanbao (Positive)"]
     },
     {
-      id: "Art. 22", layer: "sep30", layerName: "Sept 30 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 22", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
       impact: "mix", impactLabel: "Neutral",
       rule: "Written Contracts Required With Every Platform",
       summary: "Deals with ad platforms must be in writing and clearly spell out scope, consumer protection, data security, exit transitions, and breach liability.",
@@ -495,7 +548,7 @@ window.YB_DATA = {
       players: ["All Licensed Brokers (Low)"]
     },
     {
-      id: "Art. 23", layer: "sep30", layerName: "Sept 30 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 23", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
       impact: "neg", impactLabel: "Slight Negative (Low)",
       rule: "Ongoing Partner Audits & Cut Off Violators",
       summary: "Institutions must continuously monitor platform partners, require fixes for minor issues, and immediately terminate serious violators while reporting them to regulators.",
@@ -503,7 +556,7 @@ window.YB_DATA = {
       players: ["All Online Brokers (Low)"]
     },
     {
-      id: "Art. 24", layer: "sep30", layerName: "Sept 30 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 24", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
       impact: "pos", impactLabel: "Slight Positive",
       rule: "Keep Brand Names Separate & Clear",
       summary: "Platforms must clearly display the real financial provider's name or logo so consumers don't confuse the app with the insurer/lender (loans must be posted under the lender's own name). Note: the jump-page warning and forced reading timer are in Art. 5, not here.",
@@ -511,15 +564,15 @@ window.YB_DATA = {
       players: ["AntSure/WeSure (Friction)", "Yuanbao (Slight Pos)"]
     },
     {
-      id: "Art. 25", layer: "sep30", layerName: "Sept 30 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 25", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
       impact: "pos", impactLabel: "Positive (Medium)",
       rule: "Platforms Must Check Advertiser Licenses & Block Violators",
       summary: "Douyin, Tencent, Baidu, and others must verify advertisers hold valid financial licenses, monitor behavior, and shut down / report illegal sellers.",
-      ybDetail: "Ahead of Sept 30, Douyin announced (Sept 16) it purged 45,000+ finance posts in Q3—including 30,000+ illegal stock-picking and 15,000+ cross-border/HK-insurance posts—plus 1,000+ accounts and 6,888 'wealth planner' badges.",
+      ybDetail: "Ahead of Sept 30, 2026, Douyin announced (Sept 16, 2026) it purged 45,000+ finance posts in Q3 2026—including 30,000+ illegal stock-picking and 15,000+ cross-border/HK-insurance posts—plus 1,000+ accounts and 6,888 'wealth planner' badges.",
       players: ["Yuanbao (Positive)", "Unlicensed Advertisers (Purged)"]
     },
     {
-      id: "Art. 26", layer: "sep30", layerName: "Sept 30 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 26", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
       impact: "pos", impactLabel: "Slight Positive",
       rule: "Anti-Monopoly Rule for Big Platforms",
       summary: "Internet platforms cannot abuse market power or unfairly block competing licensed firms.",
@@ -527,7 +580,7 @@ window.YB_DATA = {
       players: ["Yuanbao (Slight Pos)", "Super-Apps (Constrained)"]
     },
     {
-      id: "Art. 27", layer: "sep30", layerName: "Sept 30 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 27", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
       impact: "neg", impactLabel: "Slight Negative (Low-Med)",
       rule: "User Consent Required Before Sharing Data",
       summary: "Platforms need user permission before sharing customer data, must encrypt and protect transfers, and cannot illegally pull or reuse a financial firm's customer data.",
@@ -535,7 +588,7 @@ window.YB_DATA = {
       players: ["Yuanbao (Low-Med)", "Waterdrop (Low-Med)", "Data Brokers (High)"]
     },
     {
-      id: "Arts. 28–31", layer: "sep30", layerName: "Sept 30 Official Law", status: "Effective Sept 30, 2026",
+      id: "Arts. 28–31", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
       impact: "mix", impactLabel: "Neutral / Favors Scale",
       rule: "Joint Oversight + Central Disclosure Platform & App Filing",
       summary: "Splits enforcement across financial, market, internet, and telecom regulators (with criminal referral for serious fraud). Under Art. 31, industry associations must build a central marketing disclosure platform and track filings for financial apps.",
@@ -543,15 +596,15 @@ window.YB_DATA = {
       players: ["Small Brokers (Neg)", "Large Public Brokers (Relative Pos)"]
     },
     {
-      id: "Arts. 32–35", layer: "sep30", layerName: "Sept 30 Official Law", status: "Effective Sept 30, 2026",
+      id: "Arts. 32–35", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
       impact: "mix", impactLabel: "Neutral (Higher Stakes)",
       rule: "Penalties: Warnings, Talks, Fines & Criminal Referral",
       summary: "Lets financial, market, cyberspace, and telecom regulators issue warnings, hold talks, order fixes, levy fines under existing laws, or refer severe violations to prosecutors.",
-      ybDetail: "Raises stakes for everyone. Context: Zhejiang NFRA fined AntSure RMB 300k (~$45k) + RMB 70k on an exec on June 3, 2026 under China's Insurance Law (predating Sept 30, for extra-contractual perks).",
+      ybDetail: "Raises stakes for everyone. Context: Zhejiang NFRA fined AntSure RMB 300k (~$45k) + RMB 70k on an exec on June 3, 2026 under China's Insurance Law (predating Sept 30, 2026, for extra-contractual perks).",
       players: ["All Market Participants (Higher Stakes)"]
     },
     {
-      id: "Art. 36", layer: "sep30", layerName: "Sept 30 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 36", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
       impact: "mix", impactLabel: "Neutral (Out of Scope)",
       rule: "Also Covers Private Funds, FX Exchange & Local FinCos",
       summary: "Extends these rules to private fund managers, licensed currency-exchange firms, and local financial organizations.",
@@ -559,7 +612,7 @@ window.YB_DATA = {
       players: ["Private Funds / FX / Local FinCos (Only)"]
     },
     {
-      id: "Art. 37", layer: "sep30", layerName: "Sept 30 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 37", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
       impact: "neg", impactLabel: "Slight Negative (Medium)",
       rule: "Same Partner Rules Apply Between Licensed Firms",
       summary: "Cooperation *between* two licensed firms (like an insurance carrier and a broker) must follow the same Chapter IV vetting, contract, branding, and termination rules.",
@@ -567,11 +620,11 @@ window.YB_DATA = {
       players: ["Yuanbao (Med — Carrier Leverage)", "Waterdrop (Med)", "Huize (Low-Med)"]
     },
     {
-      id: "Arts. 38–39", layer: "sep30", layerName: "Sept 30 Official Law", status: "Effective Sept 30, 2026",
+      id: "Arts. 38–39", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
       impact: "mix", impactLabel: "Timing Checkpoint",
       rule: "Official Interpretation & Sept 30, 2026 Start Date",
       summary: "Names the 8 ministries responsible for interpreting the rules and puts all 39 articles into force on September 30, 2026.",
-      ybDetail: "Timing matters: Q3 2026 ended Sept 30, so any real P&L hit to conversion or ad costs only starts showing up in Q4 2026 (results due ~March 2027) and 1H 2027.",
+      ybDetail: "Timing matters: Q3 2026 ended Sept 30, 2026, so any real P&L hit to conversion or ad costs only starts showing up in Q4 2026 (results due ~March 2027) and 1H 2027.",
       players: ["All Players (Q4 2026 Test)"]
     }
   ]

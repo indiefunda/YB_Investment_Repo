@@ -1,11 +1,20 @@
 /* ==========================================================================
    YUANBAO (NASDAQ: YB) — Interactive Research App
    - Reading Progress Bar & Sticky Nav Highlight
-   - 52-Entry Regulatory Explorer (39 Sept 30 Articles in 32 cards + 3 Official P&C Rules + 9 Draft Themes + 8 Internal Memo Examples)
-   - Competitor Earnings Tabs (Full WAI-ARIA Tab Pattern)
-   - Live 2031 Cash-Flow Valuation Sandbox (R&D Tax Vectors + Slider Round-Trip Continuity)
-   - Chart.js Visualizations (Dynamically Synced to Solver + Graceful Fallback)
+   - 52-Entry Regulatory Explorer (32 sep30 / 39 Arts. + 3 pc_official + 9 draft + 8 nov25)
+   - Competitor Earnings Tabs (Full WAI-ARIA Tab Pattern + Lazy ZhongAn Charts)
+   - Interactive Plain-English Glossary Tooltips (Hover / Focus / Tap)
+   - Live 2031 Cash-Flow Valuation Sandbox (Dynamically Synced Payoff Chart)
    ========================================================================== */
+
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 
 document.addEventListener("DOMContentLoaded", () => {
   initProgressAndNav();
@@ -13,6 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initTabs();
   initCharts();
   initValuationSandbox();
+  initGlossaryTooltips();
 });
 
 /* 1. Reading Progress Bar & Active Section Highlight */
@@ -43,7 +53,7 @@ function initProgressAndNav() {
   onScroll();
 }
 
-/* 2. Regulatory Explorer (39 Official Sept 30 Articles in 32 cards + 3 Official P&C Rules + 9 Draft Themes + 8 Internal Memo Examples) */
+/* 2. Regulatory Explorer (32 sep30 / 39 Arts. + 3 pc_official + 9 draft + 8 nov25 = 52 entries) */
 function initRegExplorer() {
   const listEl = document.getElementById("regList");
   const countEl = document.getElementById("regCount");
@@ -92,7 +102,11 @@ function initRegExplorer() {
   function render() {
     const srcMap = window.YB_DATA.layerSources || {};
     const items = window.YB_DATA.regulations.filter(r => {
-      if (activeLayer !== "all" && r.layer !== activeLayer) return false;
+      if (activeLayer === "press") {
+        if (r.layer !== "draft" && r.layer !== "nov25") return false;
+      } else if (activeLayer !== "all" && r.layer !== activeLayer) {
+        return false;
+      }
       if (activeImpact !== "all" && r.impact !== activeImpact) return false;
       if (query) {
         const hay = `${r.id} ${r.layerName} ${r.rule} ${r.summary} ${r.ybDetail} ${r.players.join(" ")}`.toLowerCase();
@@ -102,11 +116,11 @@ function initRegExplorer() {
     });
 
     if (countEl) {
-      countEl.textContent = `Showing ${items.length} of ${window.YB_DATA.regulations.length} entries (39 official Sept 30 articles in 32 cards + 3 official P&C rules + 9 press-reported draft themes + 8 press-reported internal memo examples)`;
+      countEl.textContent = `Showing ${items.length} of ${window.YB_DATA.regulations.length} entries (32 cards / 39 Sept 30, 2026 official articles + 3 official NFRA P&C rules + 17 press-reported non-public items)`;
     }
 
     if (items.length === 0) {
-      listEl.innerHTML = `<div class="reg-item"><p class="reg-impact">No rules match your current filter. Try clearing the search box or switching to "All Layers".</p></div>`;
+      listEl.innerHTML = `<div class="reg-item"><p class="reg-impact">No rules match your current filter. Try clearing the search box or switching to "All Rules".</p></div>`;
       return;
     }
 
@@ -115,25 +129,26 @@ function initRegExplorer() {
       const srcType = r.sourceType || layerMeta.sourceType || "";
       const srcUrl = r.sourceUrl || layerMeta.sourceUrl || "";
       const srcLabel = r.sourceLabel || layerMeta.sourceLabel || "Source";
-      const srcHtml = srcUrl
-        ? `<a href="${srcUrl}" target="_blank" rel="noopener noreferrer" style="color:#1D4ED8; text-decoration:underline; margin-left:0.45rem; font-size:0.74rem;">${srcLabel} &#8599;</a>`
+      const safeUrl = srcUrl.startsWith("https://") ? escapeHtml(srcUrl) : "";
+      const srcHtml = safeUrl
+        ? `<a href="${safeUrl}" target="_blank" rel="noopener noreferrer" style="color:#1D4ED8; text-decoration:underline; margin-left:0.45rem; font-size:0.74rem;">${escapeHtml(srcLabel)} &#8599;</a>`
         : "";
       return `
       <article class="reg-item">
         <div class="reg-item-top">
           <div style="min-width:0;">
-            <span class="reg-id">${r.id}</span>
-            <span class="badge badge-neu" style="margin-left:0.35rem;">${srcType || r.layerName}</span>
-            <span style="font-size:0.74rem; color:#475569; margin-left:0.4rem;">${r.status}</span>
+            <span class="reg-id">${escapeHtml(r.id)}</span>
+            <span class="badge badge-neu" style="margin-left:0.35rem;">${escapeHtml(srcType || r.layerName)}</span>
+            <span style="font-size:0.74rem; color:#475569; margin-left:0.4rem;">${escapeHtml(r.status)}</span>
             ${srcHtml}
           </div>
-          <span class="badge ${badgeClass(r.impact)}">${r.impactLabel}</span>
+          <span class="badge ${badgeClass(r.impact)}">${escapeHtml(r.impactLabel)}</span>
         </div>
-        <h5 class="reg-rule">${r.rule}</h5>
-        <p class="reg-impact"><strong>Summary:</strong> ${r.summary}</p>
-        <p class="reg-impact" style="margin-top:0.35rem;"><strong>Author Assessment (Yuanbao):</strong> ${r.ybDetail}</p>
+        <h5 class="reg-rule">${escapeHtml(r.rule)}</h5>
+        <p class="reg-impact"><strong>Summary:</strong> ${escapeHtml(r.summary)}</p>
+        <p class="reg-impact" style="margin-top:0.35rem;"><strong>Author Assessment (Yuanbao):</strong> ${escapeHtml(r.ybDetail)}</p>
         <div class="reg-players">
-          ${r.players.map(p => `<span class="player-chip">${p}</span>`).join("")}
+          ${r.players.map(p => `<span class="player-chip">${escapeHtml(p)}</span>`).join("")}
         </div>
       </article>
     `;
@@ -162,6 +177,11 @@ function initTabs() {
       p.classList.toggle("active", isTarget);
       p.hidden = !isTarget;
     });
+    if (target === "tab-za") {
+      initZaCharts();
+    } else if (target === "tab-wdh") {
+      wdhChartInstances.forEach(c => c && c.resize());
+    }
   }
 
   btns.forEach((btn, idx) => {
@@ -196,6 +216,8 @@ function initTabs() {
 
 /* 4. Chart.js Visualizations (Dynamically Synced to Valuation Solver + Fallback) */
 let payoffChartInstance = null;
+let wdhChartInstances = [];
+let zaChartInstances = [];
 
 function initCharts() {
   if (!window.YB_DATA) return;
@@ -365,7 +387,7 @@ function initCharts() {
   const wsCtx = document.getElementById("wdhSmRevChart");
   if (wsCtx && window.YB_DATA.wdhCompare) {
     const wc = window.YB_DATA.wdhCompare.quarters;
-    new Chart(wsCtx, {
+    wdhChartInstances.push(new Chart(wsCtx, {
       type: "bar",
       data: {
         labels: wc.map(x => x.q),
@@ -440,14 +462,14 @@ function initCharts() {
           }
         }
       }
-    });
+    }));
   }
 
   // Chart D: Waterdrop Tab — Q3 2026 Cost & EBIT Stack (% of Revenue)
   const wcCtx = document.getElementById("wdhCostStackChart");
   if (wcCtx && window.YB_DATA.wdhCompare) {
     const st = window.YB_DATA.wdhCompare.q3StackPct;
-    new Chart(wcCtx, {
+    wdhChartInstances.push(new Chart(wcCtx, {
       type: "bar",
       data: {
         labels: ["Yuanbao (YB)\n¥1,435.9M", "Waterdrop (WDH)\n¥1,368.6M"],
@@ -507,7 +529,96 @@ function initCharts() {
           }
         }
       }
-    });
+    }));
+  }
+}
+
+/* 4b. Lazy ZhongAn (HKEX: 6060) Chart Initialization on Tab Activation */
+function initZaCharts() {
+  if (zaChartInstances.length > 0) {
+    zaChartInstances.forEach(c => c && c.resize());
+    return;
+  }
+  if (!window.YB_DATA || !window.YB_DATA.zaCompare || typeof Chart === "undefined") return;
+  const z = window.YB_DATA.zaCompare;
+
+  const gCtx = document.getElementById("zaGrowthChart");
+  if (gCtx) {
+    zaChartInstances.push(new Chart(gCtx, {
+      type: "bar",
+      data: {
+        labels: z.periods,
+        datasets: [
+          {
+            label: "Yuanbao (YB) YoY %",
+            data: z.ybRevGrowthPct,
+            backgroundColor: "#1D4ED8",
+            borderRadius: 5
+          },
+          {
+            label: "ZhongAn (6060.HK) Ins. Rev YoY %",
+            data: z.zaRevGrowthPct,
+            backgroundColor: "#94A3B8",
+            borderRadius: 5
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: "bottom", labels: { boxWidth: 12, padding: 12, font: { size: 11 } } },
+          tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: +${ctx.parsed.y.toFixed(1)}%` } }
+        },
+        scales: {
+          x: { grid: { display: false } },
+          y: { beginAtZero: true, grid: { color: "#E2E8F0" }, ticks: { callback: v => `${v}%` } }
+        }
+      }
+    }));
+  }
+
+  const mCtx = document.getElementById("zaMarginChart");
+  if (mCtx) {
+    zaChartInstances.push(new Chart(mCtx, {
+      type: "bar",
+      data: {
+        labels: z.periods,
+        datasets: [
+          {
+            label: "Yuanbao (YB) Net Margin %",
+            data: z.ybNetMarginPct,
+            backgroundColor: "#047857",
+            borderRadius: 5
+          },
+          {
+            label: "ZhongAn (6060.HK) Net Margin %*",
+            data: z.zaNetMarginPct,
+            backgroundColor: "#94A3B8",
+            borderRadius: 5
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: "bottom", labels: { boxWidth: 12, padding: 12, font: { size: 11 } } },
+          tooltip: {
+            callbacks: {
+              label: ctx => {
+                const note = (ctx.datasetIndex === 1 && ctx.dataIndex === 2) ? " (incl. inv. gains; 4.5% uw)" : "";
+                return `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(1)}%${note}`;
+              }
+            }
+          }
+        },
+        scales: {
+          x: { grid: { display: false } },
+          y: { beginAtZero: true, max: 35, grid: { color: "#E2E8F0" }, ticks: { callback: v => `${v}%` } }
+        }
+      }
+    }));
   }
 }
 
@@ -563,7 +674,7 @@ function solveScenario(params) {
     const ufcf = nopat - reinv;
     const afterTaxInt = Math.max(cashP1, 0) * m.netIntYield;
     const grossDiv = Math.max(ufcf, 0) * payout;
-    const corpWht = grossDiv * m.corpDivWht;
+    const corpWht = grossDiv * m.corpDivWht; // 10% flat approximation (~$0.10/ADS vs 11.11% gross-up)
     cashP1 = cashP1 + ufcf + afterTaxInt - grossDiv - corpWht;
     rows.push({ t, rev: revs[t], nopat, ufcf, grossDiv, corpWht });
   }
@@ -725,6 +836,38 @@ function initValuationSandbox() {
     const expEl = document.getElementById("outExpIrr");
     expEl.textContent = `${res.expIrr >= 0 ? "+" : ""}${(res.expIrr * 100).toFixed(1)}% (${res.expMoic.toFixed(2)}x)`;
     expEl.style.color = res.expIrr >= 0 ? "#047857" : "#B91C1C";
+
+    // Dynamically sync payoffChartInstance with live slider state
+    if (payoffChartInstance) {
+      const m = window.YB_DATA.meta;
+      const pBear = solveScenario({ ...window.YB_DATA.presets.bear, catProb: catVal });
+      const pBase = solveScenario({ ...window.YB_DATA.presets.base, catProb: catVal });
+      const pBull = solveScenario({ ...window.YB_DATA.presets.bull, catProb: catVal });
+      const catRec = (m.offshoreCashTcatUsd * 0.75) / m.dilutedAdsM;
+      const catMoic = (m.catDiv1 + m.catDiv2 + catRec) / m.priceUsd;
+      const expMoic4 = 0.10 * catMoic + 0.23 * pBear.moic + 0.47 * pBase.moic + 0.20 * pBull.moic;
+      const activeIdx = exactPresetMatch
+        ? (currentPresetKey === "bear" ? 1 : currentPresetKey === "bull" ? 4 : 3)
+        : 3;
+
+      const vals = [
+        Math.round(catMoic * 10000),
+        Math.round(pBear.moic * 10000),
+        Math.round(expMoic4 * 10000),
+        Math.round((exactPresetMatch ? pBase.moic : res.moic) * 10000),
+        Math.round(pBull.moic * 10000)
+      ];
+      payoffChartInstance.data.labels[3] = exactPresetMatch ? "Base\n(Yr 5, 47%)" : "Custom\n(Sliders)";
+      payoffChartInstance.data.datasets[0].data = vals;
+      payoffChartInstance.data.datasets[0].backgroundColor = [
+        "#B91C1C",
+        "#475569",
+        "#4338CA",
+        activeIdx === 3 && !exactPresetMatch ? "#0EA5E9" : "#1D4ED8",
+        "#047857"
+      ];
+      payoffChartInstance.update("none");
+    }
   }
 
   Object.values(sl).forEach(el => {
@@ -740,4 +883,75 @@ function initValuationSandbox() {
   }
 
   applyPreset("base");
+}
+
+/* 6. Interactive Plain-English Glossary Tooltips (Hover, Keyboard Focus & Mobile Tap) */
+function initGlossaryTooltips() {
+  if (!window.YB_DATA || !window.YB_DATA.glossary) return;
+  const dict = window.YB_DATA.glossary;
+  const terms = document.querySelectorAll(".glossary-term[data-term]");
+  if (!terms.length) return;
+
+  let pop = document.getElementById("glossaryTooltip");
+  if (!pop) {
+    pop = document.createElement("div");
+    pop.id = "glossaryTooltip";
+    pop.className = "glossary-popover";
+    pop.setAttribute("role", "tooltip");
+    pop.hidden = true;
+    document.body.appendChild(pop);
+  }
+
+  let activeEl = null;
+
+  function hideTip() {
+    pop.hidden = true;
+    if (activeEl) {
+      activeEl.removeAttribute("aria-describedby");
+      activeEl = null;
+    }
+  }
+
+  function showTip(el) {
+    const key = (el.dataset.term || "").toLowerCase();
+    const entry = dict[key];
+    if (!entry) return;
+    activeEl = el;
+    pop.innerHTML = `<strong>${escapeHtml(entry.title)}</strong><span>${escapeHtml(entry.text)}</span>`;
+    pop.hidden = false;
+    el.setAttribute("aria-describedby", "glossaryTooltip");
+
+    const rect = el.getBoundingClientRect();
+    const popRect = pop.getBoundingClientRect();
+    const pad = 12;
+    let left = rect.left + rect.width / 2 - popRect.width / 2;
+    left = Math.max(pad, Math.min(window.innerWidth - popRect.width - pad, left));
+    let top = rect.top - popRect.height - 8;
+    if (top < pad) top = rect.bottom + 8;
+    pop.style.left = `${left}px`;
+    pop.style.top = `${top}px`;
+  }
+
+  terms.forEach(el => {
+    el.addEventListener("mouseenter", () => showTip(el));
+    el.addEventListener("mouseleave", () => hideTip());
+    el.addEventListener("focus", () => showTip(el));
+    el.addEventListener("blur", () => hideTip());
+    el.addEventListener("click", e => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (activeEl === el && !pop.hidden) hideTip();
+      else showTip(el);
+    });
+  });
+
+  document.addEventListener("click", e => {
+    if (!pop.hidden && !pop.contains(e.target) && !e.target.classList.contains("glossary-term")) {
+      hideTip();
+    }
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") hideTip();
+  });
+  window.addEventListener("scroll", hideTip, { passive: true });
 }

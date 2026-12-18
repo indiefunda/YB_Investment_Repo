@@ -25,7 +25,7 @@ const sandbox = {
 };
 vm.createContext(sandbox);
 vm.runInContext(dataCode, sandbox);
-// Expose pure functions from app.js by stripping DOMContentLoaded execution side-effects
+// Expose pure functions from app.js by stubbing document.addEventListener
 vm.runInContext(appCode, sandbox);
 
 const YB = sandbox.window.YB_DATA;
@@ -141,7 +141,7 @@ for (let i = 0; i < 20000; i++) {
 
 // 5. Verify Regulatory Dataset Integrity & Source Attribution
 assert.equal(YB.regulations.length, 52, "Regulatory dataset should have 52 entries");
-const counts = { sep30: 0, ten: 0, nov25: 0 };
+const counts = { sep30: 0, pc_official: 0, draft: 0, nov25: 0 };
 for (const reg of YB.regulations) {
   counts[reg.layer] = (counts[reg.layer] || 0) + 1;
   const layerMeta = YB.layerSources[reg.layer] || {};
@@ -151,9 +151,9 @@ for (const reg of YB.regulations) {
   assert.ok(srcUrl && srcUrl.startsWith("https://"), `Missing/invalid sourceUrl on ${reg.id}`);
   assert.ok(!reg.id.includes("Ten Don'ts #10"), `Invented clause ID must not exist: ${reg.id}`);
 }
-assert.deepEqual(counts, { sep30: 32, ten: 12, nov25: 8 }, "Layer entry counts must be 32/12/8");
+assert.deepEqual(counts, { sep30: 32, pc_official: 3, draft: 9, nov25: 8 }, "Layer entry counts must be 32/3/9/8");
 
-// 6. Verify HTML & Dossier Invariants
+// 6. Verify HTML, Dossier & Handoff Spec Invariants
 assert.ok(html.includes('id="readingProgress"'), "index.html must include id=readingProgress matching app.js");
 assert.ok(html.includes('integrity="sha384-JUh163oCRItcbPme8pYnROHQMC6fNKTBWtRG3I3I0erJkzNgL7uxKlNwcrcFKeqF"'), "Chart.js SRI hash must be present");
 assert.ok(html.includes('role="tab"') && html.includes('role="tabpanel"'), "Static WAI-ARIA tab roles must be present");
@@ -163,9 +163,10 @@ assert.ok(!html.includes("All 57 Clauses"), "'All 57 Clauses' must be replaced i
 assert.ok(html.includes("$96.45") && html.includes("+54.8%"), "v8 Base target and Wtd-CF IRR must appear in index.html");
 assert.ok(dossier.includes("$96.45") && dossier.includes("+54.8%") && !dossier.includes("Ten Don'ts #10"), "Dossier must be synced to v8 and cleaned of invented clause IDs");
 assert.ok(html.includes("金办发〔2026〕88号") && dossier.includes("金办发〔2026〕88号"), "Official P&C Decree 88号 must appear in both index.html and dossier");
-assert.ok(html.includes("Plain-English decoder: what 金办发〔2026〕88号 actually does"), "index.html must explain 金办发〔2026〕88号 in plain English");
-assert.ok(dossier.includes("Plain-English Decoder: What `金办发〔2026〕88号` Actually Means"), "dossier must explain 金办发〔2026〕88号 in plain English");
-assert.ok(YB.regulations.some(r => r.id.includes("Expense Allocation Notice") && r.summary.includes("not Article 88 or 88 rules")), "the regulatory card must explain the 88号 document number and its indirect impact");
+assert.ok(html.includes("Plain-English Guide: P&amp;C Expense Allocation Notice"), "index.html must explain 金办发〔2026〕88号 cleanly without AI-speak");
+assert.ok(dossier.includes("Plain-English Guide: P&C Expense Allocation Notice (`金办发〔2026〕88号`)"), "dossier must explain 金办发〔2026〕88号 cleanly");
+assert.ok(YB.regulations.some(r => r.id.includes("Expense Allocation Notice") && !r.summary.includes("not Article 88 or 88 rules")), "the 88号 card must drop the 'not Article 88 or 88 rules' AI-ism");
+assert.ok(html.includes('data-layer="pc_official"') && html.includes('data-layer="press"'), "Explorer must use 4 clean evidence-tier layer filter pills");
 
 const readme = fs.readFileSync(path.join(ROOT, "README.md"), "utf8");
 const jsonMatch = html.match(/<!-- valuation-summary-json (\{.*?\}) -->/);
@@ -182,12 +183,15 @@ assert.equal(summaryJson.catastrophe_irr_pct, -45.4, "summary JSON catastrophe_i
 assert.equal(summaryJson.asymmetry_ratio, 91.55, "summary JSON asymmetry_ratio");
 assert.equal(YB.meta.valuationDate, summaryJson.valuation_date, "data.js valuationDate must match summary JSON valuation_date");
 assert.equal(YB.meta.marketPriceDate, summaryJson.market_price_date, "data.js marketPriceDate must match summary JSON market_price_date");
+
 const ebitCells = [...html.matchAll(/class="num ebit-cell" style="--bar:([0-9.]+)%;--heat:([0-9.]+);">.*?<strong class="ebit-pct">([0-9.]+)%<\/strong>/g)];
 assert.equal(ebitCells.length, 7, "EBIT margin heat row must have seven cells");
 for (const [, bar, heat, pct] of ebitCells) {
   approx(Number(bar), Number(pct) * 2.5, 0.001, `EBIT bar width for ${pct}%`);
   approx(Number(heat), Number(pct) * 0.004, 0.00001, `EBIT heat tint for ${pct}%`);
 }
+
+// 7. Peer Benchmark (WDH canonical Dec 16, 2026 @ $12.77)
 assert.ok(html.includes('id="peer-benchmark"'), "The detailed YB-vs-WDH peer benchmark must be present");
 const wdhTabIdx = html.indexOf('id="tab-wdh"');
 const benchmarkIdx = html.indexOf('id="peer-benchmark"');
@@ -198,12 +202,49 @@ assert.ok(html.includes('id="wdhSmRevChart"') && html.includes('id="wdhCostStack
 assert.ok(YB.wdhCompare && YB.wdhCompare.quarters.length === 5, "YB_DATA.wdhCompare must hold 5 quarters");
 assert.ok(!html.includes("$381.0M short-term loans") && !html.includes("$20.6M lease liabilities"), "Currency unit typo ($381.0M/$20.6M instead of RMB) must be fixed");
 assert.ok(html.includes("RMB 381.0M ($56.8M)") && html.includes("RMB 20.6M ($3.1M)"), "WDH debt note must show RMB and USD equivalents");
-assert.ok(html.includes("364.95M") && html.includes("3,649.5M ord."), "Peer table must use WDH Q3 diluted ADSs, not the Q2 count");
-assert.ok(!html.includes("$367.3M") && !html.includes("$189.8M"), "Stale WDH Q2 diluted market cap / EV must not remain in peer tables");
-assert.ok(html.includes("2.50×") && html.includes("4.57×") && html.includes("45% cheaper"), "Peer GAAP P/E comparison must use the corrected WDH share count");
+assert.ok(html.includes("364.95M") && html.includes("3,649.5M ord."), "Peer table must use WDH Q3 2026 diluted ADSs, not the Q2 2026 count");
+assert.ok(!html.includes("$367.3M") && !html.includes("$189.8M"), "Stale WDH Q2 2026 diluted market cap / EV must not remain in peer tables");
+assert.ok(html.includes("2.59×") && html.includes("4.57×") && html.includes("43% cheaper"), "Peer GAAP P/E comparison must use canonical Dec 16, 2026 $12.77 close");
 assert.ok(html.includes("0.17×") && html.includes("2.94× current-cash-only") && html.includes("0.35×"), "Peer EV/EBITDA and EV/FCF must use corrected WDH diluted shares");
 assert.ok(!html.includes("compressing GAAP net profit") && html.includes("Operating profit still rose +20.8%"), "Waterdrop net-profit wording must not attribute the GAAP decline to S&M");
 assert.ok(!html.includes("thicker trading liquidity"), "Unsupported WDH liquidity claim must not remain");
+
+// 8. Handoff Spec Automated Checks (Section 9)
+// (1) Zero Oscar Health
+assert.ok(!/oscar|oscr/i.test(html) && !/oscar|oscr/i.test(dossier), "Oscar Health must be removed from index.html and dossier");
+// (2) US Insurtechs Q3 2026 & NOT inside .two-col
+assert.ok(html.includes("-$43.7M") && html.includes("18.6%") && html.includes("9M: 6.2%") && html.includes("LMND-Shareholder-Letter-Q3-2026.pdf") && html.includes("maxq32026-earningsreleasex.htm"), "US Insurtech Q3 2026 figures and source links for LMND, EVER, MAX must appear");
+const usInsIdx = html.indexOf("Cash &amp; <span class=\"glossary-term\" tabindex=\"0\" data-term=\"sbc\">SBC</span> Discipline vs. U.S. Insurtechs");
+assert.ok(usInsIdx > -1, "US Insurtech table heading must exist");
+const beforeUsIns = html.slice(Math.max(0, usInsIdx - 3000), usInsIdx);
+assert.ok(!beforeUsIns.includes('class="two-col"'), "US Insurtech table must NOT be nested inside .two-col");
+// (3) Glossary Tooltips Present
+assert.ok(YB.glossary && Object.keys(YB.glossary).length >= 20, "YB.glossary must contain >= 20 plain-English entries");
+assert.ok(appCode.includes("initGlossaryTooltips"), "app.js must define initGlossaryTooltips");
+assert.ok(html.includes('data-term="etr"') && html.includes('data-term="eit"'), "index.html must wrap ETR/EIT in glossary tooltips");
+// (4) Sina Black Cat Links Verified
+assert.ok(html.includes("couid=1851973114") && html.includes("couid=6210090912"), "index.html must link to verified Yuanbao and Waterdrop Insurance Mall Black Cat profiles");
+assert.ok(dossier.includes("couid=1851973114") && dossier.includes("couid=6210090912"), "dossier must link to verified Yuanbao and Waterdrop Insurance Mall Black Cat profiles");
+// (5) ZhongAn Comparison Tab Complete
+assert.ok(YB.zaCompare && YB.zaCompare.periods.length === 3, "YB.zaCompare must exist in data.js");
+const zaTabIdx = html.indexOf('id="tab-za"');
+const zaGrowthIdx = html.indexOf('id="zaGrowthChart"');
+const zaMarginIdx = html.indexOf('id="zaMarginChart"');
+assert.ok(zaTabIdx > -1 && zaGrowthIdx > zaTabIdx && zaMarginIdx > zaTabIdx, "zaGrowthChart and zaMarginChart must be inside #tab-za");
+assert.ok(html.includes("hkexnews.hk/listedco/listconews/sehk/2026/0907/2026090701085.pdf"), "ZhongAn HKEXnews H1 2026 PDF must be linked");
+// (6) Dossier Sync Guards
+assert.ok(dossier.includes("364.95M") && dossier.includes("zero consumer/credit loans") && !/zero loans(?!\/)/i.test(dossier), "dossier must include 364.95M, 'zero consumer/credit loans', and no bare 'zero loans'");
+assert.ok(dossier.includes("539.377M") && dossier.includes("630.443M") && dossier.includes("Peer Benchmark A") && dossier.includes("Peer Benchmark B"), "dossier must mirror WDH restatement footnote plus both WDH and ZhongAn tables");
+// (7) Footer Cleanliness
+assert.ok(!html.includes("Primary &amp; Secondary Sources Cited:") && !html.includes("Primary & Secondary Sources Cited:"), "Bloated footer source wall must be removed");
+assert.ok(!html.includes("Chart 1 uses those consistent lines"), "Dead 'Chart 1' reference must be removed");
+// (8) Date Hygiene Guard (no bare undated phrases in prose)
+const bareDateMatches = html.match(/\b(in July|on Dec 17|post-Sept 30|Q3 EBIT)\b(?!,? 202[0-9]|–November 2026)/g) || [];
+assert.equal(bareDateMatches.length, 0, `Undated prose phrases found in index.html: ${bareDateMatches.join(", ")}`);
+// (9) HTTPS Link Integrity
+const httpExternalLinks = [...html.matchAll(/href="(http:\/\/[^"]+)"/g)].map(m => m[1]);
+assert.equal(httpExternalLinks.length, 0, `Insecure http:// external links found: ${httpExternalLinks.join(", ")}`);
+
 assert.ok(html.includes("fgk.chinatax.gov.cn") && html.includes("ird.gov.hk") && html.includes("oecd.org"), "Primary tax source links must appear in index.html");
 assert.ok(html.includes("Cloudflare Web Analytics"), "Cloudflare Web Analytics disclosure must appear in index.html");
 assert.ok(!/netlify/i.test(readme) && !/netlify/i.test(dossier) && !/netlify/i.test(html), "No Netlify references should remain in README, dossier, or index.html");
@@ -215,4 +256,4 @@ console.log(`  Bull: $${bull.tvUsd.toFixed(2)} (+${(bull.irr * 100).toFixed(1)}%
 console.log(`  4-State: +${wtdCfIrr.toFixed(1)}% Wtd-CF IRR | ${expMoic.toFixed(2)}x Exp MOIC (+${annExpMoic.toFixed(1)}% 5Y ann) | +${avgScenIrr.toFixed(1)}% Avg Scen IRR`);
 console.log(`  2-State Sandbox Default: +${(base.expIrr * 100).toFixed(1)}% (${base.expMoic.toFixed(2)}x)`);
 console.log(`  Base 0.0x No-Re-Rating: $${baseZero.tvUsd.toFixed(2)} (+${(baseZero.irr * 100).toFixed(1)}% IRR)`);
-console.log(`  20,000 Monte-Carlo slider samples: 100% finite | 52 regulatory entries: 100% sourced.`);
+console.log(`  20,000 Monte-Carlo slider samples: 100% finite | 52 regulatory entries (32/3/9/8): 100% sourced | ${Object.keys(YB.glossary).length} glossary terms.`);

@@ -518,6 +518,21 @@ tr.highlight-row td { color: var(--ink-primary); }
 tr.total-row { background: var(--bg-subtle); font-weight: 700; }
 tr.total-row td { color: var(--ink-primary); border-top: 1px solid var(--border-strong); }
 table.compact-table { font-size: 0.78rem; }
+table.us-insurtech-table th,
+table.us-insurtech-table td {
+  padding: 0.62rem 0.65rem;
+}
+table.us-insurtech-table td.num {
+  white-space: normal;
+  line-height: 1.35;
+}
+table.us-insurtech-table td.num em {
+  display: block;
+  font-style: normal;
+  font-size: 0.71rem;
+  color: var(--ink-muted);
+  font-weight: 400;
+}
 table.compact-table th { padding: 0.56rem 0.48rem; font-size: 0.67rem; }
 table.compact-table td { padding: 0.56rem 0.48rem; }
 table.compact-table th.num, table.compact-table td.num { font-size: 0.76rem; }
@@ -708,7 +723,7 @@ tr.ebit-row > td:first-child { color: #065F46; }
 }
 .timeline-card p { font-size: 0.87rem; line-height: 1.55; color: var(--ink-secondary); margin: 0 0 0.7rem; }
 
-/* Interactive 57-Clause Regulatory Explorer */
+/* Interactive 52-Entry Regulatory Explorer */
 .explorer-controls {
   display: flex;
   flex-direction: column;
@@ -1164,6 +1179,59 @@ footer.site-footer {
 }
 footer.site-footer p { margin: 0 0 0.75rem; line-height: 1.62; }
 
+/* Interactive Plain-English Glossary Tooltips */
+.glossary-term {
+  border-bottom: 1.5px dotted var(--accent-blue);
+  color: inherit;
+  cursor: help;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.glossary-term:hover,
+.glossary-term:focus-visible {
+  background: var(--accent-blue-soft);
+  color: var(--accent-blue);
+  outline: none;
+}
+.glossary-popover {
+  position: fixed;
+  z-index: 1200;
+  max-width: min(320px, calc(100vw - 24px));
+  padding: 0.72rem 0.9rem;
+  background: #0F172A;
+  color: #F8FAFC;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.28);
+  font-size: 0.8rem;
+  line-height: 1.48;
+  pointer-events: auto;
+}
+.glossary-popover[hidden] { display: none; }
+.glossary-popover strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  color: #93C5FD;
+  margin-bottom: 0.22rem;
+}
+.tousu-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.9rem;
+  margin-top: 0.5rem;
+  padding-top: 0.45rem;
+  border-top: 1px dashed var(--border-hairline);
+  font-size: 0.78rem;
+}
+.tousu-links a {
+  color: var(--accent-blue);
+  text-decoration: none;
+  font-weight: 600;
+}
+.tousu-links a:hover { text-decoration: underline; }
+
 /* Overflow Protection & Keyboard Accessibility */
 .card, .timeline-card, .chart-card, .table-container, .sandbox-box,
 .kpi-card, .scen-card, .person-card, .tousu-card, .sm-col, .tax-step,
@@ -1177,7 +1245,8 @@ footer.site-footer p { margin: 0 0 0.75rem; line-height: 1.62; }
 .scen-card:focus-visible,
 .reset-btn:focus-visible,
 .btn-download:focus-visible,
-.nav-links a:focus-visible {
+.nav-links a:focus-visible,
+.glossary-term:focus-visible {
   outline: 2px solid var(--accent-blue);
   outline-offset: 2px;
 }
