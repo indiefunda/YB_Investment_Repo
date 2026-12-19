@@ -110,9 +110,18 @@ In 9M 2026, pre-tax profit jumped **+45.9% YoY** (Q3 2026: +38.2%), while GAAP n
 
 Yuanbao is a **licensed insurance distributor**, not an underwriter. It earns distribution commissions, carrier-paid System Services fees, and now Advertising Services revenue. The industry question is therefore not merely “will China buy more insurance?” It is **how much insurance will be bought online and through distributors—and who will own that demand?**
 
-The gap is the runway. China’s insurance penetration was **3.9% of GDP in 2022**, versus **11.6% in the U.S., 10.5% in the U.K. and 8.2% in Japan**. Frost & Sullivan’s 2027 forecast for China is only **5.0%**. Policy is pushing in the same direction: the NHSA’s August 2026 15th Five-Year Plan promotes commercial medical insurance as a supplement to basic cover, plus data sharing and direct claims settlement. That is a policy tailwind—not a subsidy, a guarantee, or a promise that carrier budgets expand.
+**Policy is aligned:** the NHSA’s August 2026 15th Five-Year Plan promotes commercial medical insurance as a supplement to basic cover, plus data sharing and direct claims settlement. That is a tailwind—not a subsidy or a guarantee.
 
-### The four Frost & Sullivan exhibits
+### The shift is already visible: 2025 checkpoints
+
+- **RMB 700B+** of internet-insurance premiums, up more than **25% YoY**—versus **+7.4%** for China’s insurance industry. Internet-insurance penetration reached about **11.5%**.
+- Traditional insurers’ own online channel became the leading purchase entry for the first time, overtaking their offline channel. Among surveyed consumers, **45% raised annual family insurance spending** and only 5% cut it.
+- **More than 40%** of consumers used AI tools to compare insurance products; **16%** used AI models to learn about insurance.
+- Nearly **30%** of online pet-insurance consumers came from offline channels—an early adjacent-category signal, still a small part of the market.
+
+*Source: [Tsinghua PBCSF & Yuanbao, 2025 China Internet Insurance Consumer Insight Report](https://www.pbcsf.tsinghua.edu.cn/__local/1/EE/DF/E88FA9B45FF2AE9AD34CF599B8C_EC1EE233_D6DAC8.pdf) (May 2026; survey n=4,054). These are estimates and survey results, not audited company disclosures; the report is co-authored with Yuanbao.*
+
+### The medium-term runway: what the 2024 Frost & Sullivan forecast projected
 
 ![Frost & Sullivan — insurance penetration in selected countries](assets/frost-insurance-penetration.png)
 
@@ -134,9 +143,7 @@ The gap is the runway. China’s insurance penetration was **3.9% of GDP in 2022
 
 This is not an uncontested white space. AntSure and WeSure sit inside the closed Alipay and WeChat ecosystems; Waterdrop is an older, listed independent distributor; and traditional carriers own their own agents and online channels. Yuanbao was founded in 2019. Yet Frost & Sullivan ranked it the **largest independent distributor and second-largest overall distributor** in China’s personal life & A&H market by 2023 first-year premiums. That is evidence it can win share in a crowded market—not proof that its position is permanent.
 
-The more recent consumer evidence points the same way. Tsinghua PBCSF and Yuanbao’s [2025 China Internet Insurance Consumer Insight Report](https://www.pbcsf.tsinghua.edu.cn/__local/1/EE/DF/E88FA9B45FF2AE9AD34CF599B8C_EC1EE233_D6DAC8.pdf) estimates internet-insurance premiums above RMB 700B in 2025—up more than 25%—with internet penetration around 11.5%. This report is co-authored with Yuanbao, so it is corroborating direction, not independent proof.
-
-**Source and limitations:** The four exhibits are Frost & Sullivan charts reproduced in Yuanbao’s 2025 IPO prospectus (Form 424B4); the underlying report was dated May 10, 2024. Historical bars run through 2023 and figures marked “E” are forecasts made at that time—not company guidance or reported results. The industry model treats premium dollars and GDP as fixed totals; Yuanbao’s revenue is a fee layer over them. At the $12.77 Dec 16, 2026 close, YB traded at 2.59× TTM GAAP earnings—a low starting valuation, not a substitute for execution.
+**Sources and labels:** The four charts are Frost & Sullivan exhibits reproduced in Yuanbao’s 2025 IPO prospectus (Form 424B4). The underlying report is dated May 10, 2024; historical bars run through 2023 and figures marked “E” are forecasts made then—not company guidance. The 2025 consumer figures above come from the later Tsinghua/Yuanbao report (co-authored with Yuanbao; pages 5, 7, 9, 11, 31 and 43). Neither source is audited company disclosure. The industry figures cover total premium dollars; Yuanbao earns only a fee layer over them.
 
 ---
 

@@ -207,7 +207,10 @@ for (const [asset, width, height] of [
   assert.equal(img.readUInt32BE(20), height, `${asset} height`);
   assert.ok(html.includes(`assets/${asset}`) && dossier.includes(`assets/${asset}`), `${asset} must be linked in site and dossier`);
 }
-assert.ok(html.includes("company-commissioned Frost &amp; Sullivan report dated May 2024") && html.includes("“E” means estimate, not actual"), "Industry charts must be clearly labelled as dated commissioned forecasts");
+assert.ok(html.includes("The shift is already visible: 2025 checkpoints") && html.includes("RMB 700B+") && html.includes("More than 40%"), "Industry section must lead with the 2025 report's current evidence");
+assert.ok(html.includes("survey n=4,054") && html.includes("co-authored with Yuanbao"), "2025 evidence must disclose its survey basis and conflict");
+assert.ok(html.includes("The underlying report is dated May 10, 2024") && html.includes("figures marked “E” are forecasts made then"), "Frost charts must be clearly labelled as dated forecasts");
+assert.ok(!html.includes("This is medium-term potential, not a current-quarter catalyst."), "The repetitive valuation/caveat paragraph must be removed");
 assert.ok(html.includes("35.5% CAGR") && html.includes("largest independent distributor and second-largest overall distributor"), "Industry thesis key growth and competitive proof points must appear");
 
 // Peer benchmark (WDH canonical Dec 16, 2026 @ $12.77)
