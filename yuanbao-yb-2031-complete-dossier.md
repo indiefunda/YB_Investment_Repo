@@ -123,9 +123,9 @@ The website renders these as original English-language code charts from the publ
 5. **Insurance spending is rising, not shrinking.** 45% of surveyed households increased annual family insurance spending, 50% kept it flat, and only 5% cut it. 52% of online-only households and 70% of hybrid buyers already spend at least RMB 5,000 a year. *Report p.7 (PDF p.10).*
 6. **Claims trust is high; buyers value protection over price.** Online claims satisfaction held at 96% in 2025, up from 90% in 2020 and earlier. Coverage (56–58%) and sum insured (55–57%) rank ahead of price (45–48%); medical deductible (52%) and claims (49–51%) also outweigh price. Price still matters—but it is not the only buying criterion. *Report p.15 (PDF p.18) and p.41 (PDF p.49).*
 
-### Not a blank map: Yuanbao has already taken share
+### Already taking share in a crowded market
 
-This is not an uncontested white space. AntSure and WeSure sit inside the closed Alipay and WeChat ecosystems; Waterdrop is an older, listed independent distributor; and traditional carriers own their own agents and online channels. Yuanbao was founded in 2019. Yet Frost & Sullivan ranked it the **largest independent distributor and second-largest overall distributor** in China’s personal life & A&H market by 2023 first-year premiums. That is evidence it can win share in a crowded market—not proof that its position is permanent.
+The market is crowded. AntSure and WeSure sit inside the closed Alipay and WeChat ecosystems; Waterdrop is an older, listed independent distributor; and traditional carriers own their own agents and online channels. Yuanbao was founded in 2019. Yet Frost & Sullivan ranked it the **largest independent distributor and second-largest overall distributor** in China’s personal life & A&H market by 2023 first-year premiums. That is evidence it can win share—not proof that its position is permanent.
 
 ---
 

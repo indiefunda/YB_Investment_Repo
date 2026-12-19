@@ -220,6 +220,7 @@ assert.deepEqual([...industry.purchaseFactors.commercialMedical], [56, 55, 52, 4
 assert.equal((html.match(/class="industry-rebut"/g) || []).length, 6, "Six thesis exhibits must each state the bear claim they challenge");
 assert.ok(!html.includes("assets/frost-") && !dossier.includes("assets/frost-"), "2024 Frost chart images must not remain in the rendered thesis");
 assert.ok(html.includes("No original chart images are republished") && html.includes("Tsinghua PBCSF &amp; Yuanbao, 2025 China Internet Insurance Consumer Insight Report"), "Industry charts must attribute the report and avoid republishing original chart images");
+assert.ok(html.includes("Already taking share in a crowded market") && !html.includes("Not a blank map") && !html.includes("uncontested white space"), "Industry competition heading must be direct and jargon-free");
 assert.ok(html.includes("What the 2025 report shows: six charts") && html.includes("RMB 702.8B in 2025E"), "Industry section must lead with the 2025 report's published figures");
 assert.ok(html.includes("survey n=4,054") && html.includes("co-authored with Yuanbao"), "2025 evidence must disclose its survey basis and conflict");
 assert.ok(!html.includes("This is medium-term potential, not a current-quarter catalyst."), "The repetitive valuation/caveat paragraph must be removed");
