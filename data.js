@@ -1,6 +1,6 @@
 /* ==========================================================================
    YUANBAO (NASDAQ: YB) — Structured Dataset
-   - 52 Regulatory Entries (32 sep30 / 39 Arts. + 3 pc_official + 9 draft + 8 nov25)
+   - 52-Card Regulatory Reading Index (1 law in 32 cards / 4 official P&C documents in 3 cards / 9 reported draft themes / 8 reported memo examples)
    - Quarterly Series (FY2023–FY2025 Audited 20-F; Q1–Q3 2026 Unaudited 6-K)
    - Peer Datasets: Waterdrop (NYSE: WDH) & ZhongAn (HKEX: 6060)
    - Plain-English Glossary Dictionary (Hover / Tap Tooltips)
@@ -31,12 +31,12 @@ window.YB_DATA = {
 
   layerSources: {
     sep30: {
-      sourceType: "Official Final Law",
+      sourceType: "Official Published Rule",
       sourceLabel: "8-Ministry Ann. [2026] No. 9 (cac.gov.cn / gov.cn)",
       sourceUrl: "https://www.cac.gov.cn/2026-04/24/c_1778769008779432.htm"
     },
     pc_official: {
-      sourceType: "Official Final Law (NFRA)",
+      sourceType: "Official NFRA Document",
       sourceLabel: "NFRA Official Notice (nfra.gov.cn)",
       sourceUrl: "https://www.nfra.gov.cn/cn/view/pages/governmentDetail.html?docId=1279049&itemId=861&generaltype=1"
     },
@@ -177,6 +177,19 @@ window.YB_DATA = {
     os: { title: "O&S — Operations & Support", text: "Direct fulfillment costs (similar to COGS), including ad space Yuanbao buys on behalf of carriers for Carrier Advertising Services." },
     sm: { title: "S&M — Sales & Marketing", text: "Advertising and promotion spent to acquire insurance shoppers for Yuanbao's own platform." },
     bxhy: { title: "Bao Xing He Yi (报行合一)", text: "China's insurance rule meaning 'what you file with the regulator must match what you actually pay'—stopping insurers from paying hidden commissions above filed expense caps." },
+    nfra: { title: "NFRA — China's financial regulator", text: "National Financial Regulatory Administration (国家金融监督管理总局). It regulates banks, insurers and insurance intermediaries. The four P&C documents in this report are its notices/rules, and they bind insurers rather than brokers directly." },
+    pc: { title: "P&C — Property & Casualty insurance", text: "Non-life insurance (财产保险) covering property, liability and related risks. In China, P&C insurers also write short-term health and accident cover. The NFRA's P&C documents regulate those insurers, not Yuanbao directly." },
+    nonauto: { title: "Non-Auto — 非车险", text: "Property & casualty insurance other than motor insurance: health, accident, liability, property and other lines. The 2025 Non-Auto Notice and the 2026 Action Plan cover this broader group." },
+    mkt2026: { title: "Online Marketing Measures — 《金融产品网络营销管理办法》", text: "The cross-industry rule for marketing financial products online. Issued by eight ministries as Announcement [2026] No. 9; signed April 21, 2026; effective September 30, 2026. It has 39 articles." },
+    rule36: { title: "金发〔2025〕36号 — Non-Auto Notice", text: "《国家金融监督管理总局关于加强非车险业务监管有关事项的通知》. Issued 2025; effective November 1, 2025. The baseline P&C fee-discipline notice. It bars using advertising, technical-support or risk-prevention fees to disguise commissions." },
+    rule68: { title: "金办发〔2026〕68号 — Non-Auto Action Plan", text: "《非车险综合治理行动方案》. Dated August 19, published August 21, 2026. A comprehensive P&C governance plan. It repeats the ban on hiding commissions in advertising, technical-service or risk-prevention fees." },
+    rule9: { title: "金规〔2026〕9号 — P&C Product Rules", text: "《财产保险公司保险产品开发管理规定》. Dated September 30, published October 9, effective November 1, 2026. Covers product committees, standard clauses, benchmark loss rates and add-ons. Article 40 defers to separate rules for short-term health and accident insurance." },
+    rule88: { title: "金办发〔2026〕88号 — P&C Expense Notice", text: "《国家金融监督管理总局办公厅关于加强财产保险公司费用分摊管理工作的通知》. Issued November 6, published November 13, 2026. Requires insurers to allocate and audit expenses by product and channel inside finance and actuarial IT systems. It supports Bao Xing He Yi enforcement; it does not ban tech or advertising fees." },
+    doccode: { title: "How to read a Chinese document number", text: "金 refers to the NFRA. 金发 is an NFRA notice, 金规 an NFRA rule, and 金办发 a General Office notice. The year and serial number follow. Thus 金发〔2025〕36号 is a 2025 notice numbered 36—not Article 36." },
+    pressdraft: { title: "Reported consultation draft", text: "A proposed rule described by financial media before a final official text is published. It is not enforceable law and the wording may change. This report labels nine themes from the reported 'Ten Don'ts' internet-insurance draft as press-only." },
+    pressmemo: { title: "Reported internal memo", text: "An internal regulator notice described by media but not published on the regulator's website. It signals supervisory priorities, but is not a public rule. This report separates eight reported examples from the official P&C documents and the online-marketing law." },
+    tendonts: { title: "Ten Don'ts — reported draft", text: "A reported list of ten prohibitions for online insurance conduct in a September 2026 consultation draft. This report groups them into nine themes. The draft itself was not publicly released." },
+    eightministries: { title: "The eight issuing authorities", text: "PBOC, MIIT, SAMR, NFRA, CSRC, CNIPA (IP), CAC (Internet) and SAFE (FX)—the eight ministries that issued Announcement [2026] No. 9." },
     comb: { title: "Combined Ratio", text: "Used for insurance underwriters (like ZhongAn): claims paid plus operating expenses divided by premiums earned. Below 100% means underwriting makes a profit." }
   },
 
@@ -209,13 +222,13 @@ window.YB_DATA = {
       note: "Bull Case (20% weight): Captures share as unlicensed rivals exit while scaling Advertising Services & family plans, 33.0% EBIT margin (below Q3 2026's 34.9%), effective EIT 12.4%→13.0% (+3.0% WHT = 16.0% GloBE ETR); $12M/yr buybacks; 12.0x EV/NOPAT."
     }
   },
-
-  /* 52 entries: 32 sep30 (39 Arts.) + 3 pc_official + 9 draft + 8 nov25 */
+  /* 52 reading cards: 32 sep30 (39 Arts.) + 3 pc_official + 9 draft + 8 nov25.
+     These are not 52 laws: one cross-industry law, four official NFRA P&C documents and two press reports. */
   regulations: [
-    /* === LAYER 2: OFFICIAL P&C RULES & PRESS-REPORTED "TEN DON'TS" DRAFT === */
+    /* === OFFICIAL NFRA P&C DOCUMENTS (3 cards covering 4 documents: 88, 9, and 36/68) === */
     {
       id: "Official P&C: Expense Allocation Notice (金办发〔2026〕88号)", layer: "pc_official", layerName: "Official P&C Rule", status: "Issued Nov 6 / Pub. Nov 13, 2026",
-      sourceType: "Official Final Law (NFRA)",
+      sourceType: "Official NFRA Document",
       sourceUrl: "https://www.nfra.gov.cn/cn/view/pages/governmentDetail.html?docId=1279049&itemId=861&generaltype=1",
       sourceLabel: "NFRA 金办发〔2026〕88号 (nfra.gov.cn)",
       impact: "high", impactLabel: "Key 2027 Watch",
@@ -226,7 +239,7 @@ window.YB_DATA = {
     },
     {
       id: "Official P&C: Product Dev Rules (金规〔2026〕9号)", layer: "pc_official", layerName: "Official P&C Rule", status: "Dated Sept 30, 2026 / Pub. Oct 9, 2026 / Eff. Nov 1, 2026",
-      sourceType: "Official Final Law (NFRA)",
+      sourceType: "Official NFRA Document",
       sourceUrl: "https://www.nfra.gov.cn/cn/view/pages/governmentDetail.html?docId=1274236&itemId=861&generaltype=1",
       sourceLabel: "NFRA 金规〔2026〕9号 (nfra.gov.cn)",
       impact: "neg", impactLabel: "Moderate Headwind",
@@ -237,7 +250,7 @@ window.YB_DATA = {
     },
     {
       id: "Official P&C Fee Rule: Tech & Ad Fees", layer: "pc_official", layerName: "Official P&C Fee Rule", status: "Active (Oct 10, 2025 & Aug 21, 2026 NFRA Rules)",
-      sourceType: "Official Final Law (NFRA)",
+      sourceType: "Official NFRA Document",
       sourceUrl: "https://www.nfra.gov.cn/cn/view/pages/ItemDetail.html?docId=1268910&itemId=928",
       sourceLabel: "NFRA 金办发〔2026〕68号 (nfra.gov.cn)",
       impact: "high", impactLabel: "#1 Watch Item",
@@ -343,7 +356,7 @@ window.YB_DATA = {
       players: ["Pop-Up Networks (Existential)", "Yuanbao (Neutral-Pos)", "Waterdrop (Mixed)"]
     },
 
-    /* === LAYER 3: PRESS-REPORTED INTERNAL NFRA CIRCULAR (8 Examples, Not Public on nfra.gov.cn) === */
+    /* === REPORTED INTERNAL NFRA MEMO (8 examples; not public on nfra.gov.cn) === */
     {
       id: "Reported Case #1", layer: "nov25", layerName: "Reported Internal Circular", status: "Internal NFRA Circular (Nov 2026 Press)",
       impact: "neg", impactLabel: "Negative (Reputation)",
@@ -421,9 +434,9 @@ window.YB_DATA = {
       players: ["Waterdrop / Shuidichou (Severe)", "Qingsong (Med-High)", "Yuanbao (Insulated)"]
     },
 
-    /* === LAYER 1: SEPT 30, 2026 8-MINISTRY ONLINE MARKETING MEASURES (All 39 Articles in 32 Cards) === */
+    /* === 8-MINISTRY ONLINE MARKETING MEASURES: one law with 39 articles in 32 cards === */
     {
-      id: "Art. 1", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 1", layer: "sep30", layerName: "Official Online Marketing Rule", status: "Effective Sept 30, 2026",
       impact: "mix", impactLabel: "Neutral (Framework)",
       rule: "Purpose & Legal Basis (8 Ministries)",
       summary: "Sets out the legal foundation for China's 8 regulators—PBOC, MIIT, SAMR, NFRA, CSRC, CNIPA (IP), CAC (Internet), and SAFE (FX)—to jointly police online financial marketing.",
@@ -431,7 +444,7 @@ window.YB_DATA = {
       players: ["All Financial Sector (Neutral)"]
     },
     {
-      id: "Art. 2", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 2", layer: "sep30", layerName: "Official Online Marketing Rule", status: "Effective Sept 30, 2026",
       impact: "pos", impactLabel: "Positive (Med-High)",
       rule: "Only Licensed Firms & Hired Platforms May Market",
       summary: "Outside organizations and individuals are flatly banned from marketing financial products online, directly or indirectly.",
@@ -439,7 +452,7 @@ window.YB_DATA = {
       players: ["Yuanbao (Positive)", "Huize (Positive)", "Unlicensed Lead-Gen (Existential)"]
     },
     {
-      id: "Art. 3", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 3", layer: "sep30", layerName: "Official Online Marketing Rule", status: "Effective Sept 30, 2026",
       impact: "mix", impactLabel: "Neutral",
       rule: "Key Definitions",
       summary: "Defines licensed financial institutions, financial products (including insurance), self-operated platforms, and third-party internet platforms.",
@@ -447,7 +460,7 @@ window.YB_DATA = {
       players: ["All Platforms (Neutral)"]
     },
     {
-      id: "Art. 4", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 4", layer: "sep30", layerName: "Official Online Marketing Rule", status: "Effective Sept 30, 2026",
       impact: "mix", impactLabel: "Neutral",
       rule: "Fair & Honest Conduct Standard",
       summary: "All online financial marketing must be lawful, honest, fair, and protect consumers.",
@@ -455,7 +468,7 @@ window.YB_DATA = {
       players: ["All Financial Sector (Neutral)"]
     },
     {
-      id: "Art. 5", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 5", layer: "sep30", layerName: "Official Online Marketing Rule", status: "Effective Sept 30, 2026",
       impact: "mix", impactLabel: "Mixed (Medium)",
       rule: "License Scope, No Subcontracting & Mandatory Jump-Page Timer",
       summary: "Three rules in one: (1) market only what your license covers and respect regional limits; (2) ad platforms cannot subcontract the work to someone else; (3) traffic links must jump straight to the institution's own platform, with a clear warning and forced reading timer before checkout.",
@@ -463,7 +476,7 @@ window.YB_DATA = {
       players: ["Yuanbao (Mixed)", "Layered Ad Resellers (Existential)"]
     },
     {
-      id: "Art. 6", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 6", layer: "sep30", layerName: "Official Online Marketing Rule", status: "Effective Sept 30, 2026",
       impact: "mix", impactLabel: "Neutral / Constraint",
       rule: "No Marketing Illegal or Unlicensed Foreign Products",
       summary: "Bans promoting unlicensed financial products online—including offshore firms selling into mainland China without a permit—and bans mass-market online ads for private funds or OTC derivatives.",
@@ -471,7 +484,7 @@ window.YB_DATA = {
       players: ["Yuanbao HK (Constraint)", "Offshore Grey Brokers (High)"]
     },
     {
-      id: "Art. 7", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 7", layer: "sep30", layerName: "Official Online Marketing Rule", status: "Effective Sept 30, 2026",
       impact: "mix", impactLabel: "Neutral (Compliance)",
       rule: "HQ Must Approve & Archive Every Ad",
       summary: "Company headquarters must pre-approve all online ads and archive the approvals. Neither third-party platforms nor staff on WeChat, livestreams, or short videos may edit the approved content.",
@@ -479,7 +492,7 @@ window.YB_DATA = {
       players: ["Yuanbao (Low)", "Waterdrop (Low)", "Huize (Low)"]
     },
     {
-      id: "Art. 8", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 8", layer: "sep30", layerName: "Official Online Marketing Rule", status: "Effective Sept 30, 2026",
       impact: "neg", impactLabel: "Slight Negative",
       rule: "Ads Must Match the Contract on Core Facts",
       summary: "Key details in ads—product name, provider/seller name, product type, interest/fee rates, and risk warnings—must match the actual contract and be clearly displayed, with nothing key hidden or cropped.",
@@ -487,7 +500,7 @@ window.YB_DATA = {
       players: ["All Online Brokers (Low-Med)"]
     },
     {
-      id: "Art. 9", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 9", layer: "sep30", layerName: "Official Online Marketing Rule", status: "Effective Sept 30, 2026",
       impact: "mix", impactLabel: "Neutral",
       rule: "Public Lists of Products, Partners & Phone Numbers",
       summary: "Institutions must publicly list their online products, ad-platform partners, and official marketing phone/SMS numbers so users can verify them. Platforms must show who the licensed seller is, plus its website and hotline.",
@@ -495,7 +508,7 @@ window.YB_DATA = {
       players: ["All Licensed Brokers (Low)"]
     },
     {
-      id: "Art. 10", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 10", layer: "sep30", layerName: "Official Online Marketing Rule", status: "Effective Sept 30, 2026",
       impact: "neg", impactLabel: "Negative (Med-High — Key Art.)",
       rule: "No 'Low-Risk/No-Cost' Hype or One-Sided First-Month Discounts",
       summary: "Bans false claims, exaggerated insurance payouts or comparisons to bank deposits (clause 4), using words like 'low-risk' or 'no-cost' (clause 7), and hyping a cheap first installment without clearly showing later payments (clause 6).",
@@ -503,7 +516,7 @@ window.YB_DATA = {
       players: ["Yuanbao (Med-High)", "Waterdrop (High)", "AntSure/WeSure (Med-High)", "Huize (Low)"]
     },
     {
-      id: "Art. 11", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 11", layer: "sep30", layerName: "Official Online Marketing Rule", status: "Effective Sept 30, 2026",
       impact: "pos", impactLabel: "Slight Positive",
       rule: "Separate Zones for Different Financial Products",
       summary: "Apps selling multiple categories (payments, loans, wealth, insurance) must put each product type in its own clearly separate display zone.",
@@ -511,7 +524,7 @@ window.YB_DATA = {
       players: ["AntSure/WeSure (Neg)", "Yuanbao (Slight Pos)", "Huize (Neutral)"]
     },
     {
-      id: "Art. 12", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 12", layer: "sep30", layerName: "Official Online Marketing Rule", status: "Effective Sept 30, 2026",
       impact: "mix", impactLabel: "Neutral (Super-Apps)",
       rule: "Payment Apps Can't Put Loans or Wealth Funds Inside Payment Options",
       summary: "Bars payment processors (like Alipay or WeChat Pay) from listing loans or wealth-management products as payment options or promoting them there. (Debate focused on separating money-market funds like Yu'e Bao/Lingqiantong—not insurance.)",
@@ -519,7 +532,7 @@ window.YB_DATA = {
       players: ["Ant/Tencent/Meituan Pay (Neg)", "Yuanbao (Neutral)"]
     },
     {
-      id: "Art. 13", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 13", layer: "sep30", layerName: "Official Online Marketing Rule", status: "Effective Sept 30, 2026",
       impact: "neg", impactLabel: "Slight Negative (Low-Med)",
       rule: "Algorithm Limits + Mandatory Opt-Out for Ads, Texts & Calls",
       summary: "Algorithms cannot push excessive spending and must offer a non-personalized toggle. Also, any marketing SMS or telemarketing call must include an opt-out—once a user opts out, you cannot hit them the same way again.",
@@ -527,7 +540,7 @@ window.YB_DATA = {
       players: ["Yuanbao (Low-Med)", "Waterdrop (Low-Med)", "Ad Platforms (Med)"]
     },
     {
-      id: "Art. 14", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 14", layer: "sep30", layerName: "Official Online Marketing Rule", status: "Effective Sept 30, 2026",
       impact: "neg", impactLabel: "Slight Negative (Low)",
       rule: "No Disruptive Pop-Ups; Clear One-Click Close Button",
       summary: "Ads cannot disrupt normal phone or web use. Pop-ups must show a clear, easy-to-tap one-click close button.",
@@ -535,7 +548,7 @@ window.YB_DATA = {
       players: ["Pop-Up Networks (High)", "Yuanbao (Low)"]
     },
     {
-      id: "Art. 15", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 15", layer: "sep30", layerName: "Official Online Marketing Rule", status: "Effective Sept 30, 2026",
       impact: "neg", impactLabel: "Neutral / Slight Neg",
       rule: "No Sneaky Bundling or Pre-Checked Boxes",
       summary: "Bundled financial products must be clearly flagged. Illegal tie-ins and pre-checked 'agree' boxes are banned.",
@@ -543,7 +556,7 @@ window.YB_DATA = {
       players: ["Travel/Lending Checkouts (High)", "AntSure/WeSure (Med)", "Yuanbao (Low-Med)"]
     },
     {
-      id: "Art. 16", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 16", layer: "sep30", layerName: "Official Online Marketing Rule", status: "Effective Sept 30, 2026",
       impact: "pos", impactLabel: "Positive (High — Major Tailwind)",
       rule: "Only Licensed Staff May Sell via Social, Livestreams & Short Video",
       summary: "Social/video marketing must run on official accounts using qualified, authorized employees. Firms must archive video/audio/text for audits, and platforms must display credentials on account pages and shut down violators.",
@@ -551,7 +564,7 @@ window.YB_DATA = {
       players: ["KOLs & MCNs (Existential)", "Yuanbao (High Pos)", "Licensed Brokers (Pos)"]
     },
     {
-      id: "Art. 17", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 17", layer: "sep30", layerName: "Official Online Marketing Rule", status: "Effective Sept 30, 2026",
       impact: "pos", impactLabel: "Slight Positive",
       rule: "Strict Ad-Law Rules on Expert & Celebrity Endorsements",
       summary: "Using academic groups, industry associations, professionals, or public figures/celebrities to endorse financial products must follow China's Advertising Law endorsement rules.",
@@ -559,7 +572,7 @@ window.YB_DATA = {
       players: ["Celebrity Campaigns (Neg)", "Yuanbao (Slight Pos)"]
     },
     {
-      id: "Art. 18", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 18", layer: "sep30", layerName: "Official Online Marketing Rule", status: "Effective Sept 30, 2026",
       impact: "pos", impactLabel: "Positive (Medium)",
       rule: "No Fake 'Insurance' or 'Finance' Words in Unlicensed App Names",
       summary: "Unlicensed firms cannot use regulated words like 'insurance', 'finance', 'bank', 'fund', or 'loan' in websites, apps, or social-account names (note: 'broker' is not on the statutory list).",
@@ -567,7 +580,7 @@ window.YB_DATA = {
       players: ["Copycat Accounts (Existential)", "Yuanbao (Positive)"]
     },
     {
-      id: "Art. 19", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 19", layer: "sep30", layerName: "Official Online Marketing Rule", status: "Effective Sept 30, 2026",
       impact: "mix", impactLabel: "Neutral",
       rule: "Same Word Ban for Trademarks",
       summary: "Unlicensed firms cannot use those regulated financial words in trademarks unless the trademark clearly means something else and won't mislead users.",
@@ -575,7 +588,7 @@ window.YB_DATA = {
       players: ["Licensed Firms (Slight Pos)"]
     },
     {
-      id: "Art. 20", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 20", layer: "sep30", layerName: "Official Online Marketing Rule", status: "Effective Sept 30, 2026",
       impact: "pos", impactLabel: "Positive (Med-High)",
       rule: "Hard Firewall: Ad Platforms Can't Sell, Advise, or Overcharge",
       summary: "Third-party platforms may NOT handle contract signing, money transfers, suitability tests, loan-limit checks, or interactive sales advice. Also states platform marketing fees must be 'reasonably priced and match service quality' (合理定价、质价相符).",
@@ -583,7 +596,7 @@ window.YB_DATA = {
       players: ["Yuanbao (Positive)", "Shadow Tech Brokers (Existential)", "Ad Platforms (Fee Rule)"]
     },
     {
-      id: "Art. 21", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 21", layer: "sep30", layerName: "Official Online Marketing Rule", status: "Effective Sept 30, 2026",
       impact: "pos", impactLabel: "Positive (Medium)",
       rule: "Vet Ad Partners First + Ban Fake 'Course/Education' Funnels",
       summary: "Firms must vet platforms before hiring them. Explicitly bans paying platforms to disguise marketing as 'investor education' or 'training courses'.",
@@ -591,7 +604,7 @@ window.YB_DATA = {
       players: ["Course-Funnel MCNs (Existential)", "Yuanbao (Positive)"]
     },
     {
-      id: "Art. 22", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 22", layer: "sep30", layerName: "Official Online Marketing Rule", status: "Effective Sept 30, 2026",
       impact: "mix", impactLabel: "Neutral",
       rule: "Written Contracts Required With Every Platform",
       summary: "Deals with ad platforms must be in writing and clearly spell out scope, consumer protection, data security, exit transitions, and breach liability.",
@@ -599,7 +612,7 @@ window.YB_DATA = {
       players: ["All Licensed Brokers (Low)"]
     },
     {
-      id: "Art. 23", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 23", layer: "sep30", layerName: "Official Online Marketing Rule", status: "Effective Sept 30, 2026",
       impact: "neg", impactLabel: "Slight Negative (Low)",
       rule: "Ongoing Partner Audits & Cut Off Violators",
       summary: "Institutions must continuously monitor platform partners, require fixes for minor issues, and immediately terminate serious violators while reporting them to regulators.",
@@ -607,7 +620,7 @@ window.YB_DATA = {
       players: ["All Online Brokers (Low)"]
     },
     {
-      id: "Art. 24", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 24", layer: "sep30", layerName: "Official Online Marketing Rule", status: "Effective Sept 30, 2026",
       impact: "pos", impactLabel: "Slight Positive",
       rule: "Keep Brand Names Separate & Clear",
       summary: "Platforms must clearly display the real financial provider's name or logo so consumers don't confuse the app with the insurer/lender (loans must be posted under the lender's own name). Note: the jump-page warning and forced reading timer are in Art. 5, not here.",
@@ -615,7 +628,7 @@ window.YB_DATA = {
       players: ["AntSure/WeSure (Friction)", "Yuanbao (Slight Pos)"]
     },
     {
-      id: "Art. 25", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 25", layer: "sep30", layerName: "Official Online Marketing Rule", status: "Effective Sept 30, 2026",
       impact: "pos", impactLabel: "Positive (Medium)",
       rule: "Platforms Must Check Advertiser Licenses & Block Violators",
       summary: "Douyin, Tencent, Baidu, and others must verify advertisers hold valid financial licenses, monitor behavior, and shut down / report illegal sellers.",
@@ -623,7 +636,7 @@ window.YB_DATA = {
       players: ["Yuanbao (Positive)", "Unlicensed Advertisers (Purged)"]
     },
     {
-      id: "Art. 26", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 26", layer: "sep30", layerName: "Official Online Marketing Rule", status: "Effective Sept 30, 2026",
       impact: "pos", impactLabel: "Slight Positive",
       rule: "Anti-Monopoly Rule for Big Platforms",
       summary: "Internet platforms cannot abuse market power or unfairly block competing licensed firms.",
@@ -631,7 +644,7 @@ window.YB_DATA = {
       players: ["Yuanbao (Slight Pos)", "Super-Apps (Constrained)"]
     },
     {
-      id: "Art. 27", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 27", layer: "sep30", layerName: "Official Online Marketing Rule", status: "Effective Sept 30, 2026",
       impact: "neg", impactLabel: "Slight Negative (Low-Med)",
       rule: "User Consent Required Before Sharing Data",
       summary: "Platforms need user permission before sharing customer data, must encrypt and protect transfers, and cannot illegally pull or reuse a financial firm's customer data.",
@@ -639,7 +652,7 @@ window.YB_DATA = {
       players: ["Yuanbao (Low-Med)", "Waterdrop (Low-Med)", "Data Brokers (High)"]
     },
     {
-      id: "Arts. 28–31", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
+      id: "Arts. 28–31", layer: "sep30", layerName: "Official Online Marketing Rule", status: "Effective Sept 30, 2026",
       impact: "mix", impactLabel: "Neutral / Favors Scale",
       rule: "Joint Oversight + Central Disclosure Platform & App Filing",
       summary: "Splits enforcement across financial, market, internet, and telecom regulators (with criminal referral for serious fraud). Under Art. 31, industry associations must build a central marketing disclosure platform and track filings for financial apps.",
@@ -647,7 +660,7 @@ window.YB_DATA = {
       players: ["Small Brokers (Neg)", "Large Public Brokers (Relative Pos)"]
     },
     {
-      id: "Arts. 32–35", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
+      id: "Arts. 32–35", layer: "sep30", layerName: "Official Online Marketing Rule", status: "Effective Sept 30, 2026",
       impact: "mix", impactLabel: "Neutral (Higher Stakes)",
       rule: "Penalties: Warnings, Talks, Fines & Criminal Referral",
       summary: "Lets financial, market, cyberspace, and telecom regulators issue warnings, hold talks, order fixes, levy fines under existing laws, or refer severe violations to prosecutors.",
@@ -655,7 +668,7 @@ window.YB_DATA = {
       players: ["All Market Participants (Higher Stakes)"]
     },
     {
-      id: "Art. 36", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 36", layer: "sep30", layerName: "Official Online Marketing Rule", status: "Effective Sept 30, 2026",
       impact: "mix", impactLabel: "Neutral (Out of Scope)",
       rule: "Also Covers Private Funds, FX Exchange & Local FinCos",
       summary: "Extends these rules to private fund managers, licensed currency-exchange firms, and local financial organizations.",
@@ -663,7 +676,7 @@ window.YB_DATA = {
       players: ["Private Funds / FX / Local FinCos (Only)"]
     },
     {
-      id: "Art. 37", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
+      id: "Art. 37", layer: "sep30", layerName: "Official Online Marketing Rule", status: "Effective Sept 30, 2026",
       impact: "neg", impactLabel: "Slight Negative (Medium)",
       rule: "Same Partner Rules Apply Between Licensed Firms",
       summary: "Cooperation *between* two licensed firms (like an insurance carrier and a broker) must follow the same Chapter IV vetting, contract, branding, and termination rules.",
@@ -671,7 +684,7 @@ window.YB_DATA = {
       players: ["Yuanbao (Med — Carrier Leverage)", "Waterdrop (Med)", "Huize (Low-Med)"]
     },
     {
-      id: "Arts. 38–39", layer: "sep30", layerName: "Sept 30, 2026 Official Law", status: "Effective Sept 30, 2026",
+      id: "Arts. 38–39", layer: "sep30", layerName: "Official Online Marketing Rule", status: "Effective Sept 30, 2026",
       impact: "mix", impactLabel: "Timing Checkpoint",
       rule: "Official Interpretation & Sept 30, 2026 Start Date",
       summary: "Names the 8 ministries responsible for interpreting the rules and puts all 39 articles into force on September 30, 2026.",

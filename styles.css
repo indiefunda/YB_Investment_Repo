@@ -689,41 +689,7 @@ tr.ebit-row > td:first-child { color: #065F46; }
 .tax-step.peak .tax-rate { color: var(--accent-blue); }
 .tax-note { font-size: 0.76rem; color: var(--ink-secondary); line-height: 1.4; }
 
-/* Regulatory Timeline */
-.timeline {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.15rem;
-  margin: 1.5rem 0 2rem;
-}
-.timeline-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
-  border-top: 4px solid var(--accent-blue);
-  border-radius: var(--radius-md);
-  padding: 1.25rem;
-  box-shadow: var(--shadow-xs);
-}
-.timeline-card.layer-2 { border-top-color: var(--accent-amber); }
-.timeline-card.layer-3 { border-top-color: var(--accent-indigo); }
-.timeline-date {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-  margin-bottom: 0.35rem;
-}
-.timeline-card h4 {
-  font-family: var(--font-display);
-  font-size: 1.02rem;
-  font-weight: 700;
-  margin: 0 0 0.5rem;
-  color: var(--ink-primary);
-}
-.timeline-card p { font-size: 0.87rem; line-height: 1.55; color: var(--ink-secondary); margin: 0 0 0.7rem; }
-
-/* Interactive 52-Entry Regulatory Explorer */
+/* Interactive 52-Card Regulatory Reading Index */
 .explorer-controls {
   display: flex;
   flex-direction: column;
@@ -1256,7 +1222,7 @@ footer.site-footer p { margin: 0 0 0.75rem; line-height: 1.62; }
 .tousu-links a:hover { text-decoration: underline; }
 
 /* Overflow Protection & Keyboard Accessibility */
-.card, .timeline-card, .chart-card, .table-container, .sandbox-box,
+.card, .chart-card, .table-container, .sandbox-box,
 .kpi-card, .scen-card, .person-card, .tousu-card, .sm-col, .tax-step,
 .sandbox-layout > *, .two-col > *, .three-col > *, .four-col > * {
   min-width: 0;
@@ -1276,7 +1242,6 @@ footer.site-footer p { margin: 0 0 0.75rem; line-height: 1.62; }
 
 /* Responsive */
 @media (max-width: 1100px) {
-  .timeline { grid-template-columns: minmax(0, 1fr); }
   .kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .people-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

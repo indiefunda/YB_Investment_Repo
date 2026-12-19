@@ -1237,10 +1237,17 @@ function initGlossaryTooltips() {
     const rect = el.getBoundingClientRect();
     const popRect = pop.getBoundingClientRect();
     const pad = 12;
+    const headerBottom = document.querySelector(".masthead")?.getBoundingClientRect().bottom || 0;
+    const safeTop = Math.max(pad, headerBottom + 8);
     let left = rect.left + rect.width / 2 - popRect.width / 2;
     left = Math.max(pad, Math.min(window.innerWidth - popRect.width - pad, left));
-    let top = rect.top - popRect.height - 8;
-    if (top < pad) top = rect.bottom + 8;
+    const above = rect.top - popRect.height - 8;
+    const below = rect.bottom + 8;
+    let top = above >= safeTop
+      ? above
+      : (below + popRect.height <= window.innerHeight - pad
+          ? below
+          : Math.max(safeTop, window.innerHeight - popRect.height - pad));
     pop.style.left = `${left}px`;
     pop.style.top = `${top}px`;
   }
@@ -1253,8 +1260,9 @@ function initGlossaryTooltips() {
     el.addEventListener("click", e => {
       e.preventDefault();
       e.stopPropagation();
-      if (activeEl === el && !pop.hidden) hideTip();
-      else showTip(el);
+      // Touch devices fire focus before click. Always show here so the
+      // focus-then-click sequence cannot immediately toggle the tip closed.
+      showTip(el);
     });
   });
 

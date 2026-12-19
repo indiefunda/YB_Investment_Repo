@@ -9,6 +9,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dataCode = fs.readFileSync(path.join(ROOT, "data.js"), "utf8");
 const appCode = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
 const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+const htmlText = html.replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
 const dossier = fs.readFileSync(path.join(ROOT, "yuanbao-yb-2031-complete-dossier.md"), "utf8");
 
 // Load data.js and app.js solver functions in isolated VM
@@ -140,7 +141,7 @@ for (let i = 0; i < 20000; i++) {
 }
 
 // 5. Verify Regulatory Dataset Integrity & Source Attribution
-assert.equal(YB.regulations.length, 52, "Regulatory dataset should have 52 entries");
+assert.equal(YB.regulations.length, 52, "Regulatory dataset should have 52 reading cards");
 const counts = { sep30: 0, pc_official: 0, draft: 0, nov25: 0 };
 for (const reg of YB.regulations) {
   counts[reg.layer] = (counts[reg.layer] || 0) + 1;
@@ -164,11 +165,12 @@ assert.ok(html.includes("$96.45") && html.includes("+54.8%"), "v8 Base target an
 assert.ok(dossier.includes("$96.45") && dossier.includes("+54.8%") && !dossier.includes("Ten Don'ts #10"), "Dossier must be synced to v8 and cleaned of invented clause IDs");
 assert.ok(html.includes("金办发〔2026〕88号") && dossier.includes("金办发〔2026〕88号"), "Official P&C Decree 88号 must appear in both index.html and dossier");
 assert.ok(html.includes("Five Official Documents, Two Media Reports") && dossier.includes("Five Official Documents, Two Media Reports"), "The regulation section must lead with an exact, simple inventory");
-assert.ok(html.includes("What are the “52 entries”?") && dossier.includes("The “52 entries” are reading cards, not 52 laws"), "52 entries must be explained as reading cards, not 52 separate laws");
-assert.ok(html.includes("The official rulebook: five documents at a glance") && html.includes("Four P&amp;C insurer documents from the NFRA"), "The five-document count and the one-law/four-P&C split must be explicit");
+assert.ok(html.includes("What are the “52 entries”?") && dossier.includes("The “52 entries” are reading cards, not 52 separate rules"), "52 entries must be explained as reading cards, not 52 separate rules");
+assert.ok(htmlText.includes("The official rulebook: five documents at a glance") && htmlText.includes("Four P&amp;C insurer documents from the NFRA."), "The five-document count and the one-law/four-P&C split must be explicit");
 assert.ok(html.includes("four official NFRA P&amp;C documents") && !html.includes("3 official NFRA P&amp;C rules"), "The explorer must not imply three NFRA documents when there are four");
 assert.ok(html.includes("Official NFRA P&amp;C Rules (2025–26)") && !html.includes("Official P&amp;C Rules + Reported Draft"), "The impact matrix must keep official P&C rules separate from press reports");
 assert.ok(appCode.includes('switching to "All Cards"'), "Explorer empty-state copy must match the cards terminology");
+assert.ok(!html.includes("Official Final Law") && !dossier.includes("Official Final Law"), "Departmental notices must not be labelled as statutes");
 assert.ok(YB.regulations.some(r => r.id.includes("Expense Allocation Notice") && !r.summary.includes("not Article 88 or 88 rules")), "the 88号 card must drop the 'not Article 88 or 88 rules' AI-ism");
 assert.ok(html.includes('data-layer="pc_official"') && html.includes('data-layer="press"'), "Explorer must provide evidence-group filters");
 
@@ -261,9 +263,16 @@ assert.ok(usInsIdx > -1, "US Insurtech table heading must exist");
 const beforeUsIns = html.slice(Math.max(0, usInsIdx - 3000), usInsIdx);
 assert.ok(!beforeUsIns.includes('class="two-col"'), "US Insurtech table must NOT be nested inside .two-col");
 // (3) Glossary Tooltips Present
-assert.ok(YB.glossary && Object.keys(YB.glossary).length >= 20, "YB.glossary must contain >= 20 plain-English entries");
+assert.ok(YB.glossary && Object.keys(YB.glossary).length === 38, "YB.glossary must contain 38 plain-English entries");
 assert.ok(appCode.includes("initGlossaryTooltips"), "app.js must define initGlossaryTooltips");
 assert.ok(html.includes('data-term="etr"') && html.includes('data-term="eit"'), "index.html must wrap ETR/EIT in glossary tooltips");
+for (const key of ["nfra","pc","nonauto","mkt2026","rule36","rule68","rule9","rule88","doccode","pressdraft","pressmemo","tendonts","eightministries"]) {
+  assert.ok(YB.glossary[key], `Missing regulatory glossary entry: ${key}`);
+  assert.ok(html.includes(`data-term="${key}"`), `Regulatory term ${key} must be bound in the page`);
+}
+const boundTerms = [...new Set([...html.matchAll(/data-term="([^"]+)"/g)].map(m => m[1]))];
+assert.equal(boundTerms.length, Object.keys(YB.glossary).length, "Every glossary entry must be bound to at least one term");
+assert.ok(boundTerms.every(k => YB.glossary[k]), "No glossary binding may point to an unknown entry");
 // (4) Sina Black Cat Links Verified
 assert.ok(html.includes("couid=1851973114") && html.includes("couid=6210090912"), "index.html must link to verified Yuanbao and Waterdrop Insurance Mall Black Cat profiles");
 assert.ok(dossier.includes("couid=1851973114") && dossier.includes("couid=6210090912"), "dossier must link to verified Yuanbao and Waterdrop Insurance Mall Black Cat profiles");
