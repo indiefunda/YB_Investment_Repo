@@ -104,6 +104,42 @@ In 9M 2026, pre-tax profit jumped **+45.9% YoY** (Q3 2026: +38.2%), while GAAP n
 
 ---
 
+## Part 1B: Chinese Insurance Industry — The Long Runway
+
+**The thesis in one sentence:** China has to buy more protection; more of it is being bought online; and the distributor layer Yuanbao sits in is growing faster than the overall market. If Yuanbao keeps taking share inside that layer, the macro tailwinds become revenue growth—without it taking underwriting risk.
+
+Yuanbao is a **licensed insurance distributor**, not an underwriter. It earns distribution commissions, carrier-paid System Services fees, and now Advertising Services revenue. The industry question is therefore not merely “will China buy more insurance?” It is **how much insurance will be bought online and through distributors—and who will own that demand?**
+
+The gap is the runway. China’s insurance penetration was **3.9% of GDP in 2022**, versus **11.6% in the U.S., 10.5% in the U.K. and 8.2% in Japan**. Frost & Sullivan’s 2027 forecast for China is only **5.0%**. Policy is pushing in the same direction: the NHSA’s August 2026 15th Five-Year Plan promotes commercial medical insurance as a supplement to basic cover, plus data sharing and direct claims settlement. That is a policy tailwind—not a subsidy, a guarantee, or a promise that carrier budgets expand.
+
+### The four Frost & Sullivan exhibits
+
+![Frost & Sullivan — insurance penetration in selected countries](assets/frost-insurance-penetration.png)
+
+**The gap is the runway.** China’s insurance penetration was 3.9% of GDP in 2022; the 2027 forecast is only 5.0%, versus 12.9% in the U.S., 11.5% in the U.K. and 9.3% in Japan.
+
+![Frost & Sullivan — China personal life and A&H insurance GWP by line](assets/frost-personal-life-ah-gwp.png)
+
+**The pool is still growing.** China’s personal life & A&H GWP: RMB 3.8T in 2023 → RMB 5.6T in 2028E (8.3% CAGR). Health insurance: RMB 0.9T → RMB 1.4T (9.9% CAGR).
+
+![Frost & Sullivan — online versus offline distribution](assets/frost-online-offline-gwp.png)
+
+**The channel is moving online.** Online distribution share: 6.0% in 2019 → 14.6% in 2023 → 35.9% in 2028E. Online GWP grows from RMB 0.2T to RMB 2.0T over the period—a forecast 29.7% CAGR to 2028, versus 2.3% offline.
+
+![Frost & Sullivan — GWP distributed through distributors](assets/frost-distributor-gwp.png)
+
+**This is Yuanbao’s layer.** GWP distributed through insurance distributors: RMB 237B in 2023 → RMB 1.083T in 2028E (35.5% CAGR). Distributors’ share of GWP: 6.3% → 19.3%, versus 52.1% in the U.S. and 78.5% in the U.K. in 2022.
+
+### Not a blank map: Yuanbao has already taken share
+
+This is not an uncontested white space. AntSure and WeSure sit inside the closed Alipay and WeChat ecosystems; Waterdrop is an older, listed independent distributor; and traditional carriers own their own agents and online channels. Yuanbao was founded in 2019. Yet Frost & Sullivan ranked it the **largest independent distributor and second-largest overall distributor** in China’s personal life & A&H market by 2023 first-year premiums. That is evidence it can win share in a crowded market—not proof that its position is permanent.
+
+The more recent consumer evidence points the same way. Tsinghua PBCSF and Yuanbao’s [2025 China Internet Insurance Consumer Insight Report](https://www.pbcsf.tsinghua.edu.cn/__local/1/EE/DF/E88FA9B45FF2AE9AD34CF599B8C_EC1EE233_D6DAC8.pdf) estimates internet-insurance premiums above RMB 700B in 2025—up more than 25%—with internet penetration around 11.5%. This report is co-authored with Yuanbao, so it is corroborating direction, not independent proof.
+
+**Source and limitations:** The four exhibits are Frost & Sullivan charts reproduced in Yuanbao’s 2025 IPO prospectus (Form 424B4); the underlying report was dated May 10, 2024. Historical bars run through 2023 and figures marked “E” are forecasts made at that time—not company guidance or reported results. The industry model treats premium dollars and GDP as fixed totals; Yuanbao’s revenue is a fee layer over them. At the $12.77 Dec 16, 2026 close, YB traded at 2.59× TTM GAAP earnings—a low starting valuation, not a substitute for execution.
+
+---
+
 ## Part 2: Valuation Discount, Customer Concentration, Cash Bridge & Ex-Treasury Share Count
 
 1. **VC Supply Now Directly Absorbed by Private Block Buybacks:** Qiming trimmed `10.0% → 5.7%` of Class A, and HIKE Capital (`Lunar Link`) sold 90,907 ADSs in Sept–Nov ($11.00 floor) and filed a Dec 3 Form 144 for 233,007 more ADSs. In October 2026, Yuanbao privately repurchased **591,000 ADSs from HIKE Capital (`Rocket Wise Limited`) at $11.00/ADS ($6.501M)** *outside* its $15M program—creating a repeatable block-retirement valve that bypasses Nasdaq's low daily liquidity.

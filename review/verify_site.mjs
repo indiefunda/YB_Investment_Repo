@@ -191,7 +191,26 @@ for (const [, bar, heat, pct] of ebitCells) {
   approx(Number(heat), Number(pct) * 0.004, 0.00001, `EBIT heat tint for ${pct}%`);
 }
 
-// 7. Peer Benchmark (WDH canonical Dec 16, 2026 @ $12.77)
+// 7. Industry context and peer benchmark
+const industryIdx = html.indexOf('id="industry"');
+const whyCheapIdx = html.indexOf('id="why-cheap"');
+assert.ok(industryIdx > -1 && whyCheapIdx > industryIdx, "The industry section must sit between Meet Yuanbao and the valuation-discount chapter");
+for (const [asset, width, height] of [
+  ["frost-insurance-penetration.png", 986, 412],
+  ["frost-personal-life-ah-gwp.png", 1333, 556],
+  ["frost-online-offline-gwp.png", 1392, 572],
+  ["frost-distributor-gwp.png", 1325, 565]
+]) {
+  const img = fs.readFileSync(path.join(ROOT, "assets", asset));
+  assert.equal(img.toString("ascii", 1, 4), "PNG", `${asset} must be a PNG`);
+  assert.equal(img.readUInt32BE(16), width, `${asset} width`);
+  assert.equal(img.readUInt32BE(20), height, `${asset} height`);
+  assert.ok(html.includes(`assets/${asset}`) && dossier.includes(`assets/${asset}`), `${asset} must be linked in site and dossier`);
+}
+assert.ok(html.includes("company-commissioned Frost &amp; Sullivan report dated May 2024") && html.includes("“E” means estimate, not actual"), "Industry charts must be clearly labelled as dated commissioned forecasts");
+assert.ok(html.includes("35.5% CAGR") && html.includes("largest independent distributor and second-largest overall distributor"), "Industry thesis key growth and competitive proof points must appear");
+
+// Peer benchmark (WDH canonical Dec 16, 2026 @ $12.77)
 assert.ok(html.includes('id="peer-benchmark"'), "The detailed YB-vs-WDH peer benchmark must be present");
 const wdhTabIdx = html.indexOf('id="tab-wdh"');
 const benchmarkIdx = html.indexOf('id="peer-benchmark"');
