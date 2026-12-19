@@ -170,7 +170,7 @@ window.YB_DATA = {
       impact: "high", impactLabel: "Key 2027 Watch",
       rule: "P&C Insurers Must Track Costs by Product and Channel",
       summary: "Requires property-and-casualty (P&C) insurers to record and audit expenses by the exact product and sales channel that generated them inside their core finance and actuarial IT systems (supported by actuarial-association guidelines), stopping cost-shifting between products or channels.",
-      ybDetail: "Author take: Applies to P&C insurers, not directly to brokers like Yuanbao. It does not ban tech or ad fees. The risk is indirect: if an insurer must count Yuanbao's fees inside a policy's filed expense budget, it has less room to pay extra. Since it came out after Q3 2026 ended, none of its effect is in Q3 2026 numbers yet. Watch System Services (¥788.1M in Q3 2026, -10.6% QoQ) vs. Advertising Services (¥219.1M).",
+      ybDetail: "Applies to P&C insurers, not directly to brokers like Yuanbao. It does not ban tech or ad fees. The risk is indirect: if an insurer must count Yuanbao's fees inside a policy's filed expense budget, it has less room to pay extra. Since it came out after Q3 2026 ended, none of its effect is in Q3 2026 numbers yet. Watch System Services (¥788.1M in Q3 2026, -10.6% QoQ) vs. Advertising Services (¥219.1M).",
       players: ["Yuanbao (Key 2027 Watch)", "Waterdrop (High — Tech Fees)", "P&C Insurers (Direct)", "Huize (Low — Long-Term Life)"]
     },
     {
@@ -181,7 +181,7 @@ window.YB_DATA = {
       impact: "neg", impactLabel: "Moderate Headwind",
       rule: "Stricter Rules for How P&C Insurers Design Products",
       summary: "Insurers must form an executive Product Committee, use standard industry clauses where available (or explain why not in actuarial filings), limit messy add-ons, and stick strictly to filed terms—no side deals. Important scope note: Article 40 says short-term health and accident insurance follow their own separate rules where specified.",
-      ybDetail: "Author take: Does not directly force higher health-insurance loss ratios (it only asks insurers to explain gaps vs. benchmark loss rates). Still, it shows regulators want simpler, cleaner products and no hidden side agreements—which favors scaled, data-rich partners over small rivals tweaking teaser terms.",
+      ybDetail: "Does not directly force higher health-insurance loss ratios (it only asks insurers to explain gaps vs. benchmark loss rates). Still, it shows regulators want simpler, cleaner products and no hidden side agreements—which favors scaled, data-rich partners over small rivals tweaking teaser terms.",
       players: ["Yuanbao (Moderate)", "Waterdrop (Moderate)", "Small P&C Insurers (High)", "Huize (Low)"]
     },
     {
@@ -192,7 +192,7 @@ window.YB_DATA = {
       impact: "high", impactLabel: "#1 Watch Item",
       rule: "Ban on Hiding Extra Commissions Inside 'Ad' or 'Tech' Fees",
       summary: "Two official P&C rules—Oct 2025 (金发〔2025〕36号) and Aug 2026 (金办发〔2026〕68号)—say insurers must not disguise extra sales commissions as advertising fees, technical-service fees, or risk-prevention fees ('严禁通过宣传费、技术服务费、防预费等变相支付手续费'). Both follow China's 'filed-equals-actual' fee principle (报行合一).",
-      ybDetail: "Author take: Yuanbao's #1 company-specific 2027 watch item. Legitimate tech and ad services are NOT banned—only fake disguised commissions. Still, carrier-paid marketing/tech fees were 57.4% of FY2025 revenue. In Q3 2026, System Services flattened (+0.6% YoY / -10.6% QoQ) while Advertising jumped 4.15x QoQ to ¥219.1M—yet combined (O&S + S&M) fell to 52.0% and EBIT hit 34.9%.",
+      ybDetail: "Yuanbao's #1 company-specific 2027 watch item. Legitimate tech and ad services are NOT banned—only fake disguised commissions. Still, carrier-paid marketing/tech fees were 57.4% of FY2025 revenue. In Q3 2026, System Services flattened (+0.6% YoY / -10.6% QoQ) while Advertising jumped 4.15x QoQ to ¥219.1M—yet combined (O&S + S&M) fell to 52.0% and EBIT hit 34.9%.",
       players: ["Yuanbao (#1 Watch)", "Waterdrop (High — 37% of Rev)", "AntSure/WeSure (Low)", "Huize (Low)"]
     },
     {
@@ -200,7 +200,7 @@ window.YB_DATA = {
       impact: "high", impactLabel: "Industry Friction",
       rule: "No Silent Auto-Pay or Automatic Renewals",
       summary: "Reported draft bans taking money automatically without clear, separate user approval. General wallet auto-pay (like WeChat Pay) cannot double as insurance debit consent, and policies cannot silently renew on their own.",
-      ybDetail: "Author take: Adds checkout and renewal friction for every monthly-pay short-term medical seller. Everyone in this market faces the same hurdle; long-term life brokers like Huize are mostly untouched.",
+      ybDetail: "Adds checkout and renewal friction for every monthly-pay short-term medical seller. Everyone in this market faces the same hurdle; long-term life brokers like Huize are mostly untouched.",
       players: ["Yuanbao (Moderate)", "Waterdrop (High)", "AntSure/WeSure (Mod-High)", "Huize (Low)"]
     },
     {
@@ -211,7 +211,7 @@ window.YB_DATA = {
       impact: "neg", impactLabel: "Moderate Headwind",
       rule: "Must Show Real Full Price Before Payment",
       summary: "Bars baiting users with tiny first-month teasers ('¥0.6 or ¥1 first month') while hiding the much higher regular monthly price at the bottom of the screen.",
-      ybDetail: "Author take: Lowers impulse sign-ups across China's short-term medical market, though buyers who see full prices tend to stay longer. When The Paper tested Yuanbao's app in Aug 2026, it showed normal pricing plus mandatory 10-second timers on each of 5 docs and 14 clauses (~3 min total).",
+      ybDetail: "Lowers impulse sign-ups across China's short-term medical market, though buyers who see full prices tend to stay longer. When The Paper tested Yuanbao's app in Aug 2026, it showed normal pricing plus mandatory 10-second timers on each of 5 docs and 14 clauses (~3 min total).",
       players: ["Yuanbao (Moderate)", "Waterdrop (High — Haikebao)", "AntSure/WeSure (Moderate)", "Huize (Low)"]
     },
     {
@@ -222,7 +222,7 @@ window.YB_DATA = {
       impact: "neg", impactLabel: "Manageable Headwind",
       rule: "No Hiding Cancel Buttons or Auto-Pay Rules",
       summary: "Reported draft stops platforms from burying the cancel/surrender button deep inside menus or hiding auto-debit rules in tiny fine print.",
-      ybDetail: "Author take: Easier cancellation means slightly more early drop-offs across all short-term medical apps, plus better consumer trust. Yuanbao's ~30% net margin absorbs that far better than peers around ~10%.",
+      ybDetail: "Easier cancellation means slightly more early drop-offs across all short-term medical apps, plus better consumer trust. Yuanbao's ~30% net margin absorbs that far better than peers around ~10%.",
       players: ["Yuanbao (Manageable)", "Waterdrop (Higher Impact)", "AntSure/WeSure (Manageable)", "Huize (Low)"]
     },
     {
@@ -233,7 +233,7 @@ window.YB_DATA = {
       impact: "mix", impactLabel: "Neutral / Slight Neg",
       rule: "No High-Deductible, Low-Payout 'Gimmick' Policies",
       summary: "Reported verbatim draft line: insurers cannot design policies with deductibles so high and payout ratios so low that buyers rarely collect real claims ('不得开发免赔额过高、赔付比例过低的保险产品').",
-      ybDetail: "Author take: Pushes the market toward higher real payouts—consistent with management's Q3 2026 call comment that health loss ratios should rise over time. Favors platforms selling genuine protection like zero-deductible plans.",
+      ybDetail: "Pushes the market toward higher real payouts—consistent with management's Q3 2026 call comment that health loss ratios should rise over time. Favors platforms selling genuine protection like zero-deductible plans.",
       players: ["All Short-Term Medical Sellers (Mod)", "Low-Value Gimmick Policies (High)"]
     },
     {
@@ -244,7 +244,7 @@ window.YB_DATA = {
       impact: "mix", impactLabel: "Neutral / Slight Neg",
       rule: "Must Stick Strictly to Approved Terms and Prices",
       summary: "Reiterates that insurers cannot alter policy wording or pricing unless those exact terms and rates were formally approved or filed with regulators.",
-      ybDetail: "Author take: Yuanbao co-designs customized products (like its no-health-disclosure family plan) through carrier filings. Slightly slows quick product tweaks, while shutting down shady off-label tweaks.",
+      ybDetail: "Yuanbao co-designs customized products (like its no-health-disclosure family plan) through carrier filings. Slightly slows quick product tweaks, while shutting down shady off-label tweaks.",
       players: ["Yuanbao (Low-Med)", "Waterdrop (Low-Med)", "Small Insurers (High)"]
     },
     {
@@ -255,7 +255,7 @@ window.YB_DATA = {
       impact: "pos", impactLabel: "Slight Positive",
       rule: "No Unlicensed Sellers or Multi-Layer Subcontracting",
       summary: "Bars handing insurance sales to unlicensed websites, individuals, or chains of middlemen reselling traffic layer by layer.",
-      ybDetail: "Author take: Clears out grey-market sub-brokers bidding on the same ads. Requires Yuanbao to keep its own media-buying contracts direct and single-tier.",
+      ybDetail: "Clears out grey-market sub-brokers bidding on the same ads. Requires Yuanbao to keep its own media-buying contracts direct and single-tier.",
       players: ["Yuanbao (Slight Pos)", "Sub-Brokers (Existential)", "Unlicensed Sites (Existential)"]
     },
     {
@@ -266,7 +266,7 @@ window.YB_DATA = {
       impact: "mix", impactLabel: "Neutral / Slight Neg",
       rule: "Stop Using 'Free' Insurance to Trap Paid Plans",
       summary: "Bans giving away short-term 'free insurance' (免费赠险) to grab payment permission and then auto-converting users into paid monthly policies without a fresh, clear pop-up confirmation.",
-      ybDetail: "Author take: Hits free-gift-heavy funnels hardest (including embedded wallet campaigns and some rivals). Affects Yuanbao only on starter-gift promos.",
+      ybDetail: "Hits free-gift-heavy funnels hardest (including embedded wallet campaigns and some rivals). Affects Yuanbao only on starter-gift promos.",
       players: ["AntSure/WeSure (High)", "Waterdrop (High)", "Yuanbao (Low)"]
     },
     {
@@ -277,7 +277,7 @@ window.YB_DATA = {
       impact: "pos", impactLabel: "Positive (Share Gain)",
       rule: "No Insurance Traps Inside Everyday QR Scans",
       summary: "Reported draft bans popping up insurance offers when people scan QR codes for shared bikes, parking fees, parcel lockers, or vending machines—unrelated moments with no real insurance intent. (EV charging piles were also cited in Nov 29, 2026 China News coverage.)",
-      ybDetail: "Author take: Clear relative win for Yuanbao, which buys online feed ads rather than relying on offline QR-code traps. Cuts off a cheap lead source used by aggressive rivals.",
+      ybDetail: "Clear relative win for Yuanbao, which buys online feed ads rather than relying on offline QR-code traps. Cuts off a cheap lead source used by aggressive rivals.",
       players: ["QR Pop-Up Brokers (Existential)", "Yuanbao (Positive)", "Waterdrop (Mixed)"]
     },
     {
@@ -288,7 +288,7 @@ window.YB_DATA = {
       impact: "pos", impactLabel: "Neutral / Slight Pos",
       rule: "Ban App-Launch & 'Quick App' Pop-Up Hijacking",
       summary: "Targets splash-screen ads that hijack normal app use, disguise ad labels, or trigger phone-level 'Quick App' (快应用) pop-ups that force users onto checkout pages.",
-      ybDetail: "Author take: Wipes out the lowest-quality pop-up ad networks. Yuanbao just needs to ensure its third-party ad partners exclude hijacked inventory.",
+      ybDetail: "Wipes out the lowest-quality pop-up ad networks. Yuanbao just needs to ensure its third-party ad partners exclude hijacked inventory.",
       players: ["Pop-Up Networks (Existential)", "Yuanbao (Neutral-Pos)", "Waterdrop (Mixed)"]
     },
 
@@ -298,7 +298,7 @@ window.YB_DATA = {
       impact: "neg", impactLabel: "Negative (Reputation)",
       rule: "Misleading Older Adults (e.g. Calling Insurance a Bank Deposit)",
       summary: "An internal NFRA memo reported by Chinese media flagged agents confusing seniors—for instance, pitching life insurance to a 67-year-old as 'high-interest, withdraw anytime' like a bank deposit while hiding surrender losses.",
-      ybDetail: "Author take: Mainly an offline/life-insurance deposit-comparison problem, though regulators watch any app flow that confuses older users. Expect stricter confirmation steps for seniors across the industry.",
+      ybDetail: "Mainly an offline/life-insurance deposit-comparison problem, though regulators watch any app flow that confuses older users. Expect stricter confirmation steps for seniors across the industry.",
       players: ["Offline Agents (High)", "All Online Brokers (Watch)"]
     },
     {
@@ -306,7 +306,7 @@ window.YB_DATA = {
       impact: "mix", impactLabel: "Neutral (Offline Only)",
       rule: "Hard-Selling at 'Thank-You' Events & Free-Gift Lectures",
       summary: "Flags offline sales events disguised as client-appreciation dinners, health/charity lectures, or tours offering free rice and cooking oil to pressure attendees into signing on the spot.",
-      ybDetail: "Author take: Strictly an offline agency tactic. Zero direct impact on Yuanbao's 100% digital business.",
+      ybDetail: "Strictly an offline agency tactic. Zero direct impact on Yuanbao's 100% digital business.",
       players: ["Offline Agencies (Med)", "Yuanbao (None)"]
     },
     {
@@ -314,7 +314,7 @@ window.YB_DATA = {
       impact: "mix", impactLabel: "Neutral (Baseline)",
       rule: "Hiding Exclusions or Overstating Big Headline Payouts",
       summary: "Flags ads that hype a giant headline payout while hiding strict limits—citing a '¥1 million accident policy' where ¥1M only applied to plane crashes and regular accidents paid just ¥100k.",
-      ybDetail: "Author take: Industry-wide rule: show waiting periods, limits, and exclusions clearly. Yuanbao's no-health-disclosure family plan reduces pre-existing-condition disputes, though claims costs must be watched with carriers.",
+      ybDetail: "Industry-wide rule: show waiting periods, limits, and exclusions clearly. Yuanbao's no-health-disclosure family plan reduces pre-existing-condition disputes, though claims costs must be watched with carriers.",
       players: ["All Insurers & Brokers (Baseline)"]
     },
     {
@@ -325,7 +325,7 @@ window.YB_DATA = {
       impact: "neg", impactLabel: "Negative (Med-High)",
       rule: "Teaser Low-Price Ads That Jump to Much Higher Monthly Bills",
       summary: "Flags 'a few RMB/month' or 'free' hooks—citing an ad for '¥1.6/month for ¥3M coverage' that jumped users to an upgrade costing ¥100+/month more.",
-      ybDetail: "Author take: Hits the whole short-term medical sector. Two 2026 press stories show why: Aug 2026 The Paper covered a Yuanbao user's Sept 2025 ¥0.6→¥99.1/mo complaint (refunded; 2026 flow upgraded to normal pricing + 10-second timers), and Dec 2026 media flagged Waterdrop subsidiary Haikebao (海客保) for ¥0.1→¥89.25/mo.",
+      ybDetail: "Hits the whole short-term medical sector. Two 2026 press stories show why: Aug 2026 The Paper covered a Yuanbao user's Sept 2025 ¥0.6→¥99.1/mo complaint (refunded; 2026 flow upgraded to normal pricing + 10-second timers), and Dec 2026 media flagged Waterdrop subsidiary Haikebao (海客保) for ¥0.1→¥89.25/mo.",
       players: ["Waterdrop / Haikebao (High)", "Yuanbao (Med-High)", "AntSure/ZhongAn (Med-High)"]
     },
     {
@@ -336,7 +336,7 @@ window.YB_DATA = {
       impact: "high", impactLabel: "High Friction",
       rule: "Pre-Checked Auto-Pay Hidden Inside Everyday Apps",
       summary: "The memo's biggest online focus: sneaking default-checked auto-renewals into shopping, tickets, phone top-ups, short videos, livestreams, and loans—like a ¥0.6 bike-share insurance pop-up users mistook for a ride fee.",
-      ybDetail: "Author take: Combined with WeChat Pay's pre-debit alerts, this raises early drop-offs on passive monthly policies across all short-term medical platforms.",
+      ybDetail: "Combined with WeChat Pay's pre-debit alerts, this raises early drop-offs on passive monthly policies across all short-term medical platforms.",
       players: ["AntSure/WeSure (High)", "Waterdrop (High)", "Yuanbao (Med-High)", "Huize (Low)"]
     },
     {
@@ -347,7 +347,7 @@ window.YB_DATA = {
       impact: "neg", impactLabel: "Negative (Medium)",
       rule: "'Black-Box' Ad Buying Where Insurers Can't See Where Ads Run",
       summary: "Flags hands-off programmatic ad buying where companies don't control which pop-up slot shows their ad—citing an algorithm that dropped an insurance signup page onto a parking-fee payment screen.",
-      ybDetail: "Author take: Relevant because feed/programmatic ads drive ~97% of Yuanbao's S&M spend. Yuanbao runs its own landing pages and compliance checks, so it can comply—just with extra audit overhead and slower ad testing.",
+      ybDetail: "Relevant because feed/programmatic ads drive ~97% of Yuanbao's S&M spend. Yuanbao runs its own landing pages and compliance checks, so it can comply—just with extra audit overhead and slower ad testing.",
       players: ["Yuanbao (Med)", "Waterdrop (Med-High)", "Small Brokers (High)"]
     },
     {
@@ -355,7 +355,7 @@ window.YB_DATA = {
       impact: "pos", impactLabel: "Slight Positive",
       rule: "Uncontrolled Official Accounts & Fake Bank-Promo Posts",
       summary: "Flags chaotic branch/staff social accounts—citing an intermediary employee who posted a fabricated 'Four Major Banks offer 5.01% interest on ¥500k' graphic to lure readers into buying offshore insurance.",
-      ybDetail: "Author take: Yuanbao runs centralized company channels rather than sprawling outside influencer networks, lowering this risk compared with fragmented brokers.",
+      ybDetail: "Yuanbao runs centralized company channels rather than sprawling outside influencer networks, lowering this risk compared with fragmented brokers.",
       players: ["Yuanbao (Slight Pos)", "MCN-Heavy Brokers (High)"]
     },
     {
@@ -366,7 +366,7 @@ window.YB_DATA = {
       impact: "pos", impactLabel: "Positive (Hits Waterdrop)",
       rule: "Pushing Policies to Donors on Medical Crowdfunding Sites",
       summary: "Flags serious-illness crowdfunding apps showing 'free insurance' or 'my ¥330k protection fund' pop-ups that trick donors/patients into recurring paid policies—even for already-sick relatives who can't claim.",
-      ybDetail: "Author take: Zero exposure for Yuanbao (no crowdfunding business). Hits rival Waterdrop's Shuidichou directly: China National Radio (Nov 29, 2026) reported donors Ms. Song (enrolled in 4 policies) and Ms. Zhang (¥10 donation → ¥180+ debit) plus Mr. Fang's EV-charger pop-up (3 policies).",
+      ybDetail: "Zero exposure for Yuanbao (no crowdfunding business). Hits rival Waterdrop's Shuidichou directly: China National Radio (Nov 29, 2026) reported donors Ms. Song (enrolled in 4 policies) and Ms. Zhang (¥10 donation → ¥180+ debit) plus Mr. Fang's EV-charger pop-up (3 policies).",
       players: ["Waterdrop / Shuidichou (Severe)", "Qingsong (Med-High)", "Yuanbao (Insulated)"]
     },
 

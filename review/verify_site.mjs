@@ -225,6 +225,9 @@ assert.ok(html.includes('data-term="etr"') && html.includes('data-term="eit"'), 
 // (4) Sina Black Cat Links Verified
 assert.ok(html.includes("couid=1851973114") && html.includes("couid=6210090912"), "index.html must link to verified Yuanbao and Waterdrop Insurance Mall Black Cat profiles");
 assert.ok(dossier.includes("couid=1851973114") && dossier.includes("couid=6210090912"), "dossier must link to verified Yuanbao and Waterdrop Insurance Mall Black Cat profiles");
+assert.ok(!html.includes("tousu.sina.com.cn/index/search/") && !dossier.includes("tousu.sina.com.cn/index/search/"), "Unverified Black Cat keyword searches must be removed; keep only direct verified profiles");
+assert.ok(YB.regulations.every(r => !r.ybDetail.startsWith("Author take:")), "Regulatory cards must not repeat 'Author take:' after the rendered author-assessment label");
+assert.ok(!dossier.includes("Author take:"), "Dossier must not repeat the redundant Author take prefix");
 // (5) ZhongAn Comparison Tab Complete
 assert.ok(YB.zaCompare && YB.zaCompare.periods.length === 3, "YB.zaCompare must exist in data.js");
 const zaTabIdx = html.indexOf('id="tab-za"');
