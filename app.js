@@ -1,7 +1,7 @@
 /* ==========================================================================
    YUANBAO (NASDAQ: YB) — Interactive Research App
    - Reading Progress Bar & Sticky Nav Highlight
-   - 52-Entry Regulatory Explorer (32 sep30 / 39 Arts. + 3 pc_official + 9 draft + 8 nov25)
+   - 52-card Regulatory Reading Index (1 online-marketing law; 4 official P&C documents; 2 press reports)
    - Competitor Earnings Tabs (Full WAI-ARIA Tab Pattern + Lazy ZhongAn Charts)
    - Interactive Plain-English Glossary Tooltips (Hover / Focus / Tap)
    - Live 2031 Cash-Flow Valuation Sandbox (Dynamically Synced Payoff Chart)
@@ -54,7 +54,8 @@ function initProgressAndNav() {
   onScroll();
 }
 
-/* 2. Regulatory Explorer (32 sep30 / 39 Arts. + 3 pc_official + 9 draft + 8 nov25 = 52 entries) */
+/* 2. Regulatory Reading Index: 52 cards = 32 cards for one law (39 articles)
+   + 3 cards covering four official NFRA P&C documents + 9 draft themes + 8 memo examples. */
 function initRegExplorer() {
   const listEl = document.getElementById("regList");
   const countEl = document.getElementById("regCount");
@@ -117,11 +118,11 @@ function initRegExplorer() {
     });
 
     if (countEl) {
-      countEl.textContent = `Showing ${items.length} of ${window.YB_DATA.regulations.length} entries (32 cards / 39 Sept 30, 2026 official articles + 3 official NFRA P&C rules + 17 press-reported non-public items)`;
+      countEl.textContent = `Showing ${items.length} of ${window.YB_DATA.regulations.length} cards — reading index only: one 39-article online-marketing law (32 cards); four official NFRA P&C documents (3 cards); 17 press-only cards (not law).`;
     }
 
     if (items.length === 0) {
-      listEl.innerHTML = `<div class="reg-item"><p class="reg-impact">No rules match your current filter. Try clearing the search box or switching to "All Rules".</p></div>`;
+      listEl.innerHTML = `<div class="reg-item"><p class="reg-impact">No cards match your current filter. Try clearing the search box or switching to "All Cards".</p></div>`;
       return;
     }
 

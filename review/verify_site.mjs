@@ -163,10 +163,14 @@ assert.ok(!html.includes("All 57 Clauses"), "'All 57 Clauses' must be replaced i
 assert.ok(html.includes("$96.45") && html.includes("+54.8%"), "v8 Base target and Wtd-CF IRR must appear in index.html");
 assert.ok(dossier.includes("$96.45") && dossier.includes("+54.8%") && !dossier.includes("Ten Don'ts #10"), "Dossier must be synced to v8 and cleaned of invented clause IDs");
 assert.ok(html.includes("金办发〔2026〕88号") && dossier.includes("金办发〔2026〕88号"), "Official P&C Decree 88号 must appear in both index.html and dossier");
-assert.ok(html.includes("Plain-English Guide: P&amp;C Expense Allocation Notice"), "index.html must explain 金办发〔2026〕88号 cleanly without AI-speak");
-assert.ok(dossier.includes("Plain-English Guide: P&C Expense Allocation Notice (`金办发〔2026〕88号`)"), "dossier must explain 金办发〔2026〕88号 cleanly");
+assert.ok(html.includes("Five Official Documents, Two Media Reports") && dossier.includes("Five Official Documents, Two Media Reports"), "The regulation section must lead with an exact, simple inventory");
+assert.ok(html.includes("What are the “52 entries”?") && dossier.includes("The “52 entries” are reading cards, not 52 laws"), "52 entries must be explained as reading cards, not 52 separate laws");
+assert.ok(html.includes("The official rulebook: five documents at a glance") && html.includes("Four P&amp;C insurer documents from the NFRA"), "The five-document count and the one-law/four-P&C split must be explicit");
+assert.ok(html.includes("four official NFRA P&amp;C documents") && !html.includes("3 official NFRA P&amp;C rules"), "The explorer must not imply three NFRA documents when there are four");
+assert.ok(html.includes("Official NFRA P&amp;C Rules (2025–26)") && !html.includes("Official P&amp;C Rules + Reported Draft"), "The impact matrix must keep official P&C rules separate from press reports");
+assert.ok(appCode.includes('switching to "All Cards"'), "Explorer empty-state copy must match the cards terminology");
 assert.ok(YB.regulations.some(r => r.id.includes("Expense Allocation Notice") && !r.summary.includes("not Article 88 or 88 rules")), "the 88号 card must drop the 'not Article 88 or 88 rules' AI-ism");
-assert.ok(html.includes('data-layer="pc_official"') && html.includes('data-layer="press"'), "Explorer must use 4 clean evidence-tier layer filter pills");
+assert.ok(html.includes('data-layer="pc_official"') && html.includes('data-layer="press"'), "Explorer must provide evidence-group filters");
 
 const readme = fs.readFileSync(path.join(ROOT, "README.md"), "utf8");
 const jsonMatch = html.match(/<!-- valuation-summary-json (\{.*?\}) -->/);
@@ -221,6 +225,7 @@ assert.equal((html.match(/class="industry-rebut"/g) || []).length, 6, "Six thesi
 assert.ok(!html.includes("assets/frost-") && !dossier.includes("assets/frost-"), "2024 Frost chart images must not remain in the rendered thesis");
 assert.ok(html.includes("No original chart images are republished") && html.includes("Tsinghua PBCSF &amp; Yuanbao, 2025 China Internet Insurance Consumer Insight Report"), "Industry charts must attribute the report and avoid republishing original chart images");
 assert.ok(html.includes("Already taking share in a crowded market") && !html.includes("Not a blank map") && !html.includes("uncontested white space"), "Industry competition heading must be direct and jargon-free");
+assert.ok(html.includes("Waterdrop was founded in 2016—three years before Yuanbao") && !html.includes("That is evidence it can win share"), "Competition paragraph must give Waterdrop's earlier founding and drop the editorial qualifier");
 assert.ok(html.includes("share of buyers naming the channel") && html.includes("not market share") && html.includes("multiple answers allowed"), "Channel chart must explain that overlapping multi-response percentages are not market share");
 assert.ok(!html.includes("2. Intermediaries win new online purchases"), "Channel chart headline must not imply exclusive market share");
 assert.ok(html.includes("What the 2025 report shows: six charts") && html.includes("RMB 702.8B in 2025E"), "Industry section must lead with the 2025 report's published figures");
@@ -296,4 +301,4 @@ console.log(`  Bull: $${bull.tvUsd.toFixed(2)} (+${(bull.irr * 100).toFixed(1)}%
 console.log(`  4-State: +${wtdCfIrr.toFixed(1)}% Wtd-CF IRR | ${expMoic.toFixed(2)}x Exp MOIC (+${annExpMoic.toFixed(1)}% 5Y ann) | +${avgScenIrr.toFixed(1)}% Avg Scen IRR`);
 console.log(`  2-State Sandbox Default: +${(base.expIrr * 100).toFixed(1)}% (${base.expMoic.toFixed(2)}x)`);
 console.log(`  Base 0.0x No-Re-Rating: $${baseZero.tvUsd.toFixed(2)} (+${(baseZero.irr * 100).toFixed(1)}% IRR)`);
-console.log(`  20,000 Monte-Carlo slider samples: 100% finite | 52 regulatory entries (32/3/9/8): 100% sourced | ${Object.keys(YB.glossary).length} glossary terms.`);
+console.log(`  20,000 Monte-Carlo slider samples: 100% finite | 52 regulatory reading cards (32/3/9/8): 100% sourced | ${Object.keys(YB.glossary).length} glossary terms.`);

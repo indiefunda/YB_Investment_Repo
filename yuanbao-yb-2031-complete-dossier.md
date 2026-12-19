@@ -125,7 +125,7 @@ The website renders these as original English-language code charts from the publ
 
 ### Already taking share in a crowded market
 
-The market is crowded. AntSure and WeSure sit inside the closed Alipay and WeChat ecosystems; Waterdrop is an older, listed independent distributor; and traditional carriers own their own agents and online channels. Yuanbao was founded in 2019. Yet Frost & Sullivan ranked it the **largest independent distributor and second-largest overall distributor** in China’s personal life & A&H market by 2023 first-year premiums. That is evidence it can win share—not proof that its position is permanent.
+The market is crowded. AntSure and WeSure sit inside the closed Alipay and WeChat ecosystems; Waterdrop was founded in 2016—three years before Yuanbao—and is already a listed independent distributor; and traditional carriers own their own agents and online channels. Yet Frost & Sullivan ranked Yuanbao the **largest independent distributor and second-largest overall distributor** in China’s personal life & A&H market by 2023 first-year premiums.
 
 ---
 
@@ -160,23 +160,26 @@ The market is crowded. AntSure and WeSure sit inside the closed Alipay and WeCha
 
 ---
 
-## Part 3: China's 2026 Regulatory Landscape (Plain-English 52-Entry Review)
+## Part 3: China's 2026 Regulatory Landscape — Five Official Documents, Two Media Reports
 
-### Evidence Hierarchy (Official Law vs. Press-Reported Non-Public Items)
-- **Layer 1 — Official Final Rule ([cac.gov.cn](https://www.cac.gov.cn/2026-04/24/c_1778769008779432.htm) / [gov.cn](https://www.gov.cn/zhengce/zhengceku/202604/content_7066927.htm)):** 8-Ministry Online Marketing Measures (39 official articles in 32 cards; signed Apr 21, 2026; published Apr 24, 2026; effective Sept 30, 2026). Issued by PBOC, MIIT, SAMR, NFRA, CSRC, CNIPA (IP), CAC (Internet), and SAFE (FX). Bans unlicensed marketers, KOLs, MCNs, and fake courses; requires transparent pricing (Art. 10), jump-page timers (Art. 5), and clear brand labels (Art. 24).
-- **Official NFRA P&C Rules (3 cards):** [Non-Auto Supervision Notice](https://www.nfra.gov.cn/cn/view/pages/ItemDetail.html?docId=1228568&itemId=861&generaltype=1) (`金发〔2025〕36号`, Oct 10, 2025), [Non-Auto Governance Action Plan](https://www.nfra.gov.cn/cn/view/pages/ItemDetail.html?docId=1268910&itemId=928) (`金办发〔2026〕68号`, Aug 21, 2026 — explicitly bars disguising extra commissions as ad or tech fees), [P&C Product Development Provisions](https://www.nfra.gov.cn/cn/view/pages/governmentDetail.html?docId=1274236&itemId=861&generaltype=1) (`金规〔2026〕9号`, dated Sept 30, 2026 / pub. Oct 9, 2026 / eff. Nov 1, 2026 — Art. 40 carves out short-term health & accident where separate rules apply), and [P&C Expense Allocation Notice](https://www.nfra.gov.cn/cn/view/pages/governmentDetail.html?docId=1279049&itemId=861&generaltype=1) (`金办发〔2026〕88号`, issued Nov 6, 2026 / pub. Nov 13, 2026).
-- **Press-Reported Non-Public Draft (9 cards — [21st Century / STCN, Sept 21, 2026](https://www.stcn.com/article/detail/4192922.html); [Securities Daily, Sept 24, 2026](https://jrj.wuhan.gov.cn/ztzl_57/xyrd/bxy/202609/t20260924_2853527.shtml)):** 9 reported themes from the non-public NFRA "Ten Don'ts" internet-insurance consultation draft (including the confirmed `不得开发免赔额过高、赔付比例过低的保险产品` rule).
-- **Press-Reported Internal Memo (8 cards — [CCTV / 21st Century, Dec 3, 2026](https://finance.cctv.com/2026/12/03/ARTIRF8Ms9PlVRAUzHfzQJWa261203.shtml); [National Business Daily, Nov 26, 2026](https://finance.eastmoney.com/a/202611263940963414.html); [China News / CNR, Nov 29, 2026](https://www.chinanews.com.cn/sh/2026/11-29/10739518.shtml)):** Non-public internal NFRA improper-sales memo (*《关于保险不当销售有关问题的通报》*) listing 8 patterns.
+**Start here:** Chinese insurance regulation is not one crackdown and it is not 52 separate rules. It is **one cross-industry online-marketing law plus four P&C documents from the insurance regulator**, laid over a policy push that encourages commercial health insurance.
 
-### Plain-English Guide: P&C Expense Allocation Notice (`金办发〔2026〕88号`)
+- **One cross-industry law:** the **8-Ministry Online Marketing Measures** (39 articles), effective September 30, 2026. Rules for online marketing of all financial products, not insurance alone.
+- **Four NFRA P&C documents:** the **Non-Auto Notice** (`金发〔2025〕36号`, 2025) is the baseline; the **Non-Auto Action Plan** (`金办发〔2026〕68号`, August 2026), **P&C Product Rules** (`金规〔2026〕9号`, dated September 30, published October 9, effective November 1, 2026), and **P&C Expense Notice** (`金办发〔2026〕88号`, issued November 6, published November 13, 2026) are the three 2026 additions. Management grouped those three with the online-marketing law as the “four 2026 pillars.”
+- **Two press-reported items are not public rules:** a September 2026 “Ten Don'ts” consultation draft (nine themes in this report) and a November 2026 internal improper-sales memo (eight examples). Treat them as risk signals, not enforceable law.
+- **The “52 entries” are reading cards, not 52 laws:** 32 cards unpack one 39-article law; 3 cards cover the four P&C documents (the fee card combines 36号 and 68号); 9 draft themes and 8 memo examples complete the count: 32 + 3 + 9 + 8 = 52.
 
-Issued November 6, 2026 (published November 13, 2026) by the NFRA General Office ([official text on nfra.gov.cn](https://www.nfra.gov.cn/cn/view/pages/governmentDetail.html?docId=1279049&itemId=861&generaltype=1)), the **Notice on Strengthening Expense Allocation Management for Property & Casualty Insurers** (`金办发〔2026〕88号`) requires P&C insurers to record and audit expenses by the exact product and sales channel that generated them inside their core finance and actuarial IT systems.
+| Document in this report | Chinese document | Status / date | What it does |
+|---|---|---|---|
+| [Online Marketing Measures](https://www.cac.gov.cn/2026-04/24/c_1778769008779432.htm) | 8-Ministry Announcement [2026] No. 9 | Signed Apr 21, 2026; effective Sept 30, 2026 | Cross-industry online-marketing law: licensing, honest ads, clear pricing, jump-page timers, platform duties. Not insurance-specific. |
+| [Non-Auto Notice](https://www.nfra.gov.cn/cn/view/pages/ItemDetail.html?docId=1228568&itemId=861&generaltype=1) | 金发〔2025〕36号 | Issued 2025; effective Nov 1, 2025 | The 2025 baseline for non-auto P&C fee discipline. Bars using advertising, technical-support or risk-prevention fees to disguise commissions. |
+| [Non-Auto Action Plan](https://www.nfra.gov.cn/cn/view/pages/ItemDetail.html?docId=1268910&itemId=928) | 金办发〔2026〕68号 | August 2026 | Comprehensive P&C governance plan. Repeats the disguised-commission ban and targets unreasonable platform fees. |
+| [P&C Product Rules](https://www.nfra.gov.cn/cn/view/pages/governmentDetail.html?docId=1274236&itemId=861&generaltype=1) | 金规〔2026〕9号 | Dated Sept 30; published Oct 9; effective Nov 1, 2026 | Product committee, standard clauses, benchmark loss ratios, fewer unnecessary add-ons, no side deals. Art. 40 defers to specialized rules for short-term health and accident. |
+| [P&C Expense Notice](https://www.nfra.gov.cn/cn/view/pages/governmentDetail.html?docId=1279049&itemId=861&generaltype=1) | 金办发〔2026〕88号 | Issued Nov 6; published Nov 13, 2026 | Insurers must allocate and audit expenses by exact product and channel inside finance and actuarial IT systems. It does not ban tech or ad fees; it stops cost-shifting under filed budgets. |
 
-The goal is strict *Bao Xing He Yi* (`报行合一`) enforcement—stopping insurers from shifting acquisition costs across products or channels to stay under filed expense caps. It sits alongside three earlier NFRA P&C rules: the **Non-Auto Supervision Notice** (`金发〔2025〕36号`, Oct 10, 2025) and **Non-Auto Governance Action Plan** (`金办发〔2026〕68号`, Aug 21, 2026), which bar disguising commissions as ad or tech fees, plus the **P&C Product Development Provisions** (`金规〔2026〕9号`, Sept 30, 2026; eff. Nov 1, 2026), which tighten product design and filings.
+**Why 88号 matters for Yuanbao:** It regulates P&C insurers, not brokers. Carrier-paid marketing and analytics were **57.4% of FY2025 revenue** and the top three carriers were **67%**, so tighter product-level expense budgets can reduce how much carriers can pay Yuanbao. The notice arrived after Q3 2026 closed; its first possible P&L effect is Q4 2026 and FY2026 reporting.
 
-**Why this matters for Yuanbao:** The rule regulates P&C insurers directly and affects Yuanbao indirectly through carrier budgets. Because carrier-paid marketing and analytics accounted for **57.4% of FY2025 revenue** (and the top three carriers were **67%**), tighter product-level expense budgets could pressure future System Services or Advertising take-rates. Because the notice was issued in November 2026—after Q3 2026 closed—its real impact will only begin showing up in Q4 2026 and 2027 results.
-
-### Complete 52-Entry Regulatory Database (Synced 1:1 With `data.js`: 32 `sep30` + 3 `pc_official` + 9 `draft` + 8 `nov25`)
+### Complete 52-Card Regulatory Database (Synced 1:1 With `data.js`: 32 `sep30` + 3 `pc_official` + 9 `draft` + 8 `nov25`)
 
 | Entry ID | Source Type & Link | Status | Author Impact Read | Summary & Author Assessment | Players Affected |
 | :--- | :--- | :--- | :--- | :--- | :--- |
