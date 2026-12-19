@@ -658,7 +658,11 @@ function initIndustryCharts() {
               label: ctx => {
                 const i = ctx.dataIndex;
                 const level = r.discoveryShift.usage2025Pct[i];
-                return `${ctx.parsed.x > 0 ? "+" : ""}${ctx.parsed.x}% YoY${level !== null ? ` · ${level}% used channel in 2025` : ""}`;
+                const novice = r.discoveryShift.noviceUsage2025Pct[i];
+                const parts = [`${ctx.parsed.x > 0 ? "+" : ""}${ctx.parsed.x}% YoY`];
+                if (level !== null) parts.push(`${level}% of all consumers named it in 2025`);
+                if (novice !== null) parts.push(`${novice}% of insurance novices`);
+                return parts.join(" · ");
               }
             }
           }

@@ -169,12 +169,18 @@ assert.ok(html.includes("$96.44") && html.includes("+53.7%"), "The Dec 18 close 
 assert.ok(dossier.includes("$96.44") && dossier.includes("+53.7%") && !dossier.includes("Ten Don'ts #10"), "Dossier must be synced to the Dec 18 close and cleaned of invented clause IDs");
 assert.ok(html.includes("金办发〔2026〕88号") && dossier.includes("金办发〔2026〕88号"), "Official P&C Decree 88号 must appear in both index.html and dossier");
 assert.ok(html.includes("Five Official Documents, Two Media Reports") && dossier.includes("Five Official Documents, Two Media Reports"), "The regulation section must lead with an exact, simple inventory");
+assert.ok(html.includes("Part 01 &bull; Meet the Company") && html.includes("Part 01B &bull; Chinese Insurance Industry"), "The industry chapter must not duplicate Part 01");
+assert.ok(html.includes('<a href="#industry">Industry</a>') && html.includes('<section class="chapter" id="industry">'), "The industry section must have a working navigation link");
 assert.ok(html.includes("What are the “52 entries”?") && dossier.includes("The “52 entries” are reading cards, not 52 separate rules"), "52 entries must be explained as reading cards, not 52 separate rules");
 assert.ok(htmlText.includes("The official rulebook: five documents at a glance") && htmlText.includes("Four P&amp;C insurer documents from the NFRA."), "The five-document count and the one-law/four-P&C split must be explicit");
 assert.ok(html.includes("four official NFRA P&amp;C documents") && !html.includes("3 official NFRA P&amp;C rules"), "The explorer must not imply three NFRA documents when there are four");
 assert.ok(html.includes("Official NFRA P&amp;C Rules (2025–26)") && !html.includes("Official P&amp;C Rules + Reported Draft"), "The impact matrix must keep official P&C rules separate from press reports");
 assert.ok(appCode.includes('switching to "All Cards"'), "Explorer empty-state copy must match the cards terminology");
 assert.ok(!html.includes("Official Final Law") && !dossier.includes("Official Final Law"), "Departmental notices must not be labelled as statutes");
+assert.ok(html.includes("mandatory reading time (Art. 5)") && html.includes("brands (Art. 24)"), "The online-marketing row must attribute timers to Art. 5 and brand separation to Art. 24");
+assert.ok(!html.includes("jump-page timers and platform responsibilities"), "The imprecise jump-page timer shorthand must be replaced");
+assert.ok(html.includes("Not named in the Nov memo. Earlier Zhejiang NFRA fine") && !html.includes("June 3, 2026 AntSure fine"), "The AntSure fine must not be presented as part of the Nov 2026 memo");
+assert.ok(html.includes("Issued Sept 30, 2025") && YB.glossary.rule36.text.includes("Issued September 30, 2025"), "The 36号 issue date must be exact in the table and glossary");
 assert.ok(YB.regulations.some(r => r.id.includes("Expense Allocation Notice") && !r.summary.includes("not Article 88 or 88 rules")), "the 88号 card must drop the 'not Article 88 or 88 rules' AI-ism");
 assert.ok(html.includes('data-layer="pc_official"') && html.includes('data-layer="press"'), "Explorer must provide evidence-group filters");
 
@@ -243,12 +249,16 @@ for (const id of industryCanvases) {
   assert.ok(html.includes(`id="${id}"`), `Industry canvas ${id} must exist`);
   assert.ok(appCode.includes(`"${id}"`), `app.js must initialize ${id}`);
 }
+assert.equal((html.match(/<canvas\b/g) || []).length, 15, "The current page must render all 15 charts");
 const industry = YB.industryReport;
 assert.ok(industry, "Industry report dataset must be present");
 assert.deepEqual([...industry.premiumSeries.premiumsRmbB], [269.6, 290.9, 377.9, 478.3, 494.9, 558.8, 702.8]);
 assert.deepEqual([...industry.premiumSeries.penetrationPct], [6.3, 6.4, 8.4, 10.2, 9.7, 9.8, 11.5]);
 assert.deepEqual([...industry.newChannels2025.intermediary], [62, 58, 55, 49]);
 assert.deepEqual([...industry.discoveryShift.yoyPct], [15, 5, 60, -29, -26, -31]);
+assert.deepEqual([...industry.discoveryShift.usage2025Pct], [39, 42, 16, 20, 37, 31]);
+assert.deepEqual([...industry.discoveryShift.noviceUsage2025Pct], [45, 47, 18, 21, 31, 19]);
+assert.ok(appCode.includes("noviceUsage2025Pct") && html.includes("Overall 2025 usage: 39%, 42%, 16%, 20%, 37% and 31%"), "All six Chart 3 hover values and their accessible summary must be populated");
 assert.deepEqual([...industry.aiDecision.pct], [1, 15, 53, 29, 2]);
 assert.deepEqual([...industry.aiPain.pct], [47, 47, 40, 28, 6]);
 assert.deepEqual([...industry.spending.pct], [45, 50, 5]);

@@ -122,8 +122,8 @@ window.YB_DATA = {
     discoveryShift: {
       labels: ["Short-video apps", "Social media", "AI models / apps", "Search engines", "Insurer sites / apps", "Agent promotion"],
       yoyPct: [15, 5, 60, -29, -26, -31],
-      usage2025Pct: [39, 42, 16, null, null, null],
-      noviceUsage2025Pct: [45, 47, 18, null, null, null]
+      usage2025Pct: [39, 42, 16, 20, 37, 31],
+      noviceUsage2025Pct: [45, 47, 18, 21, 31, 19]
     },
     aiDecision: {
       labels: ["Entirely chosen by AI", "Core decision basis", "One of several references", "Only to learn — no decision role", "Other"],
@@ -181,7 +181,7 @@ window.YB_DATA = {
     pc: { title: "P&C — Property & Casualty insurance", text: "Non-life insurance (财产保险) covering property, liability and related risks. In China, P&C insurers also write short-term health and accident cover. The NFRA's P&C documents regulate those insurers, not Yuanbao directly." },
     nonauto: { title: "Non-Auto — 非车险", text: "Property & casualty insurance other than motor insurance: health, accident, liability, property and other lines. The 2025 Non-Auto Notice and the 2026 Action Plan cover this broader group." },
     mkt2026: { title: "Online Marketing Measures — 《金融产品网络营销管理办法》", text: "The cross-industry rule for marketing financial products online. Issued by eight ministries as Announcement [2026] No. 9; signed April 21, 2026; effective September 30, 2026. It has 39 articles." },
-    rule36: { title: "金发〔2025〕36号 — Non-Auto Notice", text: "《国家金融监督管理总局关于加强非车险业务监管有关事项的通知》. Issued 2025; effective November 1, 2025. The baseline P&C fee-discipline notice. It bars using advertising, technical-support or risk-prevention fees to disguise commissions." },
+    rule36: { title: "金发〔2025〕36号 — Non-Auto Notice", text: "《国家金融监督管理总局关于加强非车险业务监管有关事项的通知》. Issued September 30, 2025; effective November 1, 2025. The baseline P&C fee-discipline notice. It bars using advertising, technical-support or risk-prevention fees to disguise commissions." },
     rule68: { title: "金办发〔2026〕68号 — Non-Auto Action Plan", text: "《非车险综合治理行动方案》. Dated August 19, published August 21, 2026. A comprehensive P&C governance plan. It repeats the ban on hiding commissions in advertising, technical-service or risk-prevention fees." },
     rule9: { title: "金规〔2026〕9号 — P&C Product Rules", text: "《财产保险公司保险产品开发管理规定》. Dated September 30, published October 9, effective November 1, 2026. Covers product committees, standard clauses, benchmark loss rates and add-ons. Article 40 defers to separate rules for short-term health and accident insurance." },
     rule88: { title: "金办发〔2026〕88号 — P&C Expense Notice", text: "《国家金融监督管理总局办公厅关于加强财产保险公司费用分摊管理工作的通知》. Issued November 6, published November 13, 2026. Requires insurers to allocate and audit expenses by product and channel inside finance and actuarial IT systems. It supports Bao Xing He Yi enforcement; it does not ban tech or advertising fees." },
