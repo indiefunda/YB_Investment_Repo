@@ -16,10 +16,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=20261219b" />
+<link rel="stylesheet" href="styles.css?v=20261219c" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" integrity="sha384-JUh163oCRItcbPme8pYnROHQMC6fNKTBWtRG3I3I0erJkzNgL7uxKlNwcrcFKeqF" crossorigin="anonymous" defer></script>
-<script src="data.js?v=20261219b" defer></script>
-<script src="app.js?v=20261219b" defer></script>
+<script src="data.js?v=20261219c" defer></script>
+<script src="app.js?v=20261219c" defer></script>
 </head>
 <body>
 
@@ -608,61 +608,129 @@ Yuanbao is a <strong>licensed insurance distributor</strong>, not an underwriter
 </div>
 
 <div class="wide-wrap">
-<div class="callout" style="margin-top:0;">
-<div class="callout-title">The shift is already visible: 2025 checkpoints</div>
-<ul style="margin:0.35rem 0 0 1.1rem; padding:0; color:var(--ink-secondary); font-size:0.9rem; line-height:1.62;">
-<li><strong>RMB 700B+</strong> of internet-insurance premiums, up more than <strong>25% YoY</strong>—versus <strong>+7.4%</strong> for China’s insurance industry. Internet-insurance penetration reached about <strong>11.5%</strong>.</li>
-<li>Traditional insurers’ own online channel became the leading purchase entry for the first time, overtaking their offline channel. Among surveyed consumers, <strong>45% raised annual family insurance spending</strong> and only 5% cut it.</li>
-<li><strong>More than 40%</strong> of consumers used AI tools to compare insurance products; <strong>16%</strong> used AI models to learn about insurance.</li>
-<li>Nearly <strong>30%</strong> of online pet-insurance consumers came from offline channels—an early adjacent-category signal, still a small part of the market.</li>
-</ul>
-<p style="font-size:0.73rem; color:var(--ink-muted); line-height:1.55; margin-top:0.6rem;">Source: <a href="https://www.pbcsf.tsinghua.edu.cn/__local/1/EE/DF/E88FA9B45FF2AE9AD34CF599B8C_EC1EE233_D6DAC8.pdf" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue);">Tsinghua PBCSF &amp; Yuanbao, 2025 China Internet Insurance Consumer Insight Report</a> (May 2026; survey n=4,054). Estimates and survey results, not audited company disclosures. The report is co-authored with Yuanbao.</p>
-</div>
-
 <div class="callout good" style="margin-top:0;">
 <div class="callout-title">The long-term thesis in one sentence</div>
 <p><strong>China has to buy more protection; more of it is being bought online; and the distributor layer Yuanbao sits in is growing faster than the overall market.</strong> If Yuanbao keeps taking share inside that layer, the macro tailwinds become revenue growth—without Yuanbao taking underwriting risk.</p>
 <p><strong>Policy is aligned:</strong> the NHSA’s August 2026 15th Five-Year Plan promotes commercial medical insurance as a supplement to basic cover, plus data sharing and direct claims settlement. That is a tailwind—not a subsidy or a guarantee.</p>
 </div>
 
-<h3 class="subhead" style="margin-top:1.5rem;">The medium-term runway: what the 2024 Frost &amp; Sullivan forecast projected</h3>
-<div class="two-col">
-<figure class="chart-card industry-figure">
-<a href="assets/frost-insurance-penetration.png" target="_blank" rel="noopener" aria-label="Open full-size insurance penetration chart">
-<img src="assets/frost-insurance-penetration.png" alt="Frost and Sullivan: insurance penetration as a share of GDP in 2022 and 2027E — US 11.6% to 12.9%, UK 10.5% to 11.5%, Japan 8.2% to 9.3%, China 3.9% to 5.0%" width="986" height="412" loading="lazy" />
-</a>
-<figcaption><strong>The gap is the runway.</strong> China’s insurance penetration was just 3.9% of GDP in 2022. The 2027 forecast is only 5.0%, versus 12.9% in the U.S., 11.5% in the U.K. and 9.3% in Japan. <span>Frost &amp; Sullivan; 2027E forecast.</span></figcaption>
+<h3 class="subhead" style="margin-top:1.5rem;">What the 2025 report shows: six charts</h3>
+<div class="industry-chart-grid">
+
+<figure class="chart-card industry-exhibit wide">
+<div class="chart-header">
+<h4>1. China’s internet-insurance market is re-accelerating</h4>
+<span>2019–2025E &bull; RMB bn and % of total premiums</span>
+</div>
+<div class="industry-plot tall"><canvas id="industryPremiumsChart" role="img" aria-label="Bar and line chart of China internet insurance premiums from RMB 269.6 billion in 2019 to 702.8 billion in 2025E, with penetration rising from 6.3% to 11.5%"></canvas></div>
+<figcaption class="industry-caption">
+<strong>Premiums scaled 2.6×</strong> from RMB 269.6B in 2019 to RMB 702.8B in 2025E—a 17.3% six-year CAGR—with growth re-accelerating to 25.8% in 2025E, versus 7.4% for the total insurance industry. Online penetration is still only 11.5%.
+<span class="industry-rebut"><strong>What it challenges:</strong> “Online insurance is saturated.”</span>
+<span class="industry-source">Source: report p.43 (PDF p.52); industry-association and industry-exchange data. 2025E is the report’s estimate.</span>
+</figcaption>
 </figure>
 
-<figure class="chart-card industry-figure">
-<a href="assets/frost-personal-life-ah-gwp.png" target="_blank" rel="noopener" aria-label="Open full-size personal life and accident and health gross written premium chart">
-<img src="assets/frost-personal-life-ah-gwp.png" alt="Frost and Sullivan: China personal life and accident and health GWP rising from RMB 3.8 trillion in 2023 to an estimated RMB 5.6 trillion in 2028; health insurance GWP rising from RMB 0.9 trillion to RMB 1.4 trillion" width="1333" height="556" loading="lazy" />
-</a>
-<figcaption><strong>The pool is still growing.</strong> China’s personal life &amp; A&amp;H GWP: RMB 3.8T in 2023 → RMB 5.6T in 2028E (8.3% CAGR). Health insurance: RMB 0.9T → RMB 1.4T (9.9% CAGR). <span>Frost &amp; Sullivan; 2028E forecast.</span></figcaption>
+<figure class="chart-card industry-exhibit">
+<div class="chart-header">
+<h4>2. Intermediaries win new online purchases</h4>
+<span>2025 &bull; new online policies, excluding renewals</span>
+</div>
+<div class="industry-plot"><canvas id="industryNewChannelChart" role="img" aria-label="Grouped bar chart: internet insurance intermediaries lead new online purchases in commercial medical, critical illness, accident and savings or life insurance"></canvas></div>
+<figcaption class="industry-caption">
+Internet intermediaries rank <strong>#1 in every protection line shown</strong>: commercial medical 62%, critical illness 58%, accident 55%, savings/life 49%. Traditional insurers still lead their own legacy renewals, which this chart excludes.
+<span class="industry-rebut"><strong>What it challenges:</strong> “Insurers are cutting out brokers.”</span>
+<span class="industry-source">Source: report p.18 (PDF p.22); related pp.28, 30. Shares among surveyed online buyers; responses sum above 100%.</span>
+</figcaption>
 </figure>
 
-<figure class="chart-card industry-figure">
-<a href="assets/frost-online-offline-gwp.png" target="_blank" rel="noopener" aria-label="Open full-size online versus offline insurance gross written premium chart">
-<img src="assets/frost-online-offline-gwp.png" alt="Frost and Sullivan: online share of China personal life and accident and health insurance GWP rising from 6.0% in 2019 to 14.6% in 2023 and an estimated 35.9% in 2028; online GWP reaching RMB 2.0 trillion by 2028" width="1392" height="572" loading="lazy" />
-</a>
-<figcaption><strong>The channel is moving online.</strong> Online distribution share: 6.0% in 2019 → 14.6% in 2023 → 35.9% in 2028E. Online GWP grows from RMB 0.2T to RMB 2.0T over the period—a forecast 29.7% CAGR to 2028, versus 2.3% offline. <span>Frost &amp; Sullivan; 2028E forecast.</span></figcaption>
+<figure class="chart-card industry-exhibit">
+<div class="chart-header">
+<h4>3. Discovery is shifting into feeds—and AI</h4>
+<span>Change in share naming each information source &bull; 2024→2025</span>
+</div>
+<div class="industry-plot tall"><canvas id="industryDiscoveryChart" role="img" aria-label="Horizontal bar chart of year-over-year change in insurance information sources: short-video apps plus 15%, social media plus 5%, AI models plus 60%, search engines minus 29%, insurer sites minus 26%, agent promotion minus 31%"></canvas></div>
+<figcaption class="industry-caption">
+AI models/apps: <strong>10% → 16%</strong> (+60% YoY). Short-video apps 39% (+15%), social media 42% (+5%). Insurer sites/apps −26%, agent promotion −31% and search engines −29%. Insurance novices lean even more on social (47%), short-video (45%) and AI (18%).
+<span class="industry-rebut"><strong>What it challenges:</strong> “Carriers’ own apps or search will replace paid social acquisition.”</span>
+<span class="industry-source">Source: report p.9 (PDF p.12).</span>
+</figcaption>
 </figure>
 
-<figure class="chart-card industry-figure">
-<a href="assets/frost-distributor-gwp.png" target="_blank" rel="noopener" aria-label="Open full-size distributor gross written premium chart">
-<img src="assets/frost-distributor-gwp.png" alt="Frost and Sullivan: GWP distributed through insurance distributors rising from RMB 73 billion in 2019 to RMB 237 billion in 2023 and an estimated RMB 1.083 trillion in 2028; distributor share of GWP rising from 2.4% in 2019 to 6.3% in 2023 and 19.3% in 2028" width="1325" height="565" loading="lazy" />
-</a>
-<figcaption><strong>This is Yuanbao’s layer.</strong> GWP distributed through insurance distributors: RMB 237B in 2023 → RMB 1.083T in 2028E (35.5% CAGR). Distributors’ share of GWP: 6.3% → 19.3%, versus 52.1% in the U.S. and 78.5% in the U.K. in 2022. <span>Frost &amp; Sullivan; 2028E forecast.</span></figcaption>
+<figure class="chart-card industry-exhibit wide">
+<div class="chart-header">
+<h4>4. AI helps discovery; it is not yet the transaction</h4>
+<span>How AI recommendations affect decisions, and what still goes wrong</span>
+</div>
+<div class="industry-chart-pair">
+<div>
+<h5 class="industry-mini-title">Role of AI recommendation in the purchase decision</h5>
+<div class="industry-plot tall"><canvas id="industryAiDecisionChart" role="img" aria-label="Bar chart: 1% entirely choose by AI, 15% say AI is the core decision basis, 53% treat it as one of several references, 29% use it only to learn, 2% other"></canvas></div>
+</div>
+<div>
+<h5 class="industry-mini-title">Problems consumers report with generic AI tools</h5>
+<div class="industry-plot tall"><canvas id="industryAiPainChart" role="img" aria-label="Bar chart: accuracy hard to verify 47%, too generic 47%, bias concern 40%, outdated products 28%, no problem 6%"></canvas></div>
+</div>
+</div>
+<figcaption class="industry-caption">
+Only <strong>1%</strong> choose the final product entirely on AI; 15% treat it as the core decision basis, 53% as one of several references, and 29% use it only to get familiar. Top complaints: accuracy hard to verify (47%), too generic (47%), bias concern (40%), outdated products (28%); only 6% report no problem.
+<span class="industry-rebut"><strong>What it challenges:</strong> “Generic LLMs will disintermediate Yuanbao.” AI is a research and discovery layer; consumers still need trusted, personalised and licensed help at the transaction.</span>
+<span class="industry-source">Source: report pp.12, 34–35 (PDF pp.15, 40–41). The decision question is single-choice.</span>
+</figcaption>
 </figure>
+
+<figure class="chart-card industry-exhibit wide">
+<div class="chart-header">
+<h4>5. Insurance spending is rising, not shrinking</h4>
+<span>Surveyed households &bull; annual family insurance spend, 2025</span>
+</div>
+<div class="industry-chart-pair">
+<div>
+<h5 class="industry-mini-title">Change in annual family insurance spend vs. 2024</h5>
+<div class="industry-plot tall"><canvas id="industrySpendChart" role="img" aria-label="Doughnut chart: 45% of surveyed households increased annual family insurance spending, 50% left it unchanged, 5% reduced it"></canvas></div>
+</div>
+<div>
+<h5 class="industry-mini-title">Share spending at least RMB 5,000 a year</h5>
+<div class="industry-plot tall"><canvas id="industryHighSpendChart" role="img" aria-label="Bar chart: 52% of online-only households and 70% of hybrid online and offline buyers spend at least RMB 5,000 a year on insurance"></canvas></div>
+</div>
+</div>
+<figcaption class="industry-caption">
+<strong>45%</strong> increased annual family insurance spending, <strong>50%</strong> kept it flat, and only <strong>5%</strong> cut it. Some 52% of online-only households and 70% of hybrid online/offline buyers already spend at least RMB 5,000 a year.
+<span class="industry-rebut"><strong>What it challenges:</strong> “Weak macro or deflation is crushing household insurance demand.”</span>
+<span class="industry-source">Source: report p.7 (PDF p.10). Surveyed households.</span>
+</figcaption>
+</figure>
+
+<figure class="chart-card industry-exhibit wide">
+<div class="chart-header">
+<h4>6. Claims trust is high; buyers value protection over price</h4>
+<span>Online claims satisfaction &bull; purchase criteria, 2025</span>
+</div>
+<div class="industry-chart-pair">
+<div>
+<h5 class="industry-mini-title">Online claims satisfaction, 2020–2025</h5>
+<div class="industry-plot tall"><canvas id="industryClaimsChart" role="img" aria-label="Line chart: online claims satisfaction rose from 90% in 2020 or earlier to 96% in 2025, after peaking at 97% in 2024"></canvas></div>
+</div>
+<div>
+<h5 class="industry-mini-title">Purchase criteria — share naming each factor (multi-select)</h5>
+<div class="industry-plot tall"><canvas id="industryDriversChart" role="img" aria-label="Grouped bar chart: coverage scope, sum insured and claims rank above price in commercial medical, critical illness and accident insurance"></canvas></div>
+</div>
+</div>
+<figcaption class="industry-caption">
+Online claims satisfaction held at <strong>96% in 2025</strong>, up from 90% in 2020 and earlier. Coverage (56–58%) and sum insured (55–57%) rank ahead of price (45–48%); medical deductible (52%) and claims (49–51%) also outweigh price. Price still matters—but it is not the only buying criterion.
+<span class="industry-rebut"><strong>What it challenges:</strong> “The ban on cheap teaser hooks breaks demand.” Value-focused buyers fit Yuanbao’s coverage and claims-assistance pivot; this does not make the regulation costless.</span>
+<span class="industry-source">Source: report p.15 (PDF p.18) for claims satisfaction; p.41 (PDF p.49) for purchase criteria.</span>
+</figcaption>
+</figure>
+
 </div>
 
-<div class="prose-wrap" style="padding:0; max-width:none; margin-top:1rem;">
+<div class="prose-wrap prose" style="margin-top:1.3rem;">
 <h3 class="subhead">Not a blank map: Yuanbao has already taken share</h3>
 <p>
 This is not an uncontested white space. AntSure and WeSure sit inside the closed Alipay and WeChat ecosystems; Waterdrop is an older, listed independent distributor; and traditional carriers own their own agents and online channels. Yuanbao was founded in 2019. Yet Frost &amp; Sullivan ranked it the <strong>largest independent distributor and second-largest overall distributor</strong> in China’s personal life &amp; A&amp;H market by 2023 first-year premiums. That is evidence it can win share in a crowded market—not proof that its position is permanent.
 </p>
 <p style="font-size:0.78rem; color:var(--ink-muted); line-height:1.6;">
-<strong>Sources and labels:</strong> The four charts are Frost &amp; Sullivan exhibits reproduced in Yuanbao’s 2025 IPO prospectus (Form 424B4). The underlying report is dated May 10, 2024; historical bars run through 2023 and figures marked “E” are forecasts made then—not company guidance. The 2025 consumer figures above come from the later Tsinghua/Yuanbao report (co-authored with Yuanbao; pages 5, 7, 9, 11, 31 and 43). Neither source is audited company disclosure. The industry figures cover total premium dollars; Yuanbao earns only a fee layer over them.
+<strong>Source, attribution and limitations:</strong> All six exhibits are English-language recreations generated from figures published in the <a href="https://www.pbcsf.tsinghua.edu.cn/__local/1/EE/DF/E88FA9B45FF2AE9AD34CF599B8C_EC1EE233_D6DAC8.pdf" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue);">Tsinghua PBCSF &amp; Yuanbao, 2025 China Internet Insurance Consumer Insight Report</a> (May 2026; survey n=4,054; full report PDF). No original chart images are republished. The report is co-authored with Yuanbao; results are survey responses or industry-exchange estimates, not audited company financials. Page references use printed report page first, then PDF page.
 </p>
 </div>
 </div>

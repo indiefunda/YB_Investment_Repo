@@ -112,38 +112,20 @@ Yuanbao is a **licensed insurance distributor**, not an underwriter. It earns di
 
 **Policy is aligned:** the NHSA’s August 2026 15th Five-Year Plan promotes commercial medical insurance as a supplement to basic cover, plus data sharing and direct claims settlement. That is a tailwind—not a subsidy or a guarantee.
 
-### The shift is already visible: 2025 checkpoints
+### What the 2025 report shows: six charts
 
-- **RMB 700B+** of internet-insurance premiums, up more than **25% YoY**—versus **+7.4%** for China’s insurance industry. Internet-insurance penetration reached about **11.5%**.
-- Traditional insurers’ own online channel became the leading purchase entry for the first time, overtaking their offline channel. Among surveyed consumers, **45% raised annual family insurance spending** and only 5% cut it.
-- **More than 40%** of consumers used AI tools to compare insurance products; **16%** used AI models to learn about insurance.
-- Nearly **30%** of online pet-insurance consumers came from offline channels—an early adjacent-category signal, still a small part of the market.
+The website renders these as original English-language code charts from the published figures of the [Tsinghua PBCSF & Yuanbao, 2025 China Internet Insurance Consumer Insight Report](https://www.pbcsf.tsinghua.edu.cn/__local/1/EE/DF/E88FA9B45FF2AE9AD34CF599B8C_EC1EE233_D6DAC8.pdf) (May 2026; survey n=4,054; full 60-page PDF). No original chart images are republished. The report is co-authored with Yuanbao; results are survey responses or industry-exchange estimates, not audited company financials.
 
-*Source: [Tsinghua PBCSF & Yuanbao, 2025 China Internet Insurance Consumer Insight Report](https://www.pbcsf.tsinghua.edu.cn/__local/1/EE/DF/E88FA9B45FF2AE9AD34CF599B8C_EC1EE233_D6DAC8.pdf) (May 2026; survey n=4,054). These are estimates and survey results, not audited company disclosures; the report is co-authored with Yuanbao.*
-
-### The medium-term runway: what the 2024 Frost & Sullivan forecast projected
-
-![Frost & Sullivan — insurance penetration in selected countries](assets/frost-insurance-penetration.png)
-
-**The gap is the runway.** China’s insurance penetration was 3.9% of GDP in 2022; the 2027 forecast is only 5.0%, versus 12.9% in the U.S., 11.5% in the U.K. and 9.3% in Japan.
-
-![Frost & Sullivan — China personal life and A&H insurance GWP by line](assets/frost-personal-life-ah-gwp.png)
-
-**The pool is still growing.** China’s personal life & A&H GWP: RMB 3.8T in 2023 → RMB 5.6T in 2028E (8.3% CAGR). Health insurance: RMB 0.9T → RMB 1.4T (9.9% CAGR).
-
-![Frost & Sullivan — online versus offline distribution](assets/frost-online-offline-gwp.png)
-
-**The channel is moving online.** Online distribution share: 6.0% in 2019 → 14.6% in 2023 → 35.9% in 2028E. Online GWP grows from RMB 0.2T to RMB 2.0T over the period—a forecast 29.7% CAGR to 2028, versus 2.3% offline.
-
-![Frost & Sullivan — GWP distributed through distributors](assets/frost-distributor-gwp.png)
-
-**This is Yuanbao’s layer.** GWP distributed through insurance distributors: RMB 237B in 2023 → RMB 1.083T in 2028E (35.5% CAGR). Distributors’ share of GWP: 6.3% → 19.3%, versus 52.1% in the U.S. and 78.5% in the U.K. in 2022.
+1. **China’s internet-insurance market is re-accelerating.** Internet premiums: RMB 269.6B in 2019 → RMB 702.8B in 2025E (17.3% six-year CAGR), with growth re-accelerating to 25.8% in 2025E versus 7.4% for the total insurance industry. Penetration is still only 11.5%. *Report p.43 (PDF p.52); 2025E is the report’s estimate; industry-association and industry-exchange data.*
+2. **Intermediaries win new online purchases.** Excluding renewals, internet intermediaries are the #1 channel for commercial medical (62% vs. 49% insurer-online / 47% internet insurers), critical illness (58% vs. 46% / 36%), accident (55% vs. 47% / 35%) and savings/life (49% vs. 46% / 39%). *Report p.18 (PDF p.22); related pp.28, 30. Shares among surveyed online buyers; responses sum above 100%.*
+3. **Discovery is shifting into feeds—and AI.** AI models/apps rose from 10% to 16% usage (+60% YoY); short-video apps 39% (+15%), social media 42% (+5%). Insurer sites/apps −26%, agent promotion −31%, search engines −29%. Among insurance novices, usage is 47% social, 45% short-video and 18% AI. *Report p.9 (PDF p.12).*
+4. **AI helps discovery; it is not yet the transaction.** Only 1% choose the final product entirely on AI; 15% use AI as the core decision basis, 53% as one of several references, and 29% only to get familiar (2% other). Top complaints: accuracy hard to verify 47%, too generic 47%, bias concern 40%, outdated products 28%; only 6% report no problem. *Report pp.12, 34–35 (PDF pp.15, 40–41).*
+5. **Insurance spending is rising, not shrinking.** 45% of surveyed households increased annual family insurance spending, 50% kept it flat, and only 5% cut it. 52% of online-only households and 70% of hybrid buyers already spend at least RMB 5,000 a year. *Report p.7 (PDF p.10).*
+6. **Claims trust is high; buyers value protection over price.** Online claims satisfaction held at 96% in 2025, up from 90% in 2020 and earlier. Coverage (56–58%) and sum insured (55–57%) rank ahead of price (45–48%); medical deductible (52%) and claims (49–51%) also outweigh price. Price still matters—but it is not the only buying criterion. *Report p.15 (PDF p.18) and p.41 (PDF p.49).*
 
 ### Not a blank map: Yuanbao has already taken share
 
 This is not an uncontested white space. AntSure and WeSure sit inside the closed Alipay and WeChat ecosystems; Waterdrop is an older, listed independent distributor; and traditional carriers own their own agents and online channels. Yuanbao was founded in 2019. Yet Frost & Sullivan ranked it the **largest independent distributor and second-largest overall distributor** in China’s personal life & A&H market by 2023 first-year premiums. That is evidence it can win share in a crowded market—not proof that its position is permanent.
-
-**Sources and labels:** The four charts are Frost & Sullivan exhibits reproduced in Yuanbao’s 2025 IPO prospectus (Form 424B4). The underlying report is dated May 10, 2024; historical bars run through 2023 and figures marked “E” are forecasts made then—not company guidance. The 2025 consumer figures above come from the later Tsinghua/Yuanbao report (co-authored with Yuanbao; pages 5, 7, 9, 11, 31 and 43). Neither source is audited company disclosure. The industry figures cover total premium dollars; Yuanbao earns only a fee layer over them.
 
 ---
 

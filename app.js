@@ -21,6 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initRegExplorer();
   initTabs();
   initCharts();
+  initIndustryCharts();
   initValuationSandbox();
   initGlossaryTooltips();
 });
@@ -530,6 +531,317 @@ function initCharts() {
         }
       }
     }));
+  }
+}
+
+/* 4a. Industry charts — English recreations from the 2025 China Internet Insurance
+   Consumer Insight Report (Tsinghua PBCSF × Yuanbao, May 2026; n=4,054). */
+function initIndustryCharts() {
+  if (typeof Chart === "undefined" || !window.YB_DATA || !window.YB_DATA.industryReport) return;
+  const r = window.YB_DATA.industryReport;
+  const legendBottom = { position: "bottom", labels: { boxWidth: 11, padding: 10, font: { size: 10.5 } } };
+  const pctTick = v => `${v}%`;
+
+  const premiums = document.getElementById("industryPremiumsChart");
+  if (premiums) {
+    new Chart(premiums, {
+      type: "bar",
+      data: {
+        labels: r.premiumSeries.years,
+        datasets: [
+          {
+            type: "bar",
+            label: "Internet premiums (RMB bn)",
+            data: r.premiumSeries.premiumsRmbB,
+            backgroundColor: "#2563EB",
+            borderRadius: 5,
+            yAxisID: "y",
+            order: 2
+          },
+          {
+            type: "line",
+            label: "Penetration (% of total premiums)",
+            data: r.premiumSeries.penetrationPct,
+            borderColor: "#047857",
+            backgroundColor: "#047857",
+            borderWidth: 2.5,
+            pointRadius: 3.5,
+            tension: 0.2,
+            yAxisID: "y1",
+            order: 1
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: "index", intersect: false },
+        plugins: {
+          legend: legendBottom,
+          tooltip: {
+            callbacks: {
+              label: ctx => ctx.dataset.yAxisID === "y1"
+                ? `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(1)}%`
+                : `${ctx.dataset.label}: RMB ${ctx.parsed.y.toFixed(1)}bn`
+            }
+          }
+        },
+        scales: {
+          x: { grid: { display: false } },
+          y: {
+            beginAtZero: true,
+            grid: { color: "#E2E8F0" },
+            ticks: { callback: v => `RMB ${v}B` }
+          },
+          y1: {
+            position: "right",
+            beginAtZero: true,
+            max: 15,
+            grid: { drawOnChartArea: false },
+            ticks: { callback: pctTick }
+          }
+        }
+      }
+    });
+  }
+
+  const channels = document.getElementById("industryNewChannelChart");
+  if (channels) {
+    new Chart(channels, {
+      type: "bar",
+      data: {
+        labels: r.newChannels2025.labels,
+        datasets: [
+          { label: "Internet insurance intermediary", data: r.newChannels2025.intermediary, backgroundColor: "#1D4ED8", borderRadius: 4 },
+          { label: "Traditional insurer — online", data: r.newChannels2025.insurerOnline, backgroundColor: "#94A3B8", borderRadius: 4 },
+          { label: "Internet-only insurer", data: r.newChannels2025.internetInsurer, backgroundColor: "#93C5FD", borderRadius: 4 }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: legendBottom,
+          tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y}%` } }
+        },
+        scales: {
+          x: { grid: { display: false } },
+          y: { beginAtZero: true, max: 75, grid: { color: "#E2E8F0" }, ticks: { callback: pctTick } }
+        }
+      }
+    });
+  }
+
+  const discovery = document.getElementById("industryDiscoveryChart");
+  if (discovery) {
+    new Chart(discovery, {
+      type: "bar",
+      data: {
+        labels: r.discoveryShift.labels,
+        datasets: [{
+          label: "Change in share of consumers naming channel",
+          data: r.discoveryShift.yoyPct,
+          backgroundColor: r.discoveryShift.yoyPct.map(v => v >= 0 ? "#047857" : "#DC2626"),
+          borderRadius: 4
+        }]
+      },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: { padding: { left: 20, right: 4 } },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: ctx => {
+                const i = ctx.dataIndex;
+                const level = r.discoveryShift.usage2025Pct[i];
+                return `${ctx.parsed.x > 0 ? "+" : ""}${ctx.parsed.x}% YoY${level !== null ? ` · ${level}% used channel in 2025` : ""}`;
+              }
+            }
+          }
+        },
+        scales: {
+          x: { min: -40, max: 70, grid: { color: "#E2E8F0" }, ticks: { callback: v => `${v > 0 ? "+" : ""}${v}%` } },
+          y: { grid: { display: false }, ticks: { font: { size: 10.5 }, padding: 5 } }
+        }
+      }
+    });
+  }
+
+  const aiDecision = document.getElementById("industryAiDecisionChart");
+  if (aiDecision) {
+    new Chart(aiDecision, {
+      type: "bar",
+      data: {
+        labels: r.aiDecision.labels,
+        datasets: [{
+          label: "Share of consumers",
+          data: r.aiDecision.pct,
+          backgroundColor: ["#047857", "#2563EB", "#93C5FD", "#CBD5E1", "#E2E8F0"],
+          borderRadius: 4
+        }]
+      },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: { padding: { left: 20, right: 4 } },
+        plugins: {
+          legend: { display: false },
+          tooltip: { callbacks: { label: ctx => `${ctx.parsed.x}% of respondents` } }
+        },
+        scales: {
+          x: { beginAtZero: true, max: 60, grid: { color: "#E2E8F0" }, ticks: { callback: pctTick } },
+          y: { grid: { display: false }, ticks: { font: { size: 10.5 }, padding: 5 } }
+        }
+      }
+    });
+  }
+
+const aiPain = document.getElementById("industryAiPainChart");
+  if (aiPain) {
+    new Chart(aiPain, {
+      type: "bar",
+      data: {
+        labels: r.aiPain.labels,
+        datasets: [{
+          label: "Share of consumers",
+          data: r.aiPain.pct,
+          backgroundColor: r.aiPain.pct.map((_, i) => i === r.aiPain.pct.length - 1 ? "#047857" : "#F59E0B"),
+          borderRadius: 4
+        }]
+      },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: { padding: { left: 20, right: 4 } },
+        plugins: {
+          legend: { display: false },
+          tooltip: { callbacks: { label: ctx => `${ctx.parsed.x}% of AI users` } }
+        },
+        scales: {
+          x: { beginAtZero: true, max: 60, grid: { color: "#E2E8F0" }, ticks: { callback: pctTick } },
+          y: { grid: { display: false }, ticks: { font: { size: 10.5 }, padding: 5 } }
+        }
+      }
+    });
+  }
+
+  const spending = document.getElementById("industrySpendChart");
+  if (spending) {
+    new Chart(spending, {
+      type: "doughnut",
+      data: {
+        labels: r.spending.labels,
+        datasets: [{
+          data: r.spending.pct,
+          backgroundColor: ["#047857", "#94A3B8", "#DC2626"],
+          borderColor: "#FFFFFF",
+          borderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: "58%",
+        plugins: {
+          legend: { position: "bottom", labels: { boxWidth: 11, padding: 12, font: { size: 11 } } },
+          tooltip: { callbacks: { label: ctx => `${ctx.label}: ${ctx.parsed}% of households` } }
+        }
+      }
+    });
+  }
+
+  const claims = document.getElementById("industryClaimsChart");
+  if (claims) {
+    new Chart(claims, {
+      type: "line",
+      data: {
+        labels: r.claimsSatisfaction.labels,
+        datasets: [{
+          label: "Online claims satisfaction",
+          data: r.claimsSatisfaction.pct,
+          borderColor: "#047857",
+          backgroundColor: "#047857",
+          borderWidth: 2.5,
+          pointRadius: 3.5,
+          tension: 0.25,
+          fill: false
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: { callbacks: { label: ctx => `${ctx.parsed.y}% satisfied` } }
+        },
+        scales: {
+          x: { grid: { display: false } },
+          y: { min: 85, max: 100, grid: { color: "#E2E8F0" }, ticks: { stepSize: 5, callback: pctTick } }
+        }
+      }
+    });
+  }
+
+  const highSpend = document.getElementById("industryHighSpendChart");
+  if (highSpend) {
+    new Chart(highSpend, {
+      type: "bar",
+      data: {
+        labels: ["Online-only households", "Hybrid online + offline"],
+        datasets: [{
+          label: "Households spending at least RMB 5,000 a year",
+          data: [r.spending.onlineOnly5000, r.spending.hybrid5000],
+          backgroundColor: ["#60A5FA", "#047857"],
+          borderRadius: 5
+        }]
+      },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: { padding: { left: 20, right: 4 } },
+        plugins: {
+          legend: { display: false },
+          tooltip: { callbacks: { label: ctx => `${ctx.parsed.x}% of surveyed households` } }
+        },
+        scales: {
+          x: { beginAtZero: true, max: 100, grid: { color: "#E2E8F0" }, ticks: { callback: pctTick } },
+          y: { grid: { display: false }, ticks: { font: { size: 11 }, padding: 5 } }
+        }
+      }
+    });
+  }
+
+  const drivers = document.getElementById("industryDriversChart");
+  if (drivers) {
+    new Chart(drivers, {
+      type: "bar",
+      data: {
+        labels: r.purchaseFactors.labels,
+        datasets: [
+          { label: "Commercial medical", data: r.purchaseFactors.commercialMedical, backgroundColor: "#1D4ED8", borderRadius: 4 },
+          { label: "Critical illness", data: r.purchaseFactors.criticalIllness, backgroundColor: "#60A5FA", borderRadius: 4 },
+          { label: "Accident", data: r.purchaseFactors.accident, backgroundColor: "#93C5FD", borderRadius: 4 }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: legendBottom,
+          tooltip: { callbacks: { label: ctx => ctx.parsed.y === null ? "" : `${ctx.dataset.label}: ${ctx.parsed.y}%` } }
+        },
+        scales: {
+          x: { grid: { display: false } },
+          y: { beginAtZero: true, max: 70, grid: { color: "#E2E8F0" }, ticks: { callback: pctTick } }
+        }
+      }
+    });
   }
 }
 

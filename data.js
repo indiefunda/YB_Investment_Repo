@@ -100,6 +100,57 @@ window.YB_DATA = {
     }
   },
 
+  /* 2025 China Internet Insurance Consumer Insight Report (Tsinghua PBCSF × Yuanbao, May 2026).
+     Figures transcribed from the published report for the English-language industry charts.
+     Survey n=4,054; report is co-authored by Yuanbao. These are survey results/estimates, not
+     audited company financials. Sources by canvas id:
+     industryPremiumsChart p.43; industryNewChannelChart p.18; industryDiscoveryChart p.9;
+     industryAiDecisionChart / industryAiPainChart pp.12,34-35; industrySpendChart p.7;
+     industryClaimsChart p.15; industryDriversChart p.41. */
+  industryReport: {
+    premiumSeries: {
+      years: ["2019", "2020", "2021", "2022", "2023", "2024", "2025E"],
+      premiumsRmbB: [269.6, 290.9, 377.9, 478.3, 494.9, 558.8, 702.8],
+      penetrationPct: [6.3, 6.4, 8.4, 10.2, 9.7, 9.8, 11.5]
+    },
+    newChannels2025: {
+      labels: ["Commercial medical", "Critical illness", "Accident", "Savings / life"],
+      intermediary: [62, 58, 55, 49],
+      insurerOnline: [49, 46, 47, 46],
+      internetInsurer: [47, 36, 35, 39]
+    },
+    discoveryShift: {
+      labels: ["Short-video apps", "Social media", "AI models / apps", "Search engines", "Insurer sites / apps", "Agent promotion"],
+      yoyPct: [15, 5, 60, -29, -26, -31],
+      usage2025Pct: [39, 42, 16, null, null, null],
+      noviceUsage2025Pct: [45, 47, 18, null, null, null]
+    },
+    aiDecision: {
+      labels: ["Entirely chosen by AI", "Core decision basis", "One of several references", "Only to learn — no decision role", "Other"],
+      pct: [1, 15, 53, 29, 2]
+    },
+    aiPain: {
+      labels: ["Accuracy hard to verify", "Too generic", "Concerned about bias", "Outdated products", "No problem"],
+      pct: [47, 47, 40, 28, 6]
+    },
+    spending: {
+      labels: ["Increased", "Unchanged", "Reduced"],
+      pct: [45, 50, 5],
+      onlineOnly5000: 52,
+      hybrid5000: 70
+    },
+    claimsSatisfaction: {
+      labels: ["≤2020", "2021", "2022", "2023", "2024", "2025"],
+      pct: [90, 95, 93, 96, 97, 96]
+    },
+    purchaseFactors: {
+      labels: ["Coverage", "Sum insured", "Deductible", "Claims", "Price"],
+      commercialMedical: [56, 55, 52, 49, 45],
+      criticalIllness: [56, 56, null, 50, 45],
+      accident: [58, 57, null, 51, 48]
+    }
+  },
+
   /* Plain-English Jargon Glossary (used by hover/tap tooltips in app.js) */
   glossary: {
     etr: { title: "ETR — Effective Tax Rate", text: "The actual percentage of pre-tax profit recorded as income tax on the income statement (including both current taxes owed now and deferred taxes owed later)." },

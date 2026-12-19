@@ -195,23 +195,35 @@ for (const [, bar, heat, pct] of ebitCells) {
 const industryIdx = html.indexOf('id="industry"');
 const whyCheapIdx = html.indexOf('id="why-cheap"');
 assert.ok(industryIdx > -1 && whyCheapIdx > industryIdx, "The industry section must sit between Meet Yuanbao and the valuation-discount chapter");
-for (const [asset, width, height] of [
-  ["frost-insurance-penetration.png", 986, 412],
-  ["frost-personal-life-ah-gwp.png", 1333, 556],
-  ["frost-online-offline-gwp.png", 1392, 572],
-  ["frost-distributor-gwp.png", 1325, 565]
-]) {
-  const img = fs.readFileSync(path.join(ROOT, "assets", asset));
-  assert.equal(img.toString("ascii", 1, 4), "PNG", `${asset} must be a PNG`);
-  assert.equal(img.readUInt32BE(16), width, `${asset} width`);
-  assert.equal(img.readUInt32BE(20), height, `${asset} height`);
-  assert.ok(html.includes(`assets/${asset}`) && dossier.includes(`assets/${asset}`), `${asset} must be linked in site and dossier`);
+const industryCanvases = [
+  "industryPremiumsChart", "industryNewChannelChart", "industryDiscoveryChart",
+  "industryAiDecisionChart", "industryAiPainChart", "industrySpendChart",
+  "industryHighSpendChart", "industryClaimsChart", "industryDriversChart"
+];
+for (const id of industryCanvases) {
+  assert.ok(html.includes(`id="${id}"`), `Industry canvas ${id} must exist`);
+  assert.ok(appCode.includes(`"${id}"`), `app.js must initialize ${id}`);
 }
-assert.ok(html.includes("The shift is already visible: 2025 checkpoints") && html.includes("RMB 700B+") && html.includes("More than 40%"), "Industry section must lead with the 2025 report's current evidence");
+const industry = YB.industryReport;
+assert.ok(industry, "Industry report dataset must be present");
+assert.deepEqual([...industry.premiumSeries.premiumsRmbB], [269.6, 290.9, 377.9, 478.3, 494.9, 558.8, 702.8]);
+assert.deepEqual([...industry.premiumSeries.penetrationPct], [6.3, 6.4, 8.4, 10.2, 9.7, 9.8, 11.5]);
+assert.deepEqual([...industry.newChannels2025.intermediary], [62, 58, 55, 49]);
+assert.deepEqual([...industry.discoveryShift.yoyPct], [15, 5, 60, -29, -26, -31]);
+assert.deepEqual([...industry.aiDecision.pct], [1, 15, 53, 29, 2]);
+assert.deepEqual([...industry.aiPain.pct], [47, 47, 40, 28, 6]);
+assert.deepEqual([...industry.spending.pct], [45, 50, 5]);
+assert.equal(industry.spending.onlineOnly5000, 52);
+assert.equal(industry.spending.hybrid5000, 70);
+assert.deepEqual([...industry.claimsSatisfaction.pct], [90, 95, 93, 96, 97, 96]);
+assert.deepEqual([...industry.purchaseFactors.commercialMedical], [56, 55, 52, 49, 45]);
+assert.equal((html.match(/class="industry-rebut"/g) || []).length, 6, "Six thesis exhibits must each state the bear claim they challenge");
+assert.ok(!html.includes("assets/frost-") && !dossier.includes("assets/frost-"), "2024 Frost chart images must not remain in the rendered thesis");
+assert.ok(html.includes("No original chart images are republished") && html.includes("Tsinghua PBCSF &amp; Yuanbao, 2025 China Internet Insurance Consumer Insight Report"), "Industry charts must attribute the report and avoid republishing original chart images");
+assert.ok(html.includes("What the 2025 report shows: six charts") && html.includes("RMB 702.8B in 2025E"), "Industry section must lead with the 2025 report's published figures");
 assert.ok(html.includes("survey n=4,054") && html.includes("co-authored with Yuanbao"), "2025 evidence must disclose its survey basis and conflict");
-assert.ok(html.includes("The underlying report is dated May 10, 2024") && html.includes("figures marked “E” are forecasts made then"), "Frost charts must be clearly labelled as dated forecasts");
 assert.ok(!html.includes("This is medium-term potential, not a current-quarter catalyst."), "The repetitive valuation/caveat paragraph must be removed");
-assert.ok(html.includes("35.5% CAGR") && html.includes("largest independent distributor and second-largest overall distributor"), "Industry thesis key growth and competitive proof points must appear");
+assert.ok(html.includes("17.3% six-year CAGR") && html.includes("largest independent distributor and second-largest overall distributor"), "Industry thesis key growth and competitive proof points must appear");
 
 // Peer benchmark (WDH canonical Dec 16, 2026 @ $12.77)
 assert.ok(html.includes('id="peer-benchmark"'), "The detailed YB-vs-WDH peer benchmark must be present");
