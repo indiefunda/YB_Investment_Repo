@@ -622,7 +622,7 @@ function initIndustryCharts() {
         maintainAspectRatio: false,
         plugins: {
           legend: legendBottom,
-          tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y}%` } }
+          tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: named by ${ctx.parsed.y}% of surveyed buyers` } }
         },
         scales: {
           x: { grid: { display: false } },
