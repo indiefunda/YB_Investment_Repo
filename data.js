@@ -4,14 +4,14 @@
    - Quarterly Series (FY2023–FY2025 Audited 20-F; Q1–Q3 2026 Unaudited 6-K)
    - Peer Datasets: Waterdrop (NYSE: WDH) & ZhongAn (HKEX: 6060)
    - Plain-English Glossary Dictionary (Hover / Tap Tooltips)
-   - 2031 Valuation Constants (Valuation Date: 2026-12-17; Market Price Date: 2026-12-16; Q3 2026 6-K Fed H.10 FX 6.7045)
+   - 2031 Valuation Constants (Valuation Date: 2026-12-19; Market Price Date: 2026-12-18; Q3 2026 6-K Fed H.10 FX 6.7045)
    ========================================================================== */
 
 window.YB_DATA = {
   meta: {
-    valuationDate: "2026-12-17",
-    marketPriceDate: "2026-12-16",
-    priceUsd: 12.77,
+    valuationDate: "2026-12-19",
+    marketPriceDate: "2026-12-18",
+    priceUsd: 13.18,
     fxUsdCny: 6.7045,
     fxCnyUsd: 1 / 6.7045,
     dilutedAdsM: 47.270,
@@ -171,7 +171,7 @@ window.YB_DATA = {
     nopat: { title: "NOPAT — After-Tax Operating Profit", text: "Operating profit (EBIT) minus operating income tax. Shows what the core business earns before excess-cash interest." },
     ev: { title: "EV — Enterprise Value", text: "Market cap minus net cash (plus debt). A negative EV means net cash alone is larger than the entire market value of the stock." },
     ttm: { title: "TTM — Trailing Twelve Months", text: "The last four reported quarters added together (here Q4 2025 through Q3 2026)." },
-    moic: { title: "MOIC — Multiple on Invested Capital", text: "Total cash returned (ending stock price + dividends) divided by starting price. For example, 8.33x turns $10,000 into $83,300." },
+    moic: { title: "MOIC — Multiple on Invested Capital", text: "Total cash returned (ending stock price + dividends) divided by starting price. For example, 8.07x turns $10,000 into $80,700." },
     irr: { title: "IRR — Internal Rate of Return", text: "Annualized compound return per year, accounting for the exact timing of dividends and the final sale price." },
     pfic: { title: "PFIC — Passive Foreign Investment Co.", text: "A U.S. tax label triggered when a foreign company holds over 50% of assets in cash/investments. U.S. taxable investors should ask a tax advisor about elections." },
     os: { title: "O&S — Operations & Support", text: "Direct fulfillment costs (similar to COGS), including ad space Yuanbao buys on behalf of carriers for Carrier Advertising Services." },
