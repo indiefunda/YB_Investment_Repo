@@ -1,7 +1,7 @@
 /* ==========================================================================
    YUANBAO (NASDAQ: YB) — Interactive Research App
    - Reading Progress Bar & Sticky Nav Highlight
-   - 52-card Regulatory Reading Index (1 online-marketing law; 4 official P&C documents; 2 press reports)
+   - 52-card Regulatory Reading Index (1 online-marketing rule; 4 official P&C documents; 2 press reports)
    - Competitor Earnings Tabs (Full WAI-ARIA Tab Pattern + Lazy ZhongAn Charts)
    - Interactive Plain-English Glossary Tooltips (Hover / Focus / Tap)
    - Live 2031 Cash-Flow Valuation Sandbox (Dynamically Synced Payoff Chart)
@@ -24,6 +24,19 @@ document.addEventListener("DOMContentLoaded", () => {
   initIndustryCharts();
   initValuationSandbox();
   initGlossaryTooltips();
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      if (typeof Chart !== "undefined" && Chart.instances) {
+        Object.values(Chart.instances).forEach(c => {
+          if (c && c.canvas && c.canvas.offsetParent !== null) {
+            c.resize();
+            c.update("none");
+          }
+        });
+      }
+    });
+  }
 });
 
 /* 1. Reading Progress Bar & Active Section Highlight */
@@ -118,7 +131,7 @@ function initRegExplorer() {
     });
 
     if (countEl) {
-      countEl.textContent = `Showing ${items.length} of ${window.YB_DATA.regulations.length} cards — reading index only: one 39-article online-marketing law (32 cards); four official NFRA P&C documents (3 cards); 17 press-only cards (not law).`;
+      countEl.textContent = `Showing ${items.length} of ${window.YB_DATA.regulations.length} cards — reading index only: one 39-article online-marketing rule (32 cards); four official NFRA P&C documents (3 cards); 17 press-only cards (not official rules).`;
     }
 
     if (items.length === 0) {
@@ -341,11 +354,11 @@ function initCharts() {
       type: "bar",
       data: {
         labels: [
-          "Catastrophe\n(Yr 3, 10%)",
-          "Bear\n(Yr 5, 23%)",
-          "Expected MOIC\n(4-State Wtd)",
-          "Base\n(Yr 5, 47%)",
-          "Bull\n(Yr 5, 20%)"
+          ["Catastrophe", "(Yr 3, 10%)"],
+          ["Bear", "(Yr 5, 23%)"],
+          ["Expected MOIC", "(4-State Wtd)"],
+          ["Base", "(Yr 5, 47%)"],
+          ["Bull", "(Yr 5, 20%)"]
         ],
         datasets: [{
           label: `Cumulative USD Proceeds on $10,000 Invested at $${m.priceUsd.toFixed(2)}`,
@@ -474,7 +487,7 @@ function initCharts() {
     wdhChartInstances.push(new Chart(wcCtx, {
       type: "bar",
       data: {
-        labels: ["Yuanbao (YB)\n¥1,435.9M", "Waterdrop (WDH)\n¥1,368.6M"],
+        labels: [["Yuanbao (YB)", "¥1,435.9M"], ["Waterdrop (WDH)", "¥1,368.6M"]],
         datasets: [
           {
             label: "O&S / Ops Costs",
@@ -506,6 +519,7 @@ function initCharts() {
         indexAxis: "y",
         responsive: true,
         maintainAspectRatio: false,
+        layout: { padding: { left: 10, right: 10 } },
         plugins: {
           legend: {
             position: "bottom",
@@ -622,11 +636,11 @@ function initIndustryCharts() {
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
-          legend: legendBottom,
+          legend: { position: "bottom", labels: { boxWidth: 10, padding: 8, font: { size: 10 } } },
           tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: named by ${ctx.parsed.y}% of surveyed buyers` } }
         },
         scales: {
-          x: { grid: { display: false } },
+          x: { grid: { display: false }, ticks: { font: { size: 10.5 } } },
           y: { beginAtZero: true, max: 75, grid: { color: "#E2E8F0" }, ticks: { callback: pctTick } }
         }
       }
@@ -650,7 +664,7 @@ function initIndustryCharts() {
         indexAxis: "y",
         responsive: true,
         maintainAspectRatio: false,
-        layout: { padding: { left: 20, right: 4 } },
+        layout: { padding: { left: 8, right: 12 } },
         plugins: {
           legend: { display: false },
           tooltip: {
@@ -668,19 +682,30 @@ function initIndustryCharts() {
           }
         },
         scales: {
-          x: { min: -40, max: 70, grid: { color: "#E2E8F0" }, ticks: { callback: v => `${v > 0 ? "+" : ""}${v}%` } },
-          y: { grid: { display: false }, ticks: { font: { size: 10.5 }, padding: 5 } }
+          x: { min: -40, max: 80, grid: { color: "#E2E8F0" }, ticks: { stepSize: 20, callback: v => `${v > 0 ? "+" : ""}${v}%` } },
+          y: { grid: { display: false }, ticks: { font: { size: 10.5 }, padding: 6 } }
         }
       }
     });
   }
+
+  const wrapLabel = str => {
+    const map = {
+      "Only to learn — no decision role": ["Only to learn —", "no decision role"],
+      "One of several references": ["One of several", "references"],
+      "Accuracy hard to verify": ["Accuracy hard", "to verify"],
+      "Online-only households": ["Online-only", "households"],
+      "Hybrid online + offline": ["Hybrid online", "+ offline"]
+    };
+    return map[str] || str;
+  };
 
   const aiDecision = document.getElementById("industryAiDecisionChart");
   if (aiDecision) {
     new Chart(aiDecision, {
       type: "bar",
       data: {
-        labels: r.aiDecision.labels,
+        labels: r.aiDecision.labels.map(wrapLabel),
         datasets: [{
           label: "Share of consumers",
           data: r.aiDecision.pct,
@@ -692,25 +717,25 @@ function initIndustryCharts() {
         indexAxis: "y",
         responsive: true,
         maintainAspectRatio: false,
-        layout: { padding: { left: 20, right: 4 } },
+        layout: { padding: { left: 10, right: 12 } },
         plugins: {
           legend: { display: false },
           tooltip: { callbacks: { label: ctx => `${ctx.parsed.x}% of respondents` } }
         },
         scales: {
           x: { beginAtZero: true, max: 60, grid: { color: "#E2E8F0" }, ticks: { callback: pctTick } },
-          y: { grid: { display: false }, ticks: { font: { size: 10.5 }, padding: 5 } }
+          y: { grid: { display: false }, ticks: { font: { size: 10.5 }, padding: 6 } }
         }
       }
     });
   }
 
-const aiPain = document.getElementById("industryAiPainChart");
+  const aiPain = document.getElementById("industryAiPainChart");
   if (aiPain) {
     new Chart(aiPain, {
       type: "bar",
       data: {
-        labels: r.aiPain.labels,
+        labels: r.aiPain.labels.map(wrapLabel),
         datasets: [{
           label: "Share of consumers",
           data: r.aiPain.pct,
@@ -722,14 +747,14 @@ const aiPain = document.getElementById("industryAiPainChart");
         indexAxis: "y",
         responsive: true,
         maintainAspectRatio: false,
-        layout: { padding: { left: 20, right: 4 } },
+        layout: { padding: { left: 10, right: 12 } },
         plugins: {
           legend: { display: false },
           tooltip: { callbacks: { label: ctx => `${ctx.parsed.x}% of AI users` } }
         },
         scales: {
           x: { beginAtZero: true, max: 60, grid: { color: "#E2E8F0" }, ticks: { callback: pctTick } },
-          y: { grid: { display: false }, ticks: { font: { size: 10.5 }, padding: 5 } }
+          y: { grid: { display: false }, ticks: { font: { size: 10.5 }, padding: 6 } }
         }
       }
     });
@@ -797,7 +822,7 @@ const aiPain = document.getElementById("industryAiPainChart");
     new Chart(highSpend, {
       type: "bar",
       data: {
-        labels: ["Online-only households", "Hybrid online + offline"],
+        labels: ["Online-only households", "Hybrid online + offline"].map(wrapLabel),
         datasets: [{
           label: "Households spending at least RMB 5,000 a year",
           data: [r.spending.onlineOnly5000, r.spending.hybrid5000],
@@ -809,14 +834,14 @@ const aiPain = document.getElementById("industryAiPainChart");
         indexAxis: "y",
         responsive: true,
         maintainAspectRatio: false,
-        layout: { padding: { left: 20, right: 4 } },
+        layout: { padding: { left: 10, right: 12 } },
         plugins: {
           legend: { display: false },
           tooltip: { callbacks: { label: ctx => `${ctx.parsed.x}% of surveyed households` } }
         },
         scales: {
           x: { beginAtZero: true, max: 100, grid: { color: "#E2E8F0" }, ticks: { callback: pctTick } },
-          y: { grid: { display: false }, ticks: { font: { size: 11 }, padding: 5 } }
+          y: { grid: { display: false }, ticks: { font: { size: 11 }, padding: 6 } }
         }
       }
     });
@@ -1162,26 +1187,48 @@ function initValuationSandbox() {
       const pBull = solveScenario({ ...window.YB_DATA.presets.bull, catProb: catVal });
       const catRec = (m.offshoreCashTcatUsd * 0.75) / m.dilutedAdsM;
       const catMoic = (m.catDiv1 + m.catDiv2 + catRec) / m.priceUsd;
-      const expMoic4 = 0.10 * catMoic + 0.23 * pBear.moic + 0.47 * pBase.moic + 0.20 * pBull.moic;
-      const activeIdx = exactPresetMatch
-        ? (currentPresetKey === "bear" ? 1 : currentPresetKey === "bull" ? 4 : 3)
-        : 3;
 
-      const vals = [
-        Math.round(catMoic * 10000),
-        Math.round(pBear.moic * 10000),
-        Math.round(expMoic4 * 10000),
-        Math.round((exactPresetMatch ? pBase.moic : res.moic) * 10000),
-        Math.round(pBull.moic * 10000)
+      const pCatW = catVal / 100;
+      const survScale = (1 - pCatW) / 0.90;
+      const wBear = 0.23 * survScale;
+      const wBase = 0.47 * survScale;
+      const wBull = 0.20 * survScale;
+
+      const onlyCatChanged = ref && useGs && useEbits && useTaxes &&
+        closeEq(cashVal, ref.cashCredit) && closeEq(multVal, ref.exitMult);
+      const isCustomSurv = !onlyCatChanged;
+
+      const bearMoic = (isCustomSurv && currentPresetKey === "bear") ? res.moic : pBear.moic;
+      const baseMoic = (isCustomSurv && currentPresetKey === "base") ? res.moic : pBase.moic;
+      const bullMoic = (isCustomSurv && currentPresetKey === "bull") ? res.moic : pBull.moic;
+      const expMoic4 = pCatW * catMoic + wBear * bearMoic + wBase * baseMoic + wBull * bullMoic;
+
+      const customIdx = isCustomSurv
+        ? (currentPresetKey === "bear" ? 1 : currentPresetKey === "bull" ? 4 : 3)
+        : -1;
+      const activeIdx = currentPresetKey === "bear" ? 1 : currentPresetKey === "bull" ? 4 : 3;
+
+      const fmtPct = w => `${Math.round(w * 100)}%`;
+      payoffChartInstance.data.labels = [
+        ["Catastrophe", `(Yr 3, ${catVal.toFixed(0)}%)`],
+        customIdx === 1 ? ["Custom", `(Yr 5, ${fmtPct(wBear)})`] : ["Bear", `(Yr 5, ${fmtPct(wBear)})`],
+        ["Expected MOIC", "(4-State Wtd)"],
+        customIdx === 3 ? ["Custom", `(Yr 5, ${fmtPct(wBase)})`] : ["Base", `(Yr 5, ${fmtPct(wBase)})`],
+        customIdx === 4 ? ["Custom", `(Yr 5, ${fmtPct(wBull)})`] : ["Bull", `(Yr 5, ${fmtPct(wBull)})`]
       ];
-      payoffChartInstance.data.labels[3] = exactPresetMatch ? "Base\n(Yr 5, 47%)" : "Custom\n(Sliders)";
-      payoffChartInstance.data.datasets[0].data = vals;
+      payoffChartInstance.data.datasets[0].data = [
+        Math.round(catMoic * 10000),
+        Math.round(bearMoic * 10000),
+        Math.round(expMoic4 * 10000),
+        Math.round(baseMoic * 10000),
+        Math.round(bullMoic * 10000)
+      ];
       payoffChartInstance.data.datasets[0].backgroundColor = [
         "#B91C1C",
-        "#475569",
+        customIdx === 1 ? "#0EA5E9" : (activeIdx === 1 ? "#1D4ED8" : "#475569"),
         "#4338CA",
-        activeIdx === 3 && !exactPresetMatch ? "#0EA5E9" : "#1D4ED8",
-        "#047857"
+        customIdx === 3 ? "#0EA5E9" : (activeIdx === 3 ? "#1D4ED8" : "#64748B"),
+        customIdx === 4 ? "#0EA5E9" : (activeIdx === 4 ? "#1D4ED8" : "#047857")
       ];
       payoffChartInstance.update("none");
     }

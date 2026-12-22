@@ -1143,6 +1143,7 @@ details.audit-accordion summary {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 1rem;
 }
 details.audit-accordion summary::-webkit-details-marker { display: none; }
 details.audit-accordion summary::after {
@@ -1150,6 +1151,7 @@ details.audit-accordion summary::after {
   font-family: var(--font-mono);
   font-size: 1.1rem;
   color: var(--accent-blue);
+  flex-shrink: 0;
 }
 details.audit-accordion[open] summary::after { content: "−"; }
 .accordion-body {

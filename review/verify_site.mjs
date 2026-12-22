@@ -346,6 +346,25 @@ assert.ok(html.includes("fgk.chinatax.gov.cn") && html.includes("ird.gov.hk") &&
 assert.ok(html.includes("Cloudflare Web Analytics"), "Cloudflare Web Analytics disclosure must appear in index.html");
 assert.ok(!/netlify/i.test(readme) && !/netlify/i.test(dossier) && !/netlify/i.test(html), "No Netlify references should remain in README, dossier, or index.html");
 
+// 10. Dec 21 independent review regression guards
+const divOpens = (html.replace(/<!--[\s\S]*?-->/g, "").match(/<div\b/g) || []).length;
+const divCloses = (html.replace(/<!--[\s\S]*?-->/g, "").match(/<\/div>/g) || []).length;
+assert.equal(divOpens, divCloses, `Unbalanced <div> tags in index.html: ${divOpens} opens vs ${divCloses} closes`);
+const regSec = html.slice(html.indexOf('id="regulation"'), html.indexOf('id="reality"'));
+const regWideOpen = regSec.indexOf('<div class="wide-wrap">');
+const regMatrix = regSec.indexOf("How the 2026 Rules Hit Each Player Differently");
+const regExplorer = regSec.indexOf('id="regList"');
+assert.ok(regWideOpen > -1 && regMatrix > regWideOpen && regExplorer > regMatrix, "Part 03 matrix and 52-card explorer must remain inside .wide-wrap");
+assert.ok(!html.includes("$187.3M") && html.includes("giving $194.6M EV"), "Stale Dec 17 WDH current-cash-only EV ($187.3M) must be updated to $194.6M");
+const recalcSlice = appCode.slice(appCode.indexOf("function initValuationSandbox()"));
+assert.ok(!recalcSlice.includes("0.10 * catMoic + 0.23 * pBear.moic"), "payoffChart live recalc must dynamically reweight using catVal slider, not hardcoded 0.10");
+assert.ok(!/labels:\s*\[[^\]]*\\n/.test(appCode), "Chart.js labels must use string arrays instead of literal \\n newlines");
+assert.ok(!/<summary>(?!<span>)[^<]*<span class="glossary-term"/.test(html), "Accordion <summary> with inline glossary term must wrap text in a single span to prevent flex gap splitting");
+assert.ok(!/online-marketing law/i.test(html) && !/online-marketing law/i.test(appCode) && !/online-marketing law/i.test(dossier), "Leftover 'online-marketing law' phrasing must be standardized to 'online-marketing rule'");
+assert.ok(!html.includes("Not Law"), "Press-Only filter button must not use 'Not Law'");
+assert.ok(!html.includes("founded in 2020"), "Founding year must align with 2019 incorporation / March 2020 launch");
+assert.ok(html.includes("SEC Rule 10b-18") && dossier.includes("SEC Rule 10b-18") && html.includes("final 30 minutes"), "Rule 10b-18 buyback-pace note must be synced in index.html and dossier");
+
 console.log("ALL VERIFICATION CHECKS PASSED:");
 console.log(`  Bear: $${bear.tvUsd.toFixed(2)} (+${(bear.irr * 100).toFixed(1)}% IRR, ${bear.moic.toFixed(2)}x)`);
 console.log(`  Base: $${base.tvUsd.toFixed(2)} (+${(base.irr * 100).toFixed(1)}% IRR, ${base.moic.toFixed(2)}x)`);
