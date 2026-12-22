@@ -364,6 +364,7 @@ assert.ok(!/online-marketing law/i.test(html) && !/online-marketing law/i.test(a
 assert.ok(!html.includes("Not Law"), "Press-Only filter button must not use 'Not Law'");
 assert.ok(!html.includes("founded in 2020"), "Founding year must align with 2019 incorporation / March 2020 launch");
 assert.ok(html.includes("SEC Rule 10b-18") && dossier.includes("SEC Rule 10b-18") && html.includes("final 30 minutes"), "Rule 10b-18 buyback-pace note must be synced in index.html and dossier");
+assert.ok(html.includes('id="offshore-cash-bridge"') && html.includes("~$254M–$264M") && dossier.includes("~$254M–$264M"), "Year-End 2026E Offshore & WHT-Paid Cash Bridge must be synced in index.html and dossier");
 
 console.log("ALL VERIFICATION CHECKS PASSED:");
 console.log(`  Bear: $${bear.tvUsd.toFixed(2)} (+${(bear.irr * 100).toFixed(1)}% IRR, ${bear.moic.toFixed(2)}x)`);
