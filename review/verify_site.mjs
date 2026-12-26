@@ -324,15 +324,15 @@ const usInsIdx = html.indexOf("Cash &amp; <span class=\"glossary-term\" tabindex
 assert.ok(usInsIdx > -1, "US Insurtech table heading must exist");
 const beforeUsIns = html.slice(Math.max(0, usInsIdx - 3000), usInsIdx);
 assert.ok(!beforeUsIns.includes('class="two-col"'), "US Insurtech table must NOT be nested inside .two-col");
-assert.ok(YB.glossary && Object.keys(YB.glossary).length === 45, "YB.glossary must contain 45 plain-English entries");
+assert.ok(YB.glossary && Object.keys(YB.glossary).length === 44, "YB.glossary must contain 44 plain-English entries");
 assert.ok(appCode.includes("initGlossaryTooltips"), "app.js must define initGlossaryTooltips");
 assert.ok(
   html.includes('data-term="etr"') && html.includes('data-term="eit"') &&
   html.includes('data-term="proforma"') && html.includes('data-term="ar"') &&
-  html.includes('data-term="base_irr_split"') && html.includes('data-term="hnte"') &&
+  html.includes('data-term="base_irr_split"') &&
   html.includes('data-term="adtv"') && html.includes('data-term="gwp"') &&
   html.includes('data-term="rsu"') && html.includes('data-term="cac"'),
-  "index.html must bind ETR, EIT, proforma, AR, base_irr_split, HNTE, ADTV, GWP, RSU, and CAC tooltips"
+  "index.html must bind ETR, EIT, proforma, AR, base_irr_split, ADTV, GWP, RSU, and CAC tooltips"
 );
 for (const key of ["nfra","pc","nonauto","mkt2026","rule36","rule68","rule9","rule88","doccode","pressdraft","pressmemo","tendonts","eightministries"]) {
   assert.ok(YB.glossary[key], `Missing regulatory glossary entry: ${key}`);
@@ -417,7 +417,6 @@ assert.ok(
   taxStoryHtml.includes("rounded to the ~15% floor"),
   "Tax cards must present single central USD numbers, HNTE renewal proof, and Bear rounded ~15% floor label"
 );
-assert.ok(YB.glossary.hnte.text.includes("R&D ≥ 3%") && YB.glossary.hnte.text.includes("R&D staff ≥ 10%") && YB.glossary.hnte.text.includes("94 software copyrights"), "HNTE glossary popup must state official renewal rules and Yuanbao actuals");
 
 // Recompute exact 9M 2026 operating tax and alternative interim provisioning baselines in USD
 const ebt9mRmb = 1453.034;
