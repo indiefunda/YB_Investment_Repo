@@ -371,7 +371,8 @@ for (const [name, p] of Object.entries(YB.presets)) {
   assert.ok(p.taxes[2] >= 0.123 && p.taxes[4] <= 0.131, `${name} 2029-31 operating EIT must sit inside 15% HNTE - R&D band (12.3%-13.1%)`);
 }
 const taxStoryHtml = html.slice(html.indexOf('id="tax-story"'), html.indexOf('id="offshore-cash-bridge"'));
-assert.ok(taxStoryHtml.includes("~10.0%–10.6%") && taxStoryHtml.includes("10.0%–10.5%") && taxStoryHtml.includes("12.4%–12.6% Base EIT"), "Tax cards must agree numerically with data.js dynamic tax arrays");
+assert.ok(taxStoryHtml.includes("~9.9%–10.6%") && taxStoryHtml.includes("9.9%–10.5%") && taxStoryHtml.includes("12.4%–12.6% Base EIT"), "Tax cards must agree numerically with data.js dynamic tax arrays (Bear 2028 = 9.9%)");
+assert.ok(!html.includes("10.0%–10.5%") && !dossier.includes("10.0%–10.5%"), "Stale 10.0%–10.5% tax range must be updated to 9.9%–10.5% everywhere");
 
 // (b) Recompute Offshore Liquidity & WHT-Provisioned Transfer Capacity Bridge programmatically from 20-F & 6-K inputs
 const offParentCashRmb = 175.993;
@@ -410,7 +411,9 @@ approx(combinedHiUsd, 262, 1, "Bridge Tier 1 + Tier 2 combined high (net USD)");
 
 const bridgeHtml = html.slice(html.indexOf('id="offshore-cash-bridge"'), html.indexOf("Where Can Yuanbao Expand Next?"));
 assert.ok(
-  bridgeHtml.includes("Tier 1 — Disclosed / Audited Baseline") &&
+  bridgeHtml.includes("Tier 1 — Disclosed Baseline (Audited FY2025 Inflows Less 2026 Returns)") &&
+  !html.includes("from audited FY2025 disclosures alone") &&
+  !dossier.includes("from audited FY2025 disclosures alone") &&
   bridgeHtml.includes("Tier 2 — Separated Illustrative FY2026 Upside Hypothesis") &&
   bridgeHtml.includes("$71.6M") &&
   bridgeHtml.includes("$26.6M") &&
@@ -448,7 +451,7 @@ assert.ok(
   "Dossier must mirror exact deferred vs. current tax reconciliation"
 );
 
-// (d) Terminology, SEC Rule 10b-18 safe-harbor accuracy & Pre-IPO VC overhang sync
+// (d) Terminology, SEC Rule 10b-18 safe-harbor accuracy & Pre-IPO VC ownership-reduction separation
 assert.ok(!/repatriat/i.test(html) && !/repatriat/i.test(dossier), "The word 'repatriation' must not appear in index.html or dossier");
 assert.ok(!/WHT-paid/i.test(html) && !/WHT-paid/i.test(dossier), "Imprecise 'WHT-paid' label must not appear in index.html or dossier");
 assert.ok(
@@ -460,13 +463,50 @@ assert.ok(
   !dossier.includes("acts as a *price floor*"),
   "Rule 10b-18 must be framed as a voluntary safe harbor with steady daily bid wording in both HTML and dossier"
 );
+
+// (e) Programmatic Pre-IPO VC separation, IPO 424B4 baseline & single-window volume checks
+const ipo6VcOrd = 45302428 + 29796364 + 22824170 + 18211852 + 18090086 + 14362929;
+const ipoTotalOrd = 270481206;
+const fy256VcOrd = 42391300 + 29448541 + 19428260 + 18211852 + 18350955 + 14362929;
+const fy25TotalOrd = 276481206;
+approx((ipo6VcOrd / ipoTotalOrd) * 100, 54.93, 0.05, "IPO 424B4 6-VC ownership %");
+approx((fy256VcOrd / fy25TotalOrd) * 100, 51.43, 0.05, "FY2025 20-F 6-VC ownership %");
+
+const dedupForm144Sales = 24277 + 100256 + 34067 + 90907; // 249,507 ADSs
+const hikeEvidenced = dedupForm144Sales + 591000;          // 840,507 ADSs
+const totalCombinedDelta = 1962002 + 1631213;              // 3,593,215 ADS-eq.
+const unspecifiedDelta = 1962002 + (949306 - (24277 + 100256 + 34067)); // 2,752,708 ADS-eq.
+assert.equal(dedupForm144Sales, 249507, "De-duplicated Form 144 past-sales total must equal 249,507 ADSs");
+assert.equal(hikeEvidenced, 840507, "HIKE directly evidenced completed sales + block must equal 840,507 ADSs");
+assert.equal(hikeEvidenced + unspecifiedDelta, totalCombinedDelta, "Evidenced + unspecified reductions must sum exactly to 3,593,215 ADS-eq.");
+
+const volJul25Nov26 = 17683800; // Yahoo Finance consolidated daily volume, 357 trading days
+approx((totalCombinedDelta / volJul25Nov26) * 100, 20.3, 0.1, "3.59M net reduction as % of Jul 2025-Nov 2026 volume");
+approx(((totalCombinedDelta - 591000) / volJul25Nov26) * 100, 17.0, 0.1, "Ex-block net reduction as % of Jul 2025-Nov 2026 volume");
+approx((dedupForm144Sales / volJul25Nov26) * 100, 1.4, 0.1, "Evidenced Form 144 open-market sales as % of Jul 2025-Nov 2026 volume");
+
+for (const banned of [
+  "Documented Sold",
+  "liquidated in 15–18 months",
+  "already liquidated",
+  "already sold <strong>3.59M",
+  "sold by one fund",
+  "completes the exact 1%",
+  "explains why Yuanbao drifts lower",
+  "~51% at the April"
+]) {
+  assert.ok(!html.includes(banned) && !dossier.includes(banned), `Overstated VC phrasing forbidden: ${banned}`);
+}
 assert.ok(
   html.includes('id="vc-overhang"') &&
-  html.includes("3,804,028") && html.includes("1,842,026") && html.includes("1,962,002") &&
-  html.includes("7,550,405") && html.includes("1,631,213") && html.includes("233,007") &&
-  html.includes("3,593,215") &&
-  dossier.includes("3,804,028") && dossier.includes("1,962,002") && dossier.includes("3,593,215"),
-  "Pre-IPO VC Selling Overhang table must be synced in index.html and dossier"
+  html.includes("6,601,099") && html.includes("8,443,125") &&
+  html.includes("840,507") && html.includes("249,507") && html.includes("2,752,708") &&
+  html.includes("3,593,215") && html.includes("233,007") &&
+  html.includes("54.9%") && html.includes("17.68M") && html.includes("11.39") && html.includes("+15.7%") &&
+  dossier.includes("6,601,099") && dossier.includes("8,443,125") &&
+  dossier.includes("840,507") && dossier.includes("249,507") && dossier.includes("2,752,708") &&
+  dossier.includes("54.9%") && dossier.includes("17.68M") && dossier.includes("$11.39") && dossier.includes("+15.7%"),
+  "Corrected Pre-IPO VC ownership-reduction table, IPO baseline, single-window volume, and balanced price path must be synced"
 );
 
 console.log("ALL VERIFICATION CHECKS PASSED:");
