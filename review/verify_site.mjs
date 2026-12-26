@@ -357,7 +357,8 @@ const recalcSlice = appCode.slice(appCode.indexOf("function initValuationSandbox
 assert.ok(!recalcSlice.includes("0.10 * catMoic + 0.23 * pBear.moic"), "payoffChart live recalc must dynamically reweight using catVal slider, not hardcoded 0.10");
 assert.ok(!/labels:\s*\[[^\]]*\\n/.test(appCode), "Chart.js labels must use string arrays instead of literal \\n newlines");
 assert.ok(!/<summary>(?!<span>)[^<]*<span class="glossary-term"/.test(html), "Accordion <summary> with inline glossary term must wrap text in a single span to prevent flex gap splitting");
-assert.ok(!/online-marketing law/i.test(html) && !/online-marketing law/i.test(appCode) && !/online-marketing law/i.test(dossier), "Leftover 'online-marketing law' phrasing must be standardized to 'online-marketing rule'");
+assert.ok(!/online-marketing law/i.test(html) && !/online-marketing law/i.test(appCode) && !/online-marketing law/i.test(dataCode) && !/online-marketing law/i.test(dossier), "Leftover 'online-marketing law' phrasing must be standardized to 'online-marketing rule' across all files");
+assert.ok(!/Sept 30(, 2026)? law/i.test(dataCode) && !/Sept 30(, 2026)? law/i.test(dossier), "Leftover 'Sept 30 law' phrasing must be standardized to 'rule'");
 assert.ok(!html.includes("Not Law"), "Press-Only filter button must not use 'Not Law'");
 assert.ok(!html.includes("founded in 2020"), "Founding year must align with 2019 incorporation / March 2020 launch");
 
@@ -371,8 +372,20 @@ for (const [name, p] of Object.entries(YB.presets)) {
   assert.ok(p.taxes[2] >= 0.123 && p.taxes[4] <= 0.131, `${name} 2029-31 operating EIT must sit inside 15% HNTE - R&D band (12.3%-13.1%)`);
 }
 const taxStoryHtml = html.slice(html.indexOf('id="tax-story"'), html.indexOf('id="offshore-cash-bridge"'));
-assert.ok(taxStoryHtml.includes("~9.9%–10.6%") && taxStoryHtml.includes("9.9%–10.5%") && taxStoryHtml.includes("12.4%–12.6% Base EIT"), "Tax cards must agree numerically with data.js dynamic tax arrays (Bear 2028 = 9.9%)");
+assert.ok(taxStoryHtml.includes("~9.9%–10.6%") && taxStoryHtml.includes("9.9%–10.5%") && taxStoryHtml.includes("12.4%–12.6% Base EIT") && taxStoryHtml.includes("+0.3% perm. items"), "Tax cards must agree numerically with data.js dynamic tax arrays (Bear 2028 = 9.9%) and +0.3% perm items");
 assert.ok(!html.includes("10.0%–10.5%") && !dossier.includes("10.0%–10.5%"), "Stale 10.0%–10.5% tax range must be updated to 9.9%–10.5% everywhere");
+assert.ok(!html.includes("+0.4% perm") && !dossier.includes("+0.4% permanent"), "Stale +0.4% perm items must be updated to exact +0.3% (¥154.4M / 10.62%)");
+
+// Recompute exact 9M 2026 operating tax and alternative interim provisioning baselines from Q3 2026 6-K
+const ebt9mRmb = 1453.034;
+const bookedTax9mExact = 202.539;
+const rd9mRmb = 316.266;
+const pureWfoe9mRmb = ebt9mRmb * 0.125 - rd9mRmb * 0.80 * 0.125; // 150.00M (10.32%)
+const wfoePlusPerm9mRmb = pureWfoe9mRmb + ebt9mRmb * 0.003;       // 154.36M (10.62%)
+approx(pureWfoe9mRmb, 150.0, 0.1, "9M 2026 pure WFOE operating tax (RMB)");
+approx(wfoePlusPerm9mRmb, 154.4, 0.1, "9M 2026 WFOE + 0.3% perm items operating tax (RMB)");
+approx(bookedTax9mExact - wfoePlusPerm9mRmb, 48.2, 0.1, "9M 2026 residual above +0.3% perm operating tax (RMB)");
+approx(bookedTax9mExact - pureWfoe9mRmb, 52.5, 0.1, "9M 2026 residual above pure WFOE operating tax (RMB)");
 
 // (b) Recompute Offshore Liquidity & WHT-Provisioned Transfer Capacity Bridge programmatically from 20-F & 6-K inputs
 const offParentCashRmb = 175.993;
@@ -396,6 +409,13 @@ const tier2HiUsd = (52.5 * 4 / 3 * 9) / m.fxUsdCny;
 const combinedLoUsd = tier1NetUsd + tier2LoUsd;
 const combinedHiUsd = tier1NetUsd + tier2HiUsd;
 
+// Alternative interim provisioning checks: 12.5% SE w/o R&D (¥181.6M) or 15% HNTE post-R&D (¥180.0M) -> ~$206M-$209M; 15% HNTE w/o R&D (¥218.0M) > ¥202.5M -> $0 Tier 2
+const alt125NoRdComb = tier1NetUsd + ((bookedTax9mExact - ebt9mRmb * 0.125) * 4 / 3 * 9) / m.fxUsdCny;
+const alt15WithRdComb = tier1NetUsd + ((bookedTax9mExact - (ebt9mRmb * 0.15 - rd9mRmb * 0.80 * 0.15)) * 4 / 3 * 9) / m.fxUsdCny;
+approx(alt125NoRdComb, 205.5, 0.3, "Alt interim 12.5% SE without R&D combined capacity (USD)");
+approx(alt15WithRdComb, 208.5, 0.3, "Alt interim 15% HNTE post-R&D combined capacity (USD)");
+assert.ok(ebt9mRmb * 0.15 > bookedTax9mExact, "15% HNTE without interim R&D must exceed 9M booked tax (leaving $0 Tier 2)");
+
 approx(offTotalUsd, 71.6, 0.1, "Bridge Row 1: Offshore unrestricted liquid assets (USD)");
 approx(offPureCashUsd, 26.6, 0.1, "Bridge Row 1 component: pure cash & equivalents");
 approx(offTimeDepUsd, 22.7, 0.1, "Bridge Row 1 component: time deposits");
@@ -414,6 +434,10 @@ assert.ok(
   bridgeHtml.includes("Tier 1 — Disclosed Baseline (Audited FY2025 Inflows Less 2026 Returns)") &&
   !html.includes("from audited FY2025 disclosures alone") &&
   !dossier.includes("from audited FY2025 disclosures alone") &&
+  !html.includes("~$218M–$225M") &&
+  !dossier.includes("~$218M–$225M") &&
+  bridgeHtml.includes("~$206M–$209M") &&
+  dossier.includes("~$206M–$209M") &&
   bridgeHtml.includes("Tier 2 — Separated Illustrative FY2026 Upside Hypothesis") &&
   bridgeHtml.includes("$71.6M") &&
   bridgeHtml.includes("$26.6M") &&

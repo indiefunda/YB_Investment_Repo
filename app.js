@@ -159,7 +159,7 @@ function initRegExplorer() {
           </div>
           <span class="badge ${badgeClass(r.impact)}">${escapeHtml(r.impactLabel)}</span>
         </div>
-        <h5 class="reg-rule">${escapeHtml(r.rule)}</h5>
+        <h4 class="reg-rule">${escapeHtml(r.rule)}</h4>
         <p class="reg-impact"><strong>Summary:</strong> ${escapeHtml(r.summary)}</p>
         <p class="reg-impact" style="margin-top:0.35rem;"><strong>Author Assessment (Yuanbao):</strong> ${escapeHtml(r.ybDetail)}</p>
         <div class="reg-players">
@@ -1263,7 +1263,7 @@ function initGlossaryTooltips() {
     pop.className = "glossary-popover";
     pop.setAttribute("role", "tooltip");
     pop.hidden = true;
-    document.body.appendChild(pop);
+    (document.querySelector("main") || document.body).appendChild(pop);
   }
 
   let activeEl = null;

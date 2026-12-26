@@ -1,6 +1,6 @@
 /* ==========================================================================
    YUANBAO (NASDAQ: YB) — Structured Dataset
-   - 52-Card Regulatory Reading Index (1 law in 32 cards / 4 official P&C documents in 3 cards / 9 reported draft themes / 8 reported memo examples)
+   - 52-Card Regulatory Reading Index (1 cross-industry rule in 32 cards / 4 official P&C documents in 3 cards / 9 reported draft themes / 8 reported memo examples)
    - Quarterly Series (FY2023–FY2025 Audited 20-F; Q1–Q3 2026 Unaudited 6-K)
    - Peer Datasets: Waterdrop (NYSE: WDH) & ZhongAn (HKEX: 6060)
    - Plain-English Glossary Dictionary (Hover / Tap Tooltips)
@@ -187,7 +187,7 @@ window.YB_DATA = {
     rule88: { title: "金办发〔2026〕88号 — P&C Expense Notice", text: "《国家金融监督管理总局办公厅关于加强财产保险公司费用分摊管理工作的通知》. Issued November 6, published November 13, 2026. Requires insurers to allocate and audit expenses by product and channel inside finance and actuarial IT systems. It supports Bao Xing He Yi enforcement; it does not ban tech or advertising fees." },
     doccode: { title: "How to read a Chinese document number", text: "金 refers to the NFRA. 金发 is an NFRA notice, 金规 an NFRA rule, and 金办发 a General Office notice. The year and serial number follow. Thus 金发〔2025〕36号 is a 2025 notice numbered 36—not Article 36." },
     pressdraft: { title: "Reported consultation draft", text: "A proposed rule described by financial media before a final official text is published. It is not enforceable law and the wording may change. This report labels nine themes from the reported 'Ten Don'ts' internet-insurance draft as press-only." },
-    pressmemo: { title: "Reported internal memo", text: "An internal regulator notice described by media but not published on the regulator's website. It signals supervisory priorities, but is not a public rule. This report separates eight reported examples from the official P&C documents and the online-marketing law." },
+    pressmemo: { title: "Reported internal memo", text: "An internal regulator notice described by media but not published on the regulator's website. It signals supervisory priorities, but is not a public rule. This report separates eight reported examples from the official P&C documents and the online-marketing rule." },
     tendonts: { title: "Ten Don'ts — reported draft", text: "A reported list of ten prohibitions for online insurance conduct in a September 2026 consultation draft. This report groups them into nine themes. The draft itself was not publicly released." },
     eightministries: { title: "The eight issuing authorities", text: "PBOC, MIIT, SAMR, NFRA, CSRC, CNIPA (IP), CAC (Internet) and SAFE (FX)—the eight ministries that issued Announcement [2026] No. 9." },
     comb: { title: "Combined Ratio", text: "Used for insurance underwriters (like ZhongAn): claims paid plus operating expenses divided by premiums earned. Below 100% means underwriting makes a profit." }
@@ -201,7 +201,7 @@ window.YB_DATA = {
       ebits: [0.285, 0.27, 0.255, 0.245, 0.24],
       taxes: [0.100, 0.099, 0.128, 0.128, 0.128],
       gTerm: 0.025,
-      note: "Bear Case (23% weight — held intact post-Q3 2026 call): Revenue slows to 5.0% CAGR under P&C fee-consistency and expense-allocation rules & rising health loss ratios, EBIT trims ~11 pts from Q3 2026's 34.9% to 24.0%, dynamic operating EIT steps from 10.0%/9.9% (2027–28, 12.5% SE half-rate − R&D) to 12.8% (2029–31, 15% HNTE floored so +2.2% PRC WHT meets Pillar Two's 15% floor); $5M/yr buybacks; 6.5x EV/NOPAT."
+      note: "Bear Case (23% weight — held intact post-Q3 2026 call): Revenue slows to 5.0% CAGR under P&C fee-consistency and expense-allocation rules & rising health loss ratios, EBIT trims ~11 pts from Q3 2026's 34.9% to 24.0%, dynamic operating EIT steps from 10.0%/9.9% (2027–28, 12.5% SE half-rate − R&D) to 12.8% (2029–31, lifted so +2.2% PRC WHT lands at 14.98% ≈ Pillar Two's 15% floor); $5M/yr buybacks; 6.5x EV/NOPAT."
     },
     base: {
       label: "Base (Steady Compounder)",
@@ -223,7 +223,7 @@ window.YB_DATA = {
     }
   },
   /* 52 reading cards: 32 sep30 (39 Arts.) + 3 pc_official + 9 draft + 8 nov25.
-     These are not 52 laws: one cross-industry law, four official NFRA P&C documents and two press reports. */
+     These are not 52 rules: one cross-industry rule, four official NFRA P&C documents and two press reports. */
   regulations: [
     /* === OFFICIAL NFRA P&C DOCUMENTS (3 cards covering 4 documents: 88, 9, and 36/68) === */
     {
@@ -512,7 +512,7 @@ window.YB_DATA = {
       impact: "neg", impactLabel: "Negative (Med-High — Key Art.)",
       rule: "No 'Low-Risk/No-Cost' Hype or One-Sided First-Month Discounts",
       summary: "Bans false claims, exaggerated insurance payouts or comparisons to bank deposits (clause 4), using words like 'low-risk' or 'no-cost' (clause 7), and hyping a cheap first installment without clearly showing later payments (clause 6).",
-      ybDetail: "The #1 headwind in the Sept 30, 2026 law. Short-term medical insurance across China leaned heavily on cheap first-month ads; dropping them lowers top-of-funnel sign-ups starting Q4 2026.",
+      ybDetail: "The #1 headwind in the Sept 30, 2026 rule. Short-term medical insurance across China leaned heavily on cheap first-month ads; dropping them lowers top-of-funnel sign-ups starting Q4 2026.",
       players: ["Yuanbao (Med-High)", "Waterdrop (High)", "AntSure/WeSure (Med-High)", "Huize (Low)"]
     },
     {
