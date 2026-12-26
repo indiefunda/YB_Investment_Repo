@@ -131,7 +131,7 @@ function initRegExplorer() {
     });
 
     if (countEl) {
-      countEl.textContent = `Showing ${items.length} of ${window.YB_DATA.regulations.length} cards — reading index only: one 39-article online-marketing rule (32 cards); four official NFRA P&C documents (3 cards); 17 press-only cards (not official rules).`;
+      countEl.textContent = `Showing ${items.length} of ${window.YB_DATA.regulations.length} cards — 32 Online Marketing Rule articles, 3 official NFRA P&C document cards, and 17 press-reported items.`;
     }
 
     if (items.length === 0) {
@@ -161,7 +161,7 @@ function initRegExplorer() {
         </div>
         <h4 class="reg-rule">${escapeHtml(r.rule)}</h4>
         <p class="reg-impact"><strong>Summary:</strong> ${escapeHtml(r.summary)}</p>
-        <p class="reg-impact" style="margin-top:0.35rem;"><strong>Author Assessment (Yuanbao):</strong> ${escapeHtml(r.ybDetail)}</p>
+        <p class="reg-impact" style="margin-top:0.35rem;"><strong>Impact on Yuanbao:</strong> ${escapeHtml(r.ybDetail)}</p>
         <div class="reg-players">
           ${r.players.map(p => `<span class="player-chip">${escapeHtml(p)}</span>`).join("")}
         </div>
@@ -364,7 +364,7 @@ function initCharts() {
         labels: [
           ["Catastrophe", "(Yr 3, 10%)"],
           ["Bear", "(Yr 5, 23%)"],
-          ["Expected Return", "(4-Scenario Wtd)"],
+          ["Expected Return", "(4-Scenario)"],
           ["Base", "(Yr 5, 47%)"],
           ["Bull", "(Yr 5, 20%)"]
         ],
@@ -437,12 +437,13 @@ function initCharts() {
             label: "YB S&M Spend ($M)",
             data: wc.map(x => toUsd(x.ybSm)),
             type: "line",
-            borderColor: "#0D9488",
-            backgroundColor: "#0D9488",
+            borderColor: "#F59E0B",
+            backgroundColor: "#F59E0B",
+            pointBackgroundColor: "#F59E0B",
             pointBorderColor: "#FFFFFF",
             pointBorderWidth: 1.5,
-            borderWidth: 2.5,
-            pointRadius: 4,
+            borderWidth: 2.8,
+            pointRadius: 4.2,
             tension: 0.2,
             fill: false,
             order: 1
@@ -566,6 +567,7 @@ function initCharts() {
 function initIndustryCharts() {
   if (typeof Chart === "undefined" || !window.YB_DATA || !window.YB_DATA.industryReport) return;
   const r = window.YB_DATA.industryReport;
+  const fx = window.YB_DATA.meta.fxUsdCny;
   const legendBottom = { position: "bottom", labels: { boxWidth: 11, padding: 10, font: { size: 10.5 } } };
   const pctTick = v => `${v}%`;
 
@@ -578,8 +580,8 @@ function initIndustryCharts() {
         datasets: [
           {
             type: "bar",
-            label: "Internet premiums (RMB bn)",
-            data: r.premiumSeries.premiumsRmbB,
+            label: "Internet premiums ($B)",
+            data: r.premiumSeries.premiumsRmbB.map(v => +(v / fx).toFixed(1)),
             backgroundColor: "#2563EB",
             borderRadius: 5,
             yAxisID: "y",
@@ -589,10 +591,13 @@ function initIndustryCharts() {
             type: "line",
             label: "Penetration (% of total premiums)",
             data: r.premiumSeries.penetrationPct,
-            borderColor: "#047857",
-            backgroundColor: "#047857",
-            borderWidth: 2.5,
-            pointRadius: 3.5,
+            borderColor: "#F59E0B",
+            backgroundColor: "#F59E0B",
+            pointBackgroundColor: "#F59E0B",
+            pointBorderColor: "#FFFFFF",
+            pointBorderWidth: 1.5,
+            borderWidth: 2.8,
+            pointRadius: 4.2,
             tension: 0.2,
             yAxisID: "y1",
             order: 1
@@ -609,7 +614,7 @@ function initIndustryCharts() {
             callbacks: {
               label: ctx => ctx.dataset.yAxisID === "y1"
                 ? `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(1)}%`
-                : `${ctx.dataset.label}: RMB ${ctx.parsed.y.toFixed(1)}bn`
+                : `${ctx.dataset.label}: $${ctx.parsed.y.toFixed(1)}B`
             }
           }
         },
@@ -618,7 +623,7 @@ function initIndustryCharts() {
           y: {
             beginAtZero: true,
             grid: { color: "#E2E8F0" },
-            ticks: { callback: v => `RMB ${v}B` }
+            ticks: { callback: v => `$${v}B` }
           },
           y1: {
             position: "right",
@@ -836,7 +841,7 @@ function initIndustryCharts() {
       data: {
         labels: ["Online-only households", "Hybrid online + offline"].map(wrapLabel),
         datasets: [{
-          label: "Households spending at least RMB 5,000 a year",
+          label: "Households spending at least ~$750/yr",
           data: [r.spending.onlineOnly5000, r.spending.hybrid5000],
           backgroundColor: ["#60A5FA", "#047857"],
           borderRadius: 5
@@ -961,7 +966,7 @@ function initZaCharts() {
           tooltip: {
             callbacks: {
               label: ctx => {
-                const note = (ctx.datasetIndex === 1 && ctx.dataIndex === 2) ? " (incl. inv. gains; 4.5% uw)" : "";
+                const note = (ctx.datasetIndex === 1 && ctx.dataIndex === 2) ? " (incl. inv. gains; 4.5% underwriting)" : "";
                 return `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(1)}%${note}`;
               }
             }
@@ -1224,7 +1229,7 @@ function initValuationSandbox() {
       payoffChartInstance.data.labels = [
         ["Catastrophe", `(Yr 3, ${catVal.toFixed(0)}%)`],
         customIdx === 1 ? ["Custom", `(Yr 5, ${fmtPct(wBear)})`] : ["Bear", `(Yr 5, ${fmtPct(wBear)})`],
-        ["Expected Return", "(4-Scenario Wtd)"],
+        ["Expected Return", "(4-Scenario)"],
         customIdx === 3 ? ["Custom", `(Yr 5, ${fmtPct(wBase)})`] : ["Base", `(Yr 5, ${fmtPct(wBase)})`],
         customIdx === 4 ? ["Custom", `(Yr 5, ${fmtPct(wBull)})`] : ["Bull", `(Yr 5, ${fmtPct(wBull)})`]
       ];

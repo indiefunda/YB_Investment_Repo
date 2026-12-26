@@ -1304,7 +1304,22 @@ footer.site-footer p { margin: 0 0 0.75rem; line-height: 1.62; }
   .sm-track { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {
-  .masthead-inner { padding: 0.65rem 1rem; }
+  .masthead-inner { padding: 0.55rem 1rem; gap: 0.35rem; }
+  .nav-links {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    width: 100%;
+    gap: 0.2rem;
+    padding-bottom: 0.1rem;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a { flex-shrink: 0; white-space: nowrap; }
+  #vc-overhang table { min-width: 760px; }
+  #offshore-cash-bridge table { min-width: 620px; }
+  #cash-capital-returns .table-container table { min-width: 580px; }
+  #regulation .table-container table { min-width: 680px; }
   .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .scenario-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .two-col, .three-col, .four-col, .people-grid, .tax-stair { grid-template-columns: minmax(0, 1fr); }

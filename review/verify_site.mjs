@@ -280,12 +280,12 @@ assert.ok(html.includes("Already taking share in a crowded market") && !html.inc
 assert.ok(html.includes("Waterdrop was founded in 2016—three years before Yuanbao") && !html.includes("That is evidence it can win share"), "Competition paragraph must give Waterdrop's earlier founding and drop the editorial qualifier");
 assert.ok(html.includes("share of buyers naming the channel") && html.includes("not market share") && html.includes("multiple answers allowed"), "Channel chart must explain that overlapping multi-response percentages are not market share");
 assert.ok(!html.includes("2. Intermediaries win new online purchases"), "Channel chart headline must not imply exclusive market share");
-assert.ok(html.includes("What the 2025 report shows: six charts") && html.includes("RMB 702.8B in 2025E"), "Industry section must lead with the 2025 report's published figures");
+assert.ok(html.includes("What the 2025 report shows: six charts") && html.includes("$105.2B in 2025E"), "Industry section must lead with the 2025 report's published figures in USD");
 assert.ok(html.includes("survey n=4,054") && html.includes("co-authored with Yuanbao"), "2025 evidence must disclose its survey basis and conflict");
 assert.ok(!html.includes("This is medium-term potential, not a current-quarter catalyst."), "The repetitive valuation/caveat paragraph must be removed");
 assert.ok(html.includes("17.3% six-year CAGR") && html.includes("largest independent distributor and second-largest overall distributor"), "Industry thesis key growth and competitive proof points must appear");
 
-// Peer benchmark (WDH canonical Dec 24, 2026 @ $12.16 YB / $1.00 WDH)
+// Peer benchmark (WDH Dec 24, 2026 @ $12.16 YB / $1.00 WDH)
 assert.ok(html.includes('id="peer-benchmark"'), "The detailed YB-vs-WDH peer benchmark must be present");
 const wdhTabIdx = html.indexOf('id="tab-wdh"');
 const benchmarkIdx = html.indexOf('id="peer-benchmark"');
@@ -296,9 +296,9 @@ assert.ok(html.includes('id="wdhSmRevChart"') && html.includes('id="wdhCostStack
 assert.ok(YB.wdhCompare && YB.wdhCompare.quarters.length === 5, "YB_DATA.wdhCompare must hold 5 quarters");
 assert.ok(!html.includes("$381.0M short-term loans") && !html.includes("$20.6M lease liabilities"), "Currency unit typo ($381.0M/$20.6M instead of RMB) must be fixed");
 assert.ok(html.includes("<strong>$57.0M</strong> short-term loans") && html.includes("<strong>$3.1M</strong> lease liabilities") && html.includes("$60.1M"), "WDH debt note must show exact USD equivalents ($57.0M + $3.1M = $60.1M)");
-assert.ok(html.includes("364.95M") && html.includes("3,649.5M ord."), "Peer table must use WDH Q3 2026 diluted ADSs, not the Q2 2026 count");
+assert.ok(html.includes("364.95M") && html.includes("3,649.5M ord."), "Peer table must use WDH Q3 2026 diluted ADSs");
 assert.ok(!html.includes("$367.3M") && !html.includes("$189.8M"), "Stale WDH Q2 2026 diluted market cap / EV must not remain in peer tables");
-assert.ok(html.includes("2.46×") && html.includes("4.56×") && html.includes("46% cheaper"), "Peer GAAP P/E comparison must use canonical Dec 24, 2026 close");
+assert.ok(html.includes("2.46×") && html.includes("4.56×") && html.includes("46% cheaper"), "Peer GAAP P/E comparison must use Dec 24, 2026 close");
 assert.ok(html.includes("0.15×") && html.includes("2.92× current-cash-only") && html.includes("0.31×"), "Peer EV/EBITDA and EV/FCF must use Dec 24, 2026 WDH close and 6.6809 FX");
 assert.ok(html.includes("giving $186.7M EV") && !html.includes("giving $194.6M EV"), "WDH current-cash-only EV must reflect Dec 24 $1.00 price and 6.6809 FX");
 assert.ok(!html.includes("compressing GAAP net profit") && html.includes("Operating profit still rose +20.8%"), "Waterdrop net-profit wording must not attribute the GAAP decline to S&M");
@@ -324,13 +324,15 @@ const usInsIdx = html.indexOf("Cash &amp; <span class=\"glossary-term\" tabindex
 assert.ok(usInsIdx > -1, "US Insurtech table heading must exist");
 const beforeUsIns = html.slice(Math.max(0, usInsIdx - 3000), usInsIdx);
 assert.ok(!beforeUsIns.includes('class="two-col"'), "US Insurtech table must NOT be nested inside .two-col");
-assert.ok(YB.glossary && Object.keys(YB.glossary).length === 41, "YB.glossary must contain 41 plain-English entries");
+assert.ok(YB.glossary && Object.keys(YB.glossary).length === 45, "YB.glossary must contain 45 plain-English entries");
 assert.ok(appCode.includes("initGlossaryTooltips"), "app.js must define initGlossaryTooltips");
 assert.ok(
   html.includes('data-term="etr"') && html.includes('data-term="eit"') &&
   html.includes('data-term="proforma"') && html.includes('data-term="ar"') &&
-  html.includes('data-term="base_irr_split"') && html.includes('data-term="hnte"'),
-  "index.html must bind ETR, EIT, proforma, AR, base_irr_split, and HNTE tooltips"
+  html.includes('data-term="base_irr_split"') && html.includes('data-term="hnte"') &&
+  html.includes('data-term="adtv"') && html.includes('data-term="gwp"') &&
+  html.includes('data-term="rsu"') && html.includes('data-term="cac"'),
+  "index.html must bind ETR, EIT, proforma, AR, base_irr_split, HNTE, ADTV, GWP, RSU, and CAC tooltips"
 );
 for (const key of ["nfra","pc","nonauto","mkt2026","rule36","rule68","rule9","rule88","doccode","pressdraft","pressmemo","tendonts","eightministries"]) {
   assert.ok(YB.glossary[key], `Missing regulatory glossary entry: ${key}`);
@@ -388,7 +390,7 @@ const basePriceOnlyCagr = (Math.pow(base.tvUsd / m.priceUsd, 1 / 5) - 1) * 100;
 const baseDivPts = base.irr * 100 - basePriceOnlyCagr;
 approx(basePriceOnlyCagr, 51.5, 0.1, "Base 5-yr price-only CAGR");
 approx(baseDivPts, 8.2, 0.1, "Base dividend contribution to IRR (pts/yr)");
-assert.ok(YB.glossary.base_irr_split.text.includes("+51.5%/yr") && YB.glossary.base_irr_split.text.includes("+8.2 percentage points/yr"), "base_irr_split tooltip must match computed price vs. dividend IRR split");
+assert.ok(YB.glossary.base_irr_split.text.includes("+51.5%/yr") && YB.glossary.base_irr_split.text.includes("+8.2 percentage points/yr") && !YB.glossary.base_irr_split.text.startsWith("Yes"), "base_irr_split tooltip must state price vs. dividend split cleanly without chat-reply phrasing");
 
 // Verify Sept 16, 2026 Form 4 SBC grant math
 const sept16AdsTotal = (1219362 + 930000) / 6; // 203,227 RSUs + 155,000 options = 358,227 ADSs
@@ -408,11 +410,11 @@ for (const [name, p] of Object.entries(YB.presets)) {
 }
 const taxStoryHtml = html.slice(html.indexOf('id="tax-story"'), html.indexOf('id="quarterlyChart"'));
 assert.ok(
-  taxStoryHtml.includes("~10.3%") && taxStoryHtml.includes("9.9%–10.5%") &&
-  taxStoryHtml.includes("~12.5% Base EIT") && taxStoryHtml.includes("$22.5M") &&
+  taxStoryHtml.includes("~10.3%") &&
+  taxStoryHtml.includes("~12.5% Base EIT") && taxStoryHtml.includes("$22.8M") &&
   taxStoryHtml.includes("$30.3M") && taxStoryHtml.includes("$7.5M above") &&
   taxStoryHtml.includes("7.6%") && taxStoryHtml.includes("66.9%") && taxStoryHtml.includes("94") &&
-  taxStoryHtml.includes("rounded ~15% floor approximation"),
+  taxStoryHtml.includes("rounded to the ~15% floor"),
   "Tax cards must present single central USD numbers, HNTE renewal proof, and Bear rounded ~15% floor label"
 );
 assert.ok(YB.glossary.hnte.text.includes("R&D ≥ 3%") && YB.glossary.hnte.text.includes("R&D staff ≥ 10%") && YB.glossary.hnte.text.includes("94 software copyrights"), "HNTE glossary popup must state official renewal rules and Yuanbao actuals");
@@ -564,10 +566,22 @@ for (const banned of [
   "Wtd-CF",
   "avg scen",
   "Q2 2026 dip is retained",
-  "(balanced, non-causal)"
+  "(balanced, non-causal)",
+  "Yes—dividends",
+  "trimmed Catastrophe",
+  "held intact post-Q3",
+  "not the 367.33M",
+  "pre-Q3 2026 excess-cash target",
+  "¥788.1M",
+  "¥219.1M",
+  "$172.7M",
+  "4-Scenario Wtd",
+  "Canonical anchor",
+  "Non-Double-Counting"
 ]) {
-  assert.ok(!html.includes(banned) && !dossier.includes(banned), `Forbidden or jargon phrasing must not appear: ${banned}`);
+  assert.ok(!html.includes(banned) && !dossier.includes(banned) && !dataCode.includes(banned) && !appCode.includes(banned), `Forbidden, chat-reply, changelog, or stale phrasing must not appear: ${banned}`);
 }
+assert.ok(html.includes("$172.8M") && dossier.includes("$172.8M"), "FY2023 Top 3 customer concentration total must equal exact rounded USD sum $172.8M");
 assert.ok(
   html.includes('id="vc-overhang"') &&
   html.includes("6,601,099") && html.includes("8,443,125") &&
