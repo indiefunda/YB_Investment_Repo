@@ -295,7 +295,7 @@ assert.ok(/id="tabbtn-wdh"[^>]*class="tab-btn active"|class="tab-btn active"[^>]
 assert.ok(html.includes('id="wdhSmRevChart"') && html.includes('id="wdhCostStackChart"'), "Waterdrop comparison Chart.js canvases must be present");
 assert.ok(YB.wdhCompare && YB.wdhCompare.quarters.length === 5, "YB_DATA.wdhCompare must hold 5 quarters");
 assert.ok(!html.includes("$381.0M short-term loans") && !html.includes("$20.6M lease liabilities"), "Currency unit typo ($381.0M/$20.6M instead of RMB) must be fixed");
-assert.ok(html.includes("RMB 381.0M ($57.0M)") && html.includes("RMB 20.6M ($3.1M)"), "WDH debt note must show RMB and USD equivalents at 6.6809 FX");
+assert.ok(html.includes("<strong>$57.0M</strong> short-term loans") && html.includes("<strong>$3.1M</strong> lease liabilities") && html.includes("$60.1M"), "WDH debt note must show exact USD equivalents ($57.0M + $3.1M = $60.1M)");
 assert.ok(html.includes("364.95M") && html.includes("3,649.5M ord."), "Peer table must use WDH Q3 2026 diluted ADSs, not the Q2 2026 count");
 assert.ok(!html.includes("$367.3M") && !html.includes("$189.8M"), "Stale WDH Q2 2026 diluted market cap / EV must not remain in peer tables");
 assert.ok(html.includes("2.46×") && html.includes("4.56×") && html.includes("46% cheaper"), "Peer GAAP P/E comparison must use canonical Dec 24, 2026 close");
@@ -304,16 +304,34 @@ assert.ok(html.includes("giving $186.7M EV") && !html.includes("giving $194.6M E
 assert.ok(!html.includes("compressing GAAP net profit") && html.includes("Operating profit still rose +20.8%"), "Waterdrop net-profit wording must not attribute the GAAP decline to S&M");
 assert.ok(!html.includes("thicker trading liquidity"), "Unsupported WDH liquidity claim must not remain");
 
-// 8. Handoff Spec Automated Checks
+// 8. Handoff Spec & Editorial Overhaul Automated Checks
 assert.ok(!/oscar|oscr/i.test(html) && !/oscar|oscr/i.test(dossier), "Oscar Health must be removed from index.html and dossier");
-assert.ok(html.includes("-$43.7M") && html.includes("18.6%") && html.includes("9M: 6.2%") && html.includes("LMND-Shareholder-Letter-Q3-2026.pdf") && html.includes("maxq32026-earningsreleasex.htm"), "US Insurtech Q3 2026 figures and source links for LMND, EVER, MAX must appear");
+assert.ok(
+  html.includes("&minus;13.0% <em>(&minus;13.8%)</em>") &&
+  html.includes("+2.2% <em>(+0.4%)</em>") &&
+  html.includes("6.9% <em>(7.8%)</em>") &&
+  html.includes("18.6% <em>(15.6%)</em>") &&
+  html.includes("5.7% <em>(6.2%)</em>") &&
+  html.includes("LMND-Shareholder-Letter-Q3-2026.pdf") &&
+  html.includes("maxq32026-earningsreleasex.htm"),
+  "US Insurtech table must use uniform apples-to-apples Q3 & 9M 2026 figures for YB, LMND, EVER, MAX"
+);
+assert.ok(
+  dossier.includes("−13.0% *(−13.8%)*") && dossier.includes("+2.2% *(+0.4%)*") && dossier.includes("5.7% *(6.2%)*"),
+  "Dossier US Insurtech table must mirror uniform Q3 & 9M 2026 figures"
+);
 const usInsIdx = html.indexOf("Cash &amp; <span class=\"glossary-term\" tabindex=\"0\" data-term=\"sbc\">SBC</span> Discipline vs. U.S. Insurtechs");
 assert.ok(usInsIdx > -1, "US Insurtech table heading must exist");
 const beforeUsIns = html.slice(Math.max(0, usInsIdx - 3000), usInsIdx);
 assert.ok(!beforeUsIns.includes('class="two-col"'), "US Insurtech table must NOT be nested inside .two-col");
-assert.ok(YB.glossary && Object.keys(YB.glossary).length === 38, "YB.glossary must contain 38 plain-English entries");
+assert.ok(YB.glossary && Object.keys(YB.glossary).length === 41, "YB.glossary must contain 41 plain-English entries");
 assert.ok(appCode.includes("initGlossaryTooltips"), "app.js must define initGlossaryTooltips");
-assert.ok(html.includes('data-term="etr"') && html.includes('data-term="eit"'), "index.html must wrap ETR/EIT in glossary tooltips");
+assert.ok(
+  html.includes('data-term="etr"') && html.includes('data-term="eit"') &&
+  html.includes('data-term="proforma"') && html.includes('data-term="ar"') &&
+  html.includes('data-term="base_irr_split"') && html.includes('data-term="hnte"'),
+  "index.html must bind ETR, EIT, proforma, AR, base_irr_split, and HNTE tooltips"
+);
 for (const key of ["nfra","pc","nonauto","mkt2026","rule36","rule68","rule9","rule88","doccode","pressdraft","pressmemo","tendonts","eightministries"]) {
   assert.ok(YB.glossary[key], `Missing regulatory glossary entry: ${key}`);
   assert.ok(html.includes(`data-term="${key}"`), `Regulatory term ${key} must be bound in the page`);
@@ -344,7 +362,7 @@ assert.ok(html.includes("fgk.chinatax.gov.cn") && html.includes("ird.gov.hk") &&
 assert.ok(html.includes("Cloudflare Web Analytics"), "Cloudflare Web Analytics disclosure must appear in index.html");
 assert.ok(!/netlify/i.test(readme) && !/netlify/i.test(dossier) && !/netlify/i.test(html), "No Netlify references should remain in README, dossier, or index.html");
 
-// 9. Markup, Chart & UI Integrity Guards
+// 9. Markup, Chart, UX & UI Integrity Guards
 const divOpens = (html.replace(/<!--[\s\S]*?-->/g, "").match(/<div\b/g) || []).length;
 const divCloses = (html.replace(/<!--[\s\S]*?-->/g, "").match(/<\/div>/g) || []).length;
 assert.equal(divOpens, divCloses, `Unbalanced <div> tags in index.html: ${divOpens} opens vs ${divCloses} closes`);
@@ -361,6 +379,23 @@ assert.ok(!/online-marketing law/i.test(html) && !/online-marketing law/i.test(a
 assert.ok(!/Sept 30(, 2026)? law/i.test(dataCode) && !/Sept 30(, 2026)? law/i.test(dossier), "Leftover 'Sept 30 law' phrasing must be standardized to 'rule'");
 assert.ok(!html.includes("Not Law"), "Press-Only filter button must not use 'Not Law'");
 assert.ok(!html.includes("founded in 2020"), "Founding year must align with 2019 incorporation / March 2020 launch");
+assert.ok(html.includes("How Yuanbao Actually Makes Money: Three Distinct Engines") && html.includes('id="evolution-2026"'), "Part 01 must include Three Distinct Engines and evergreen 2026 Evolution section");
+assert.ok(html.includes("sm-col sm-g1") && html.includes("sm-col sm-g5 best"), "Operating leverage cards must include progressive color grades");
+assert.ok(html.includes("Where Every $100 of Revenue Goes") && html.includes("Q1 2024 – Q3 2026 &bull; USD Millions"), "Charts must be presented in USD across the site");
+
+// Verify Base IRR price vs. dividend return split
+const basePriceOnlyCagr = (Math.pow(base.tvUsd / m.priceUsd, 1 / 5) - 1) * 100;
+const baseDivPts = base.irr * 100 - basePriceOnlyCagr;
+approx(basePriceOnlyCagr, 51.5, 0.1, "Base 5-yr price-only CAGR");
+approx(baseDivPts, 8.2, 0.1, "Base dividend contribution to IRR (pts/yr)");
+assert.ok(YB.glossary.base_irr_split.text.includes("+51.5%/yr") && YB.glossary.base_irr_split.text.includes("+8.2 percentage points/yr"), "base_irr_split tooltip must match computed price vs. dividend IRR split");
+
+// Verify Sept 16, 2026 Form 4 SBC grant math
+const sept16AdsTotal = (1219362 + 930000) / 6; // 203,227 RSUs + 155,000 options = 358,227 ADSs
+approx(sept16AdsTotal, 358227, 1, "Sept 16 Form 4 total insider ADS grant");
+approx((sept16AdsTotal / (m.dilutedAdsM * 1e6)) * 100, 0.76, 0.01, "Sept 16 Form 4 grant % of diluted shares");
+assert.ok(html.includes("Sept 16, 2026 insider") && html.includes("203.2k ADSs") && html.includes("0.76%"), "index.html must document the verified Sept 16 Form 4 RSU/option grant");
+assert.ok(dossier.includes("Sept 16, 2026 insider") && dossier.includes("203.2k` ADSs") && dossier.includes("0.76%"), "dossier must document the verified Sept 16 Form 4 RSU/option grant");
 
 // 10. Programmatic Consistency Checks (Dec 26 Review Upgrades)
 // (a) Scenario tax arrays must match dynamic 2027-2028 (12.5% SE - R&D) and 2029-2031 (15% HNTE - R&D) tax cards
@@ -371,23 +406,32 @@ for (const [name, p] of Object.entries(YB.presets)) {
   assert.ok(p.taxes[0] >= 0.098 && p.taxes[0] <= 0.106 && p.taxes[1] >= 0.098 && p.taxes[1] <= 0.106, `${name} 2027-28 operating EIT must sit inside 12.5% SE - R&D band (9.8%-10.6%)`);
   assert.ok(p.taxes[2] >= 0.123 && p.taxes[4] <= 0.131, `${name} 2029-31 operating EIT must sit inside 15% HNTE - R&D band (12.3%-13.1%)`);
 }
-const taxStoryHtml = html.slice(html.indexOf('id="tax-story"'), html.indexOf('id="offshore-cash-bridge"'));
-assert.ok(taxStoryHtml.includes("~9.9%–10.6%") && taxStoryHtml.includes("9.9%–10.5%") && taxStoryHtml.includes("12.4%–12.6% Base EIT") && taxStoryHtml.includes("+0.3% perm. items"), "Tax cards must agree numerically with data.js dynamic tax arrays (Bear 2028 = 9.9%) and +0.3% perm items");
-assert.ok(!html.includes("10.0%–10.5%") && !dossier.includes("10.0%–10.5%"), "Stale 10.0%–10.5% tax range must be updated to 9.9%–10.5% everywhere");
-assert.ok(!html.includes("+0.4% perm") && !dossier.includes("+0.4% permanent"), "Stale +0.4% perm items must be updated to exact +0.3% (¥154.4M / 10.62%)");
+const taxStoryHtml = html.slice(html.indexOf('id="tax-story"'), html.indexOf('id="quarterlyChart"'));
+assert.ok(
+  taxStoryHtml.includes("~10.3%") && taxStoryHtml.includes("9.9%–10.5%") &&
+  taxStoryHtml.includes("~12.5% Base EIT") && taxStoryHtml.includes("$22.5M") &&
+  taxStoryHtml.includes("$30.3M") && taxStoryHtml.includes("$7.5M above") &&
+  taxStoryHtml.includes("7.6%") && taxStoryHtml.includes("66.9%") && taxStoryHtml.includes("94") &&
+  taxStoryHtml.includes("rounded ~15% floor approximation"),
+  "Tax cards must present single central USD numbers, HNTE renewal proof, and Bear rounded ~15% floor label"
+);
+assert.ok(YB.glossary.hnte.text.includes("R&D ≥ 3%") && YB.glossary.hnte.text.includes("R&D staff ≥ 10%") && YB.glossary.hnte.text.includes("94 software copyrights"), "HNTE glossary popup must state official renewal rules and Yuanbao actuals");
 
-// Recompute exact 9M 2026 operating tax and alternative interim provisioning baselines from Q3 2026 6-K
+// Recompute exact 9M 2026 operating tax and alternative interim provisioning baselines in USD
 const ebt9mRmb = 1453.034;
 const bookedTax9mExact = 202.539;
 const rd9mRmb = 316.266;
-const pureWfoe9mRmb = ebt9mRmb * 0.125 - rd9mRmb * 0.80 * 0.125; // 150.00M (10.32%)
-const wfoePlusPerm9mRmb = pureWfoe9mRmb + ebt9mRmb * 0.003;       // 154.36M (10.62%)
-approx(pureWfoe9mRmb, 150.0, 0.1, "9M 2026 pure WFOE operating tax (RMB)");
-approx(wfoePlusPerm9mRmb, 154.4, 0.1, "9M 2026 WFOE + 0.3% perm items operating tax (RMB)");
-approx(bookedTax9mExact - wfoePlusPerm9mRmb, 48.2, 0.1, "9M 2026 residual above +0.3% perm operating tax (RMB)");
-approx(bookedTax9mExact - pureWfoe9mRmb, 52.5, 0.1, "9M 2026 residual above pure WFOE operating tax (RMB)");
+const pureWfoe9mRmb = ebt9mRmb * 0.125 - rd9mRmb * 0.80 * 0.125; // 150.00M (10.32%) -> $22.45M
+const wfoePlusPerm9mRmb = pureWfoe9mRmb + ebt9mRmb * 0.003;       // 154.36M (10.62%) -> $23.10M
+const midOp9mUsd = ((pureWfoe9mRmb + wfoePlusPerm9mRmb) / 2) / m.fxUsdCny; // $22.78M
+const bookedTax9mUsd = bookedTax9mExact / m.fxUsdCny;            // $30.32M
+const residMid9mUsd = bookedTax9mUsd - midOp9mUsd;               // $7.54M
+approx(pureWfoe9mRmb / m.fxUsdCny, 22.5, 0.1, "9M 2026 pure WFOE operating tax (USD)");
+approx(midOp9mUsd, 22.8, 0.1, "9M 2026 central operating tax est. (USD)");
+approx(bookedTax9mUsd, 30.3, 0.1, "9M 2026 booked tax (USD)");
+approx(residMid9mUsd, 7.5, 0.1, "9M 2026 tax residual above est. operating tax (USD)");
 
-// (b) Recompute Offshore Liquidity & WHT-Provisioned Transfer Capacity Bridge programmatically from 20-F & 6-K inputs
+// (b) Recompute Offshore Liquidity & WHT-Provisioned Transfer Capacity Bridge programmatically in USD
 const offParentCashRmb = 175.993;
 const offSubCashRmb = 1.842;
 const offTimeDepRmb = 151.826;
@@ -399,21 +443,18 @@ const offPureCashUsd = (offParentCashRmb + offSubCashRmb) / m.fxUsdCny;
 const offTimeDepUsd = offTimeDepRmb / m.fxUsdCny;
 const offStInvUsd = offStInvRmb / m.fxUsdCny;
 const dtlFy25NetUsd = (1300.0 * 0.90) / m.fxUsdCny;
+const indefReinvUsd = 521.9 / m.fxUsdCny;
 const capReturns2026Usd = 57.2 + 6.5 + 15.0; // $78.7M incl. full $15M authorization
 const tier1NetUsd = offTotalUsd + dtlFy25NetUsd - capReturns2026Usd;
 const tier1Coverage = tier1NetUsd / 75.0;
 const ann9mNiUsd = (1250.5 * 4 / 3) / m.fxUsdCny;
 const plannedPayoutPctOfNi = (75.0 / ann9mNiUsd) * 100;
-const tier2LoUsd = (48.0 * 4 / 3 * 9) / m.fxUsdCny;
-const tier2HiUsd = (52.5 * 4 / 3 * 9) / m.fxUsdCny;
-const combinedLoUsd = tier1NetUsd + tier2LoUsd;
-const combinedHiUsd = tier1NetUsd + tier2HiUsd;
+const tier2MidUsd = residMid9mUsd * 10 * (4 / 3) * 0.90; // ~$90.4M net
+const combinedMidUsd = tier1NetUsd + tier2MidUsd;        // ~$258.4M net
 
-// Alternative interim provisioning checks: 12.5% SE w/o R&D (¥181.6M) or 15% HNTE post-R&D (¥180.0M) -> ~$206M-$209M; 15% HNTE w/o R&D (¥218.0M) > ¥202.5M -> $0 Tier 2
 const alt125NoRdComb = tier1NetUsd + ((bookedTax9mExact - ebt9mRmb * 0.125) * 4 / 3 * 9) / m.fxUsdCny;
 const alt15WithRdComb = tier1NetUsd + ((bookedTax9mExact - (ebt9mRmb * 0.15 - rd9mRmb * 0.80 * 0.15)) * 4 / 3 * 9) / m.fxUsdCny;
-approx(alt125NoRdComb, 205.5, 0.3, "Alt interim 12.5% SE without R&D combined capacity (USD)");
-approx(alt15WithRdComb, 208.5, 0.3, "Alt interim 15% HNTE post-R&D combined capacity (USD)");
+approx((alt125NoRdComb + alt15WithRdComb) / 2, 207.0, 0.5, "Alt interim provisioning midpoint combined capacity (USD)");
 assert.ok(ebt9mRmb * 0.15 > bookedTax9mExact, "15% HNTE without interim R&D must exceed 9M booked tax (leaving $0 Tier 2)");
 
 approx(offTotalUsd, 71.6, 0.1, "Bridge Row 1: Offshore unrestricted liquid assets (USD)");
@@ -421,74 +462,70 @@ approx(offPureCashUsd, 26.6, 0.1, "Bridge Row 1 component: pure cash & equivalen
 approx(offTimeDepUsd, 22.7, 0.1, "Bridge Row 1 component: time deposits");
 approx(offStInvUsd, 22.2, 0.1, "Bridge Row 1 component: ST investments");
 approx(dtlFy25NetUsd, 175.1, 0.1, "Bridge Row 2: FY2025 WHT-provisioned DTL capacity (net USD)");
+approx(indefReinvUsd, 78.1, 0.1, "Indefinitely reinvested onshore earnings (USD)");
 approx(tier1NetUsd, 168.0, 0.1, "Bridge Tier 1 Disclosed Baseline (net USD)");
 approx(tier1Coverage, 2.24, 0.02, "Bridge Tier 1 Coverage of $75M/yr payouts");
 approx(plannedPayoutPctOfNi, 30.0, 0.3, "$75M/yr planned payout % of annualized 9M 2026 NI");
-approx(tier2LoUsd, 86, 1, "Bridge Tier 2 low upside (net USD)");
-approx(tier2HiUsd, 94, 1, "Bridge Tier 2 high upside (net USD)");
-approx(combinedLoUsd, 254, 1, "Bridge Tier 1 + Tier 2 combined low (net USD)");
-approx(combinedHiUsd, 262, 1, "Bridge Tier 1 + Tier 2 combined high (net USD)");
+approx(tier2MidUsd, 90.4, 0.5, "Bridge Tier 2 central upside (net USD)");
+approx(combinedMidUsd, 258.4, 0.6, "Bridge Tier 1 + Tier 2 combined central (net USD)");
 
-const bridgeHtml = html.slice(html.indexOf('id="offshore-cash-bridge"'), html.indexOf("Where Can Yuanbao Expand Next?"));
+const bridgeHtml = html.slice(html.indexOf('id="offshore-cash-bridge"'), html.indexOf('id="regulation"'));
 assert.ok(
-  bridgeHtml.includes("Tier 1 — Disclosed Baseline (Audited FY2025 Inflows Less 2026 Returns)") &&
+  bridgeHtml.includes("Tier 1 — Disclosed Baseline (Audited FY2025 Filings Less 2026 Returns)") &&
   !html.includes("from audited FY2025 disclosures alone") &&
   !dossier.includes("from audited FY2025 disclosures alone") &&
-  !html.includes("~$218M–$225M") &&
-  !dossier.includes("~$218M–$225M") &&
-  bridgeHtml.includes("~$206M–$209M") &&
-  dossier.includes("~$206M–$209M") &&
-  bridgeHtml.includes("Tier 2 — Separated Illustrative FY2026 Upside Hypothesis") &&
+  bridgeHtml.includes("~$207M") &&
+  dossier.includes("~$207M") &&
+  bridgeHtml.includes("Tier 2 — Illustrative FY2026 Upside Hypothesis") &&
   bridgeHtml.includes("$71.6M") &&
   bridgeHtml.includes("$26.6M") &&
   bridgeHtml.includes("$22.7M") &&
   bridgeHtml.includes("$22.2M") &&
   bridgeHtml.includes("+$175.1M") &&
-  bridgeHtml.includes("¥521.9M indefinitely reinvested onshore") &&
+  bridgeHtml.includes("$78.1M indefinitely reinvested onshore") &&
   bridgeHtml.includes("$168.0M") &&
   bridgeHtml.includes("2.24&times;") &&
-  bridgeHtml.includes("+$86M–$94M") &&
-  bridgeHtml.includes("~$254M–$262M"),
-  "#offshore-cash-bridge must match recomputed Tier 1 & Tier 2 bridge values and components"
+  bridgeHtml.includes("+$90M") &&
+  bridgeHtml.includes("~$258M"),
+  "#offshore-cash-bridge (consolidated in Part 02) must match recomputed single-number USD Tier 1 & Tier 2 values"
 );
 assert.ok(
-  dossier.includes("$168.0M") && dossier.includes("2.24×") && dossier.includes("+$86M–$94M") && dossier.includes("~$254M–$262M") && dossier.includes("¥521.9M indefinitely reinvested onshore"),
-  "Dossier offshore bridge must stay synced with recomputed Tier 1 & Tier 2 values"
+  dossier.includes("$168.0M") && dossier.includes("2.24×") && dossier.includes("+$90M") && dossier.includes("~$258M") && dossier.includes("$78.1M` indefinitely reinvested onshore"),
+  "Dossier offshore bridge must stay synced with recomputed USD Tier 1 & Tier 2 values"
 );
 
-// (c) Programmatic current vs. deferred tax reconciliation check (Q3 2026 6-K balance sheet)
-const dtlDeltaRmb = 199.730 - 169.701; // +30.029M
-const dtaDeltaRmb = 86.474 - 33.337;   // +53.137M
-const netDefTaxRmb = dtlDeltaRmb - dtaDeltaRmb; // -23.108M (net deferred tax benefit)
-const bookedTax9mRmb = 202.539;
-const impliedCurrTaxRmb = bookedTax9mRmb - netDefTaxRmb; // ~225.647M
-approx(dtlDeltaRmb, 30.0, 0.1, "9M 2026 DTL delta (RMB)");
-approx(dtaDeltaRmb, 53.1, 0.1, "9M 2026 DTA delta (RMB)");
-approx(netDefTaxRmb, -23.1, 0.1, "9M 2026 net deferred tax benefit (RMB)");
-approx(impliedCurrTaxRmb, 225.6, 0.1, "9M 2026 face-implied current tax (RMB)");
+// (c) Programmatic current vs. deferred tax reconciliation check in USD (Q3 2026 6-K balance sheet)
+const dtlDeltaUsd = (199.730 - 169.701) / m.fxUsdCny; // +$4.49M
+const dtaDeltaUsd = (86.474 - 33.337) / m.fxUsdCny;   // +$7.95M
+const netDefTaxUsd = dtlDeltaUsd - dtaDeltaUsd;       // -$3.46M
+const impliedCurrTaxUsd = bookedTax9mUsd - netDefTaxUsd; // ~$33.77M
+approx(dtlDeltaUsd, 4.5, 0.1, "9M 2026 DTL delta (USD)");
+approx(dtaDeltaUsd, 8.0, 0.1, "9M 2026 DTA delta (USD)");
+approx(netDefTaxUsd, -3.5, 0.1, "9M 2026 net deferred tax benefit (USD)");
+approx(impliedCurrTaxUsd, 33.8, 0.1, "9M 2026 face-implied current tax (USD)");
 assert.ok(
-  bridgeHtml.includes("+¥30.0M") && bridgeHtml.includes("+¥53.1M") && bridgeHtml.includes("&minus;¥23.1M net deferred tax benefit") && bridgeHtml.includes("~¥225.6M of current tax"),
-  "#offshore-cash-bridge must disclose exact deferred vs. current tax reconciliation"
+  bridgeHtml.includes("+$4.5M") && bridgeHtml.includes("+$8.0M") && bridgeHtml.includes("&minus;$3.5M net deferred benefit") && bridgeHtml.includes("~$33.8M of current tax"),
+  "#offshore-cash-bridge must disclose exact deferred vs. current tax reconciliation in USD"
 );
 assert.ok(
-  dossier.includes("−¥23.1M` net deferred tax benefit") && dossier.includes("~¥225.6M` of current tax"),
-  "Dossier must mirror exact deferred vs. current tax reconciliation"
+  dossier.includes("-$3.5M` net deferred benefit") && dossier.includes("~$33.8M` of current tax"),
+  "Dossier must mirror exact deferred vs. current tax reconciliation in USD"
 );
 
-// (d) Terminology, SEC Rule 10b-18 safe-harbor accuracy & Pre-IPO VC ownership-reduction separation
+// (d) Terminology, SEC Rule 10b-18 safe-harbor accuracy & editorial cleanliness guards
 assert.ok(!/repatriat/i.test(html) && !/repatriat/i.test(dossier), "The word 'repatriation' must not appear in index.html or dossier");
 assert.ok(!/WHT-paid/i.test(html) && !/WHT-paid/i.test(dossier), "Imprecise 'WHT-paid' label must not appear in index.html or dossier");
 assert.ok(
-  html.includes("voluntary <strong>SEC Rule 10b-18</strong> safe harbor") &&
+  html.includes("voluntary <strong>Rule 10b-18</strong> safe harbor") &&
   html.includes("steady, meaningful daily bid") &&
   !html.includes("acts as a <em>price floor</em>") &&
-  dossier.includes("voluntary **SEC Rule 10b-18** safe harbor") &&
+  dossier.includes("SEC Rule 10b-18 Safe Harbor") &&
   dossier.includes("steady, meaningful daily bid") &&
   !dossier.includes("acts as a *price floor*"),
   "Rule 10b-18 must be framed as a voluntary safe harbor with steady daily bid wording in both HTML and dossier"
 );
 
-// (e) Programmatic Pre-IPO VC separation, IPO 424B4 baseline & single-window volume checks
+// (e) Programmatic Pre-IPO VC separation, IPO 424B4 baseline, Yahoo Finance volume source & reviewer guards
 const ipo6VcOrd = 45302428 + 29796364 + 22824170 + 18211852 + 18090086 + 14362929;
 const ipoTotalOrd = 270481206;
 const fy256VcOrd = 42391300 + 29448541 + 19428260 + 18211852 + 18350955 + 14362929;
@@ -498,11 +535,11 @@ approx((fy256VcOrd / fy25TotalOrd) * 100, 51.43, 0.05, "FY2025 20-F 6-VC ownersh
 
 const dedupForm144Sales = 24277 + 100256 + 34067 + 90907; // 249,507 ADSs
 const hikeEvidenced = dedupForm144Sales + 591000;          // 840,507 ADSs
-const totalCombinedDelta = 1962002 + 1631213;              // 3,593,215 ADS-eq.
-const unspecifiedDelta = 1962002 + (949306 - (24277 + 100256 + 34067)); // 2,752,708 ADS-eq.
+const totalCombinedDelta = 1962002 + 1631213;              // 3,593,215 ADSs
+const unspecifiedDelta = 1962002 + (949306 - (24277 + 100256 + 34067)); // 2,752,708 ADSs
 assert.equal(dedupForm144Sales, 249507, "De-duplicated Form 144 past-sales total must equal 249,507 ADSs");
 assert.equal(hikeEvidenced, 840507, "HIKE directly evidenced completed sales + block must equal 840,507 ADSs");
-assert.equal(hikeEvidenced + unspecifiedDelta, totalCombinedDelta, "Evidenced + unspecified reductions must sum exactly to 3,593,215 ADS-eq.");
+assert.equal(hikeEvidenced + unspecifiedDelta, totalCombinedDelta, "Evidenced + unspecified reductions must sum exactly to 3,593,215 ADSs");
 
 const volJul25Nov26 = 17683800; // Yahoo Finance consolidated daily volume, 357 trading days
 approx((totalCombinedDelta / volJul25Nov26) * 100, 20.3, 0.1, "3.59M net reduction as % of Jul 2025-Nov 2026 volume");
@@ -517,29 +554,43 @@ for (const banned of [
   "sold by one fund",
   "completes the exact 1%",
   "explains why Yuanbao drifts lower",
-  "~51% at the April"
+  "~51% at the April",
+  "ADSs-eq.",
+  "Cl.A",
+  "cause unspecified",
+  "remaining VC concentration",
+  "≤7.76M",
+  "&le;7.76M",
+  "Wtd-CF",
+  "avg scen",
+  "Q2 2026 dip is retained",
+  "(balanced, non-causal)"
 ]) {
-  assert.ok(!html.includes(banned) && !dossier.includes(banned), `Overstated VC phrasing forbidden: ${banned}`);
+  assert.ok(!html.includes(banned) && !dossier.includes(banned), `Forbidden or jargon phrasing must not appear: ${banned}`);
 }
 assert.ok(
   html.includes('id="vc-overhang"') &&
   html.includes("6,601,099") && html.includes("8,443,125") &&
-  html.includes("840,507") && html.includes("249,507") && html.includes("2,752,708") &&
+  html.includes("840,507") && html.includes("249,507") &&
   html.includes("3,593,215") && html.includes("233,007") &&
-  html.includes("54.9%") && html.includes("17.68M") && html.includes("11.39") && html.includes("+15.7%") &&
+  html.includes("54.9%") && html.includes("17.68M") && html.includes("Yahoo Finance consolidated reported daily volume") &&
+  html.includes("No Qiming Form 144 appears on EDGAR") &&
+  html.includes("$11.39") && html.includes("+15.7%") &&
   dossier.includes("6,601,099") && dossier.includes("8,443,125") &&
-  dossier.includes("840,507") && dossier.includes("249,507") && dossier.includes("2,752,708") &&
-  dossier.includes("54.9%") && dossier.includes("17.68M") && dossier.includes("$11.39") && dossier.includes("+15.7%"),
-  "Corrected Pre-IPO VC ownership-reduction table, IPO baseline, single-window volume, and balanced price path must be synced"
+  dossier.includes("840,507") && dossier.includes("249,507") &&
+  dossier.includes("54.9%") && dossier.includes("17.68M") && dossier.includes("Yahoo Finance consolidated reported daily volume") &&
+  dossier.includes("No Qiming Form 144 appears on EDGAR") &&
+  dossier.includes("$11.39") && dossier.includes("+15.7%"),
+  "Compact Pre-IPO VC overhang table, Yahoo Finance volume source, conditional Qiming Form 144 note, and balanced price path must be synced"
 );
 
 console.log("ALL VERIFICATION CHECKS PASSED:");
 console.log(`  Entry: $${m.priceUsd.toFixed(2)}/ADS (${m.marketPriceDate} close) | Spot FX: ${m.fxUsdCny} CNY/USD`);
 console.log(`  Bear: $${bear.tvUsd.toFixed(2)} (+${(bear.irr * 100).toFixed(1)}% IRR, ${bear.moic.toFixed(2)}x)`);
-console.log(`  Base: $${base.tvUsd.toFixed(2)} (+${(base.irr * 100).toFixed(1)}% IRR, ${base.moic.toFixed(2)}x)`);
+console.log(`  Base: $${base.tvUsd.toFixed(2)} (+${(base.irr * 100).toFixed(1)}% IRR [${basePriceOnlyCagr.toFixed(1)}% price + ${baseDivPts.toFixed(1)} pts divs], ${base.moic.toFixed(2)}x)`);
 console.log(`  Bull: $${bull.tvUsd.toFixed(2)} (+${(bull.irr * 100).toFixed(1)}% IRR, ${bull.moic.toFixed(2)}x)`);
-console.log(`  4-State: +${wtdCfIrr.toFixed(1)}% Wtd-CF IRR | ${expMoic.toFixed(2)}x Exp MOIC (+${annExpMoic.toFixed(1)}% 5Y ann) | +${avgScenIrr.toFixed(1)}% Avg Scen IRR | ${asymRatio.toFixed(2)}x Asym`);
-console.log(`  2-State Sandbox Default: +${(base.expIrr * 100).toFixed(1)}% (${base.expMoic.toFixed(2)}x)`);
+console.log(`  4-Scenario: +${wtdCfIrr.toFixed(1)}%/yr | ${expMoic.toFixed(2)}x Return (+${annExpMoic.toFixed(1)}% 5Y equiv) | +${avgScenIrr.toFixed(1)}% Avg Scen IRR | ${asymRatio.toFixed(2)}x Asym`);
+console.log(`  2-Scenario Sandbox Default: +${(base.expIrr * 100).toFixed(1)}% (${base.expMoic.toFixed(2)}x)`);
 console.log(`  Base 0.0x No-Re-Rating: $${baseZero.tvUsd.toFixed(2)} (+${(baseZero.irr * 100).toFixed(1)}% IRR)`);
-console.log(`  Offshore Bridge: Tier 1 Disclosed = $${tier1NetUsd.toFixed(1)}M (${tier1Coverage.toFixed(2)}x) | Tier 1+2 Illustrative = $${combinedLoUsd.toFixed(0)}M-$${combinedHiUsd.toFixed(0)}M | Face Def Tax = ${netDefTaxRmb.toFixed(1)}M RMB (Implied Curr Tax = ${impliedCurrTaxRmb.toFixed(1)}M RMB)`);
+console.log(`  Offshore Bridge (USD): Tier 1 = $${tier1NetUsd.toFixed(1)}M (${tier1Coverage.toFixed(2)}x) | Tier 1+2 = ~$${combinedMidUsd.toFixed(0)}M | Face Def Tax = ${netDefTaxUsd.toFixed(1)}M USD (Implied Curr Tax = $${impliedCurrTaxUsd.toFixed(1)}M)`);
 console.log(`  20,000 Monte-Carlo slider samples: 100% finite | 52 regulatory reading cards (32/3/9/8): 100% sourced | ${Object.keys(YB.glossary).length} glossary terms.`);

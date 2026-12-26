@@ -246,7 +246,9 @@ function initCharts() {
   Chart.defaults.font.family = "'Inter', sans-serif";
   Chart.defaults.color = "#475569";
 
-  // Chart A: Quarterly Revenue, S&M, Net Income (RMB Millions)
+  // Chart A: Quarterly Revenue Mix, S&M, Net Income (USD Millions at central spot FX)
+  const fx = window.YB_DATA.meta.fxUsdCny;
+  const toUsd = v => +(v / fx).toFixed(1);
   const qCtx = document.getElementById("quarterlyChart");
   if (qCtx) {
     const qs = window.YB_DATA.quarters;
@@ -256,49 +258,55 @@ function initCharts() {
         labels: qs.map(x => x.q),
         datasets: [
           {
-            label: "System Services (RMB M)",
-            data: qs.map(x => x.sys),
-            backgroundColor: "#2563EB",
+            label: "System Services ($M)",
+            data: qs.map(x => toUsd(x.sys)),
+            backgroundColor: "#1E3A8A",
             borderRadius: 3,
             stack: "rev",
-            order: 2
+            order: 3
           },
           {
-            label: "Insurance Distribution (RMB M)",
-            data: qs.map(x => x.dist),
-            backgroundColor: "#93C5FD",
+            label: "Insurance Distribution ($M)",
+            data: qs.map(x => toUsd(x.dist)),
+            backgroundColor: "#60A5FA",
             borderRadius: 3,
             stack: "rev",
-            order: 2
+            order: 3
           },
           {
-            label: "Carrier Ad Services (RMB M)",
-            data: qs.map(x => x.ads),
-            backgroundColor: "#D97706",
+            label: "Carrier Ad Services ($M)",
+            data: qs.map(x => toUsd(x.ads)),
+            backgroundColor: "#7C3AED",
             borderRadius: 3,
             stack: "rev",
-            order: 2
+            order: 3
           },
           {
-            label: "Selling & Marketing (RMB M)",
-            data: qs.map(x => x.sm),
+            label: "Selling & Marketing Cost ($M)",
+            data: qs.map(x => toUsd(x.sm)),
             type: "line",
-            borderColor: "#B45309",
-            backgroundColor: "transparent",
-            borderWidth: 2,
-            borderDash: [5, 4],
-            pointRadius: 3,
+            borderColor: "#DC2626",
+            backgroundColor: "#DC2626",
+            pointBackgroundColor: "#DC2626",
+            pointBorderColor: "#FFFFFF",
+            pointBorderWidth: 1.5,
+            borderWidth: 2.5,
+            borderDash: [6, 4],
+            pointRadius: 3.5,
             tension: 0.2,
             order: 1
           },
           {
-            label: "GAAP Net Income (RMB M)",
-            data: qs.map(x => x.ni),
+            label: "GAAP Net Income ($M)",
+            data: qs.map(x => toUsd(x.ni)),
             type: "line",
-            borderColor: "#047857",
-            backgroundColor: "rgba(4,120,87,0.08)",
-            borderWidth: 2.5,
-            pointRadius: 4,
+            borderColor: "#F59E0B",
+            backgroundColor: "#F59E0B",
+            pointBackgroundColor: "#F59E0B",
+            pointBorderColor: "#FFFFFF",
+            pointBorderWidth: 2,
+            borderWidth: 3,
+            pointRadius: 4.5,
             fill: false,
             tension: 0.2,
             order: 0
@@ -316,7 +324,7 @@ function initCharts() {
           },
           tooltip: {
             callbacks: {
-              label: ctx => `${ctx.dataset.label}: ¥${ctx.parsed.y.toFixed(1)}M`
+              label: ctx => `${ctx.dataset.label}: $${ctx.parsed.y.toFixed(1)}M`
             }
           }
         },
@@ -324,7 +332,7 @@ function initCharts() {
           x: { grid: { display: false } },
           y: {
             grid: { color: "#E2E8F0" },
-            ticks: { callback: v => `¥${v}M` }
+            ticks: { callback: v => `$${v}M` }
           }
         }
       }
@@ -356,7 +364,7 @@ function initCharts() {
         labels: [
           ["Catastrophe", "(Yr 3, 10%)"],
           ["Bear", "(Yr 5, 23%)"],
-          ["Expected MOIC", "(4-State Wtd)"],
+          ["Expected Return", "(4-Scenario Wtd)"],
           ["Base", "(Yr 5, 47%)"],
           ["Bull", "(Yr 5, 20%)"]
         ],
@@ -382,7 +390,7 @@ function initCharts() {
             callbacks: {
               label: ctx => {
                 const v = ctx.parsed.y;
-                return `$${Math.round(v).toLocaleString()} (${(v / 10000).toFixed(2)}x MOIC)`;
+                return `$${Math.round(v).toLocaleString()} (${(v / 10000).toFixed(2)}x total return)`;
               }
             }
           }
@@ -398,7 +406,7 @@ function initCharts() {
     });
   }
 
-  // Chart C: Waterdrop Tab — Quarterly Revenue vs. S&M Spend (RMB M, Q3 25 – Q3 26)
+  // Chart C: Waterdrop Tab — Quarterly Revenue vs. S&M Spend (USD Millions, Q3 25 – Q3 26)
   const wsCtx = document.getElementById("wdhSmRevChart");
   if (wsCtx && window.YB_DATA.wdhCompare) {
     const wc = window.YB_DATA.wdhCompare.quarters;
@@ -408,44 +416,48 @@ function initCharts() {
         labels: wc.map(x => x.q),
         datasets: [
           {
-            label: "YB Revenue (¥M)",
-            data: wc.map(x => x.ybRev),
-            backgroundColor: "rgba(37, 99, 235, 0.85)",
+            label: "YB Revenue ($M)",
+            data: wc.map(x => toUsd(x.ybRev)),
+            backgroundColor: "rgba(30, 58, 138, 0.88)",
             borderRadius: 4,
             barPercentage: 0.78,
             categoryPercentage: 0.68,
             order: 2
           },
           {
-            label: "WDH Revenue (¥M)",
-            data: wc.map(x => x.wdhRev),
-            backgroundColor: "rgba(148, 163, 184, 0.75)",
+            label: "WDH Revenue ($M)",
+            data: wc.map(x => toUsd(x.wdhRev)),
+            backgroundColor: "rgba(148, 163, 184, 0.78)",
             borderRadius: 4,
             barPercentage: 0.78,
             categoryPercentage: 0.68,
             order: 2
           },
           {
-            label: "YB S&M Spend (¥M)",
-            data: wc.map(x => x.ybSm),
+            label: "YB S&M Spend ($M)",
+            data: wc.map(x => toUsd(x.ybSm)),
             type: "line",
-            borderColor: "#047857",
-            backgroundColor: "#047857",
+            borderColor: "#0D9488",
+            backgroundColor: "#0D9488",
+            pointBorderColor: "#FFFFFF",
+            pointBorderWidth: 1.5,
             borderWidth: 2.5,
-            pointRadius: 3.5,
+            pointRadius: 4,
             tension: 0.2,
             fill: false,
             order: 1
           },
           {
-            label: "WDH S&M Spend (¥M)",
-            data: wc.map(x => x.wdhSm),
+            label: "WDH S&M Spend ($M)",
+            data: wc.map(x => toUsd(x.wdhSm)),
             type: "line",
             borderColor: "#DC2626",
             backgroundColor: "#DC2626",
+            pointBorderColor: "#FFFFFF",
+            pointBorderWidth: 1.5,
             borderWidth: 2.5,
             borderDash: [5, 4],
-            pointRadius: 3.5,
+            pointRadius: 4,
             tension: 0.2,
             fill: false,
             order: 0
@@ -463,7 +475,7 @@ function initCharts() {
           },
           tooltip: {
             callbacks: {
-              label: ctx => `${ctx.dataset.label}: ¥${ctx.parsed.y.toFixed(1)}M`
+              label: ctx => `${ctx.dataset.label}: $${ctx.parsed.y.toFixed(1)}M`
             }
           }
         },
@@ -471,9 +483,9 @@ function initCharts() {
           x: { grid: { display: false } },
           y: {
             beginAtZero: true,
-            suggestedMax: 1600,
+            suggestedMax: 240,
             grid: { color: "#E2E8F0" },
-            ticks: { callback: v => `¥${v}M` }
+            ticks: { callback: v => `$${v}M` }
           }
         }
       }
@@ -487,7 +499,7 @@ function initCharts() {
     wdhChartInstances.push(new Chart(wcCtx, {
       type: "bar",
       data: {
-        labels: [["Yuanbao (YB)", "¥1,435.9M"], ["Waterdrop (WDH)", "¥1,368.6M"]],
+        labels: [["Yuanbao (YB)", "$214.9M"], ["Waterdrop (WDH)", "$204.9M"]],
         datasets: [
           {
             label: "O&S / Ops Costs",
@@ -498,19 +510,19 @@ function initCharts() {
           {
             label: "Sales & Marketing",
             data: [st.yb.sm, st.wdh.sm],
-            backgroundColor: "#F59E0B",
+            backgroundColor: "#EF4444",
             borderRadius: 2
           },
           {
             label: "R&D + G&A",
             data: [st.yb.rdGa, st.wdh.rdGa],
-            backgroundColor: "#93C5FD",
+            backgroundColor: "#60A5FA",
             borderRadius: 2
           },
           {
             label: "Operating Profit (EBIT)",
             data: [st.yb.ebit, st.wdh.ebit],
-            backgroundColor: "#047857",
+            backgroundColor: "#059669",
             borderRadius: 2
           }
         ]
@@ -1212,7 +1224,7 @@ function initValuationSandbox() {
       payoffChartInstance.data.labels = [
         ["Catastrophe", `(Yr 3, ${catVal.toFixed(0)}%)`],
         customIdx === 1 ? ["Custom", `(Yr 5, ${fmtPct(wBear)})`] : ["Bear", `(Yr 5, ${fmtPct(wBear)})`],
-        ["Expected MOIC", "(4-State Wtd)"],
+        ["Expected Return", "(4-Scenario Wtd)"],
         customIdx === 3 ? ["Custom", `(Yr 5, ${fmtPct(wBase)})`] : ["Base", `(Yr 5, ${fmtPct(wBase)})`],
         customIdx === 4 ? ["Custom", `(Yr 5, ${fmtPct(wBull)})`] : ["Bull", `(Yr 5, ${fmtPct(wBull)})`]
       ];

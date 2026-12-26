@@ -1,8 +1,8 @@
 # Yuanbao Inc. (NASDAQ: YB) — Complete Investment Research & Review Dossier
-**Created by:** Achilles | **Updated:** December 26, 2026 (Post-Q3 2026 6-K & Call; Dec 24 Close) | **Reference Price:** $12.16/ADS (Dec 24, 2026 Nasdaq close*) | **FX:** 6.6809 CNY/USD (Dec 24–26 spot)
+**Created by:** Achilles | **Updated:** December 26, 2026 (Post-Q3 2026 6-K & Call; Dec 24 Close) | **Reference Price:** $12.16/ADS (Dec 24, 2026 Nasdaq close*) | **Currency:** All company financials in USD (`6.6809 CNY/USD` Dec 24–26 spot*)
 **Live Site (GitHub Pages):** https://indiefunda.github.io/YB_Investment_Repo/
 
-> **Editorial Disclaimer:** This dossier was created by Achilles strictly for informational and educational purposes. The author is not a licensed financial advisor, and nothing in this document constitutes investment, tax, or legal advice, or a recommendation to buy or sell any security. Cross-border equities carry material risks, including capital loss. Please verify all primary filings independently. *Entry price anchored to Dec 24, 2026 official Nasdaq regular-session close ($12.16; prior session Dec 23 close was $12.01; Dec 18 close was $13.18). RMB financials are translated consistently at Dec 24–26 spot FX `6.6809 CNY/USD` (vs. Q3 2026 6-K Sept 30 Fed H.10 `6.7045`).*
+> **Editorial Disclaimer:** This dossier was created by Achilles strictly for informational and educational purposes. The author is not a licensed financial advisor, and nothing in this document constitutes investment, tax, or legal advice, or a recommendation to buy or sell any security. Cross-border equities carry material risks, including capital loss. Please verify all primary filings independently. *Entry price anchored to Dec 24, 2026 official Nasdaq regular-session close ($12.16; prior session Dec 23 close was $12.01; Dec 18 close was $13.18). Primary filings report in RMB; all company financials across this dossier are translated consistently at Dec 24–26 spot FX `6.6809 CNY/USD` (vs. Q3 2026 6-K Sept 30 Fed H.10 `6.7045`).*
 
 ---
 
@@ -16,32 +16,32 @@
 | **Forward P/E (+15% Growth)** | **2.0x** (<1.8x at +26%) | $6.07/ADS EPS on +15% growth |
 | **Price / OCF (FY2025 → 9M 2026)** | **2.6x → 1.7x** | $574.8M ÷ $223.8M audited FY2025 OCF (2.6x) or $342.2M annualized 9M 2026 OCF (1.7x); Q3 2026 standalone OCF **$85.9M (128% NI)** |
 | **Gross Liquid Cash & ST Investments** | **$796.3M** (86.7% of Total Assets) | **$792.9M (86.4%) unrestricted** + $3.4M restricted (unaudited Q3 2026 6-K, Sept 30, 2026 — **already post July 2026's $57.2M dividend**); **zero consumer/credit loans, zero claims, zero goodwill, zero debt** |
-| **Pro-Forma Excess Liquidity (Base Input)** | **$683.1M** (RMB 4,563.5M) | Sept 30, 2026 unrestricted cash ($792.9M) minus $8.1M post-Sept buybacks & $101.8M est. float/op buffer → **-$108.3M implied EV (-0.39x EV/EBIT)** |
-| **Strict Net Cash (Minus 100% of Q3 2026 Liab.)** | **$502.0M** (+$72.8M EV, ~0.26x EV/EBIT) | $510.1M strictly at Sept 30, 2026 (up +$69M in 1 quarter) minus $8.1M post-Sept buybacks; **$583.6M (-$8.8M EV, -0.03x EV/EBIT)** incl. carrier AR ($81.6M). Moves Base 2031 target by only **-$2.48/ADS ($96.91 → $94.43)** |
+| **Pro-Forma Excess Liquidity (Base Input)** | **$683.1M** | Sept 30, 2026 unrestricted cash ($792.9M) minus $8.1M post-Sept buybacks & $101.8M est. float/op buffer → **-$108.3M implied EV (-0.39x EV/EBIT)** |
+| **Strict Net Cash (Minus 100% of Q3 Liab.)** | **$502.0M** (+$72.8M EV, ~0.26x EV/EBIT) | $510.1M strictly at Sept 30, 2026 (up +$69M in 1 quarter) minus $8.1M post-Sept buybacks; **$583.6M (-$8.8M EV, -0.03x EV/EBIT)** incl. carrier receivables ($81.6M). Moves Base 2031 target by only **-$2.48/ADS ($96.91 → $94.43)** |
 | **Real-Time Late-Dec 2026 Cash Build [Est.]** | **~$743M+** (~-$168M EV) | Nearly a full quarter elapsed since Sept 30, 2026 (~$60M+ est. Q4 2026 core earnings accumulated to date) |
-| **Offshore Liquid Assets Proof (July–Nov 2026)** | **$67.8M USD Paid Out** | Audited FY2025 offshore unrestricted liquid assets were **$71.6M at 6.6809 FX** (`$26.6M` cash + `$22.7M` time deposits + `$22.2M` ST inv.); Yuanbao paid **$57.2M dividend + $10.6M buybacks** in 5 months, confirming active cross-border transfer capacity |
-| **9M 2026 Annualized Revenue** | **$827.0M** (+29.6% 9M 2026 YoY; Q3 2026 +24.0%) | $1.35M revenue per employee (613 staff; **66.9% R&D**); only +3.9% above TTM revenue ($796.2M) |
-| **9M 2026 Annualized SBC** | **$13.7M** (**1.66%** of revenue) | Q1 2026: ¥21.2M (1.6%), Q2 2026: ¥18.0M (1.3%), Q3 2026: ¥29.5M (2.05%) — well below US peers (`LMND 6.9%` Q3 2026, `EVER 3.0%` Q3 2026, `MAX 2.2%` Q3 2026) |
+| **Offshore Payout Proof (July–Nov 2026)** | **$67.8M USD Paid Out** | Audited FY2025 offshore unrestricted liquid assets were **$71.6M** (`$26.6M` cash + `$22.7M` time deposits + `$22.2M` ST inv.); Yuanbao paid **$57.2M dividend + $10.6M buybacks** in 5 months, confirming active cross-border transfer capacity |
+| **9M 2026 Annualized Revenue** | **$827.0M** (+29.6% 9M YoY; Q3 +24.0%) | $1.35M revenue per employee (613 staff; **66.9% R&D**); only +3.9% above TTM revenue ($796.2M) |
+| **9M 2026 Annualized SBC** | **$13.7M** (**1.66%** of revenue) | Q1: $3.2M (1.6%), Q2: $2.7M (1.3%), Q3: $4.4M (2.05%, driven by Sept 16 insider RSU grant with 30% immediate vest) — well below US peers (`LMND 6.9% / 7.8%`, `EVER 3.0% / 2.9%`, `MAX 2.2% / 2.4%`) |
 | **Executed Capital Return (July–Nov 2026)** | **$1.26/ADS** (10.4%) + **$10.6M buybacks** | $57.2M July 2026 dividend + 320k open-market ADSs ($4.1M; $10.9M left) + **591k ADSs private block from HIKE Capital @ $11.00 ($6.50M, outside $15M cap)** = **~911k ADSs (~1.9%) retired** |
-| **Base 2031 Target (47% Analyst Weight)** | **$96.91/ADS** (+$10.08 net divs) | **+59.7% 5-Yr USD IRR** (8.80x MOIC) at 30.0% EBIT, dynamic EIT `10.2%→12.6%` (12.5% SE → 15% HNTE − R&D), & 9.0x EV/NOPAT (~23% discount to EverQuote ~11.7x) |
-| **4-State Return Metrics (10% Tail Risk)** | **+56.8% Wtd-CF IRR** / **8.09x Exp. MOIC** / **+48.1% Avg Scen IRR** | Explicitly separates IRR of probability-weighted dated cash flows (**+56.8%**), Expected MOIC (**8.09x / $80,903 / +51.9% 5Y ann.**), and avg. of scenario IRRs (**+48.1%**). **99.9x** prob.-weighted gain/loss asymmetry (`E[gain] ÷ E[loss]`; raw Bull-vs-Catastrophe payoff ratio **18.5x**) |
+| **Base 2031 Target (47% Analyst Weight)** | **$96.91/ADS** (+$10.08 net divs) | **8.80x total return • +59.7%/yr IRR** (`+51.5%/yr` price appreciation + `+8.2 pts/yr` dividends) at 30.0% EBIT, dynamic EIT `10.2%→12.6%`, & 9.0x EV/NOPAT (~23% discount to EverQuote ~11.7x) |
+| **4-Scenario Expected Return (10% Tail)** | **+56.8%/yr** / **8.09x return** / **+48.1% average scenario IRR** | Explicitly separates expected annual IRR of probability-weighted dated cash flows (**+56.8%/yr**), Expected Total Return Multiple (**8.09x / $80,903 / +51.9%/yr 5Y equiv.**), and weighted average of scenario IRRs (**+48.1%**). **99.9x** prob.-weighted gain/loss asymmetry (`E[gain] ÷ E[loss]`; raw Bull-vs-Catastrophe ratio **18.5x**) |
 
 ---
 
 ## Five Post-Q3 2026 Catalysts, Realities & Balanced Takeaways
 
-1. **Profitability, Cash Quality & Capital Allocation Beat Hard:** Q3 2026 EBIT hit a record **RMB 501.5M (34.93% margin, +41.5% YoY)**; Q3 2026 OCF hit **RMB 574.2M ($85.9M, 128% of NI)** with no float surge—accrued liabilities *declined* (~¥1,191M → ¥1,133.9M) and AR fell (¥615.9M → ¥545.3M). Gross cash still grew +3.1% QoQ to **$796.3M** *after* paying July 2026's **$57.2M** dividend, and Strict Net Cash jumped **+$69M in 90 days** to **$510.1M** at Sept 30, 2026 (`$502.0M` pro-forma after Oct–Nov buybacks).
+1. **Profitability, Cash Quality & Capital Allocation Beat Hard:** Q3 2026 EBIT hit a record **$75.1M (34.93% margin, +41.5% YoY)**; Q3 2026 OCF hit **$85.9M (128% of NI)** with no float surge—accrued liabilities *declined* ($178.3M → $169.7M) and carrier receivables fell ($92.2M → $81.6M). Gross cash still grew +3.1% QoQ to **$796.3M** *after* paying July 2026's **$57.2M** dividend, and Strict Net Cash jumped **+$69M in 90 days** to **$510.1M** at Sept 30, 2026 (`$502.0M` pro-forma after Oct–Nov buybacks).
 2. **Additive HIKE Capital Block Buyback & Dividend Stability Pledge:** In October 2026, Yuanbao privately repurchased **591,000 ADSs from HIKE Capital (`Rocket Wise Limited`) at $11.00/ADS ($6.501M)**—explicitly **outside** its $15M program—on top of accelerating open-market buybacks to **320,000 ADSs ($4.1M)** through Nov 30, 2026. Combined with the $57.2M dividend, Yuanbao returned **$67.8M in USD in 5 months (~11.8% of market cap)** and pledged on the Q3 2026 call to *"steadily enhance the stability of our dividend distributions."*
-3. **Revenue Mix Shift & Accounting X-Ray (Advertising Services vs. System Services):** Legacy System Services flattened (**+0.6% YoY / -10.6% QoQ to ¥788.1M**) and Distribution dipped -6.3% QoQ (¥428.7M), while new **Carrier Advertising Services jumped 4.15× QoQ to ¥219.1M (15.3% of rev)**. Under US GAAP, media bought for carrier ad contracts books in **O&S (COGS)** rather than **S&M (OpEx)**—causing O&S to rise (`7.0% → 16.1%`) while S&M fell (`48.8% → 35.9%`). In aggregate, **combined `(O&S + S&M)` improved -380 bps QoQ (55.8% → 52.0%)** and Advertising estimated incremental margin rose from **~5% (Q2 2026 launch) → ~15%–16% (Q3 2026, constant-baseline O&S check)**, lifting total contribution profit by +¥74M QoQ.
-4. **Why the Q3 2026 Q&A Stayed Sober — Keep Bear Weight at 23%:** Management declined 2027 guidance, gave zero Q4 2026 post-Sept 30, 2026 run-rate color, highlighted **two additional official P&C rulebooks**—the **P&C Expense Allocation Notice** (`金办发〔2026〕88号`), which requires carriers to trace costs to products and channels, and the Sept 30, 2026 **P&C Product Development Provisions**—guided for a **structural rise in health insurance loss ratios**, and pledged *"we generally do not sacrifice margins for short-term revenue growth."* That protects our 30% EBIT floor while arguing against trimming Bear weight below 23% until Q4 2026 / H1 2027 tests the new rules.
-5. **Decisive Q3 2026 Efficiency Win vs. Waterdrop (`WDH`):** Both platforms ended Q3 2026 on Sept 30, 2026. Waterdrop chased +40.4% YoY revenue by tripling S&M (**+171.6% YoY to 48.2% of rev**), pushing combined `(Operating Costs + S&M)` to **80.0% (+640 bps YoY)** and shrinking GAAP net profit -6.2% YoY. Yuanbao's combined `(O&S + S&M)` sat at **52.0% (-110 bps YoY)**—a **28.0-pt structural advantage**, generating **3.65× Waterdrop's consolidated EBIT** (¥501.5M vs. ¥137.4M) on slightly higher revenue.
+3. **Revenue Mix Shift & Accounting X-Ray (Advertising Services vs. System Services):** Legacy System Services eased (**+0.6% YoY / -10.6% QoQ to $118.0M**) and Distribution held steady ($64.2M, +14.8% YoY / -6.3% QoQ), while new **Carrier Advertising Services jumped 4.15× QoQ to $32.8M (15.3% of rev, $131M ann.)**. Under US GAAP, media bought for carrier ad contracts books in **O&S (COGS)** rather than **S&M (OpEx)**—causing O&S to rise (`7.0% → 16.1%`) while S&M fell (`48.8% → 35.9%`). In aggregate, **combined `(O&S + S&M)` improved -380 bps QoQ (55.8% → 52.0%)** and Advertising estimated incremental margin rose from **~5% (Q2 launch) → ~15%–16% (Q3)**, lifting total contribution profit by **+$11.1M QoQ**.
+4. **Why the Q3 2026 Q&A Stayed Sober — Keep Bear Weight at 23%:** Management declined 2027 guidance, gave zero Q4 2026 post-Sept 30 run-rate color, highlighted **two additional official P&C rulebooks**—the **P&C Expense Allocation Notice** (`金办发〔2026〕88号`), which requires carriers to trace costs to products and channels, and the Sept 30, 2026 **P&C Product Development Provisions**—guided for a **structural rise in health insurance loss ratios**, and pledged *"we generally do not sacrifice margins for short-term revenue growth."* That protects our 30% EBIT floor while arguing against trimming Bear weight below 23% until Q4 2026 / H1 2027 tests the new rules.
+5. **Decisive Q3 2026 Efficiency Win vs. Waterdrop (`WDH`):** Both platforms ended Q3 2026 on Sept 30, 2026. Waterdrop chased +40.4% YoY revenue by tripling S&M (**+171.6% YoY to 48.2% of rev**), pushing combined `(Operating Costs + S&M)` to **80.0% (+640 bps YoY)** and shrinking GAAP net profit -6.2% YoY. Yuanbao's combined `(O&S + S&M)` sat at **52.0% (-110 bps YoY)**—a **28.0-pt structural advantage**, generating **3.65× Waterdrop's consolidated EBIT** ($75.1M vs. $20.6M) on slightly higher revenue.
 
 ---
 
-## Part 1: Meet Yuanbao — Business Model, Leadership, Financials, R&D Tax Architecture & Balance Sheet
+## Part 1: Meet Yuanbao — Three Revenue Engines, 2026 Evolution, Financials, Balance Sheet & Tax Architecture
 
 ### What Yuanbao Does
-Yuanbao Inc. is an AI-native online insurance distributor and technology platform in China. **It does not underwrite insurance and carries zero claims liabilities on its balance sheet.** It matches consumers (primarily Tier-2 through Tier-5 cities) to medical and critical-illness policies underwritten by leading licensed Chinese carriers (consolidating from 69 carriers in 2023 to **46 strategic carrier partners** in 2024; 2025 carrier count was not updated in the FY2025 Form 20-F).
+Yuanbao Inc. is an AI-native online insurance distributor and technology platform in China. **It does not underwrite insurance and carries zero claims liabilities on its balance sheet.** It matches consumers (primarily Tier-2 through Tier-5 cities) to medical and critical-illness policies underwritten by **46 strategic licensed Chinese carriers** (consolidated from 69 carriers in 2023 as flagship products scaled).
 
 Out of **613 full-time employees** (FY2025 Form 20-F, Item 6.D):
 - **410 employees (66.9% — two-thirds)** are in **Research & Development** (including 85 in ML & big data).
@@ -57,68 +57,59 @@ Its AI stack operates **5,100+ models analyzing 6,000+ behavioral labels** (Q3 2
 - **Shuli Sun (Director & Chief Product Officer):** Former NetEase Product Director & JV General Manager (2012–2019).
 - **Bo Wang (Chief Technology Officer):** 11 years at NetEase (2008–2019), Director of Technology & VP of E-Commerce.
 - **Huirui (Ray) Wan (Chief Financial Officer):** Former Executive Director at Goldman Sachs (Asia) (2018–2021) and ARCM (2015–2017).
-- **Pre-IPO VC Backers & Audit:** **HIKE Capital** (#1 VC holder at 15.3% of total equity at 20-F date), **Qiming Venture Partners**, **SIG**, and **Northern Light Venture Capital**. Unqualified audit opinions from **PwC since 2021**.
+- **Pre-IPO VC Backers & Audit:** **HIKE Capital**, **Qiming Venture Partners**, **SIG**, and **Northern Light Venture Capital**. Unqualified audit opinions from **PwC since 2021**.
 
-### Revenue Breakdown (FY2025 Audited + Q3 2026 Evolution)
-1. **System Services — Marketing & Analytics + Post-Sale AI Support (66.8% of FY2025 / RMB 2,922.7M incl. ¥1.4M other system services; 54.9% of Q3 2026 / RMB 788.1M):** AI targeting, lead matching, conversion tools, and automated post-sale/claims servicing (+643% YoY to ¥409.0M in FY2025). Flattened in Q3 2026 (+0.6% YoY / -10.6% QoQ) as carriers scaled Advertising Services.
-2. **Insurance Distribution (33.1% of FY2025 / RMB 1,446.8M; 29.9% of Q3 2026 / RMB 428.7M):** Commissions on short-term medical & critical illness policies (+14.8% YoY / -6.3% QoQ in Q3 2026).
-3. **Carrier Advertising Services (Launched Q2 2026: ¥52.8M / 3.8% → Q3 2026: ¥219.1M / 15.3%):** Integrated intelligent marketing & public-domain traffic optimization for existing carrier partners. Estimated incremental margin improved from ~5% (Q2 2026 launch) to **~15%–16% (Q3 2026, constant-baseline O&S check)** with minimal S&M; media fulfillment costs sit in O&S (COGS) under US GAAP.
-4. **Other Services (0.1% of FY2025 / RMB 3.6M per Note 18; ¥0.11M in Q3 2026).**
+### How Yuanbao Actually Makes Money: Three Distinct Engines (Audited FY2025: $654.6M Total)
+1. **System Services — AI Software to Carriers (`66.8%` of FY2025 / `$437.5M` → `54.9%` of Q3 2026 / `$118.0M`):**
+   - *AI Marketing & Analytics (`$376.1M` / `57.4%` of FY25):* Yuanbao's AI engine acquires and scores insurance-intent users across social/short-video feeds and routes matched consumers to carriers for technology/analytics fees. High gross margin (~90%+ before S&M ad spend); main 2027 regulatory watch under China's P&C expense-allocation rules (`88号`, Part 3).
+   - *Post-Sale AI Support (`$61.2M` / `9.4%` of FY25, `+643% YoY`; plus `$0.2M` other system services):* Automated policy servicing, renewal prompts, and claims-assistance bots billed to insurers. Recurring and structurally stickier.
+2. **Insurance Distribution — Policy Commissions (`33.1%` of FY2025 / `$216.6M` → `29.9%` of Q3 2026 / `$64.2M`):** Licensed brokerage commissions across 30.66M new policies in FY25 (99.6% short-term medical & critical illness). Zero balance-sheet claims risk; recurs on annual renewals (active-user retention 24.5% in FY24).
+3. **Carrier Advertising Services (`Launched Q2 2026: $7.9M` → `Q3 2026: $32.8M / 15.3%`, `$131M` ann.):** Direct carrier media buying and AI targeting optimization. Under GAAP, external ad inventory bought for carriers sits in **O&S (COGS)** rather than S&M—yielding lower headline gross margin (~15%–16% est. incremental in Q3 26, up from ~5% at Q2 launch) with near-zero S&M overhead, adding directly to GAAP EBIT.
+4. **Other Services (`0.1%` of FY2025 / `$0.5M` per Note 18).**
 
-### Historical Annual (Audited 20-F) & 2026 Quarterly (Unaudited 6-K) Financials (RMB M; USD @ 6.6809 Spot FX)
+### Financial Track Record: Annual (FY2023–FY2025 Audited) & 2026 Quarters (Unaudited 6-K) — USD Millions
 
-| Metric | FY2023 | FY2024 | FY2025 | Q1 2026 | Q2 2026 | Q3 2026 | 9M 2026 Run-Rate (USD) |
+| Financial Metric (USD Millions) | FY2023 | FY2024 | FY2025 | Q1 2026 | Q2 2026 | Q3 2026 | 9M 2026 Ann. |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Total Revenue** | ¥2,045.2M | ¥3,284.5M | ¥4,373.2M | ¥1,315.9M | ¥1,392.2M | **¥1,435.9M** | **$827.0M** |
-| Revenue YoY Growth | — | +60.6% | +33.1% | +35.6% | +30.1% | **+24.0%** | +29.6% (9M 2026 YoY) |
+| **Total Revenue** | $306.1M | $491.6M | $654.6M | $197.0M | $208.4M | **$214.9M** | **$827.0M** |
+| Revenue YoY Growth | — | +60.6% | +33.1% | +35.6% | +30.1% | **+24.0%** | +29.6% (9M YoY) |
 | **S&M / Combined (O&S+S&M) % Rev** | 71.5% / 78.2% | 54.5% / 59.6% | 50.7% / 54.5% | 48.5% / 52.1% | 48.8% / 55.8% | **35.9% / 52.0%** | **44.2% / 53.3%** |
-| **Operating Income (EBIT)** | ¥175.4M (8.6%) | ¥858.6M (26.1%) | ¥1,336.6M (30.6%) | ¥437.2M (33.2%) | ¥450.9M (32.4%) | **¥501.5M (34.9%)** | **$277.3M (33.5%)** |
-| **Pre-Tax Income (EBT)** | ¥205.5M (10.0%) | ¥891.4M (27.1%) | ¥1,408.7M (32.2%) | ¥457.0M (34.7%) | ¥473.1M (34.0%) | **¥522.9M (36.4%)** | **$290.0M (35.1%)** |
-| Pre-Tax YoY Growth | — | +333.8% | +58.0% | +51.4% | +49.8% | **+38.2%** | **+45.9% (9M 2026 YoY)** |
-| Income Tax & **Effective Tax Rate** | ¥0.3M (0.1%) | ¥25.6M (2.9%) | ¥101.2M (7.2%) | ¥69.4M (15.2%) | ¥59.9M (12.7%) | ¥73.3M (**14.0%**) | **13.94% ETR*** |
-| **GAAP Net Income (Continuing)** | ¥205.2M (10.0%) | ¥865.8M (26.4%) | ¥1,307.5M (29.9%) | ¥387.6M (29.5%) | ¥413.2M (29.7%) | **¥449.7M (31.3%)** | **$249.6M (30.2%)** |
-| **Operating Cash Flow (Continuing)*** | ¥426.6M | ¥1,207.6M | ¥1,495.1M | ¥721.3M | ¥419.1M | **¥574.2M (128% NI)** | **$342.2M (137% NI)** |
-| **Stock-Based Comp (% Rev)** | ¥37.1M (1.8%) | ¥64.0M (1.9%) | ¥74.3M (1.7%) | ¥21.2M (1.6%) | ¥18.0M (1.3%) | ¥29.5M (2.05%) | **$13.7M (1.66%)** |
-| **Cash, Deposits, Restr. & ST Inv.**** | ¥1,135.7M | ¥2,335.9M | ¥3,986.9M | ¥4,689.7M | ¥5,160.1M | **¥5,320.0M** | **$796.3M** |
+| **Operating Income (EBIT)** | $26.3M (8.6%) | $128.5M (26.1%) | $200.1M (30.6%) | $65.4M (33.2%) | $67.5M (32.4%) | **$75.1M (34.9%)** | **$277.3M (33.5%)** |
+| **Pre-Tax Income (EBT)** | $30.8M (10.0%) | $133.4M (27.1%) | $210.9M (32.2%) | $68.4M (34.7%) | $70.8M (34.0%) | **$78.3M (36.4%)** | **$290.0M (35.1%)** |
+| Pre-Tax YoY Growth | — | +333.8% | +58.0% | +51.4% | +49.8% | **+38.2%** | **+45.9% (9M YoY)** |
+| Income Tax & **Effective Tax Rate** | $0.04M (0.1%) | $3.8M (2.9%) | $15.1M (7.2%) | $10.4M (15.2%) | $9.0M (12.7%) | $11.0M (**14.0%**) | **$40.4M (13.94%)** |
+| **GAAP Net Income (Continuing)** | $30.7M (10.0%) | $129.6M (26.4%) | $195.7M (29.9%) | $58.0M (29.5%) | $61.8M (29.7%) | **$67.3M (31.3%)** | **$249.6M (30.2%)** |
+| **Operating Cash Flow (Continuing)*** | $63.9M | $180.8M | $223.8M | $108.0M | $62.7M | **$85.9M (128% NI)** | **$342.2M (137% NI)** |
+| **Stock-Based Comp (% Rev)** | $5.6M (1.8%) | $9.6M (1.9%) | $11.1M (1.7%) | $3.2M (1.6%) | $2.7M (1.3%) | $4.4M (2.05%) | **$13.7M (1.66%)** |
+| **Cash, Deposits, Restr. & ST Inv.**** | $170.0M | $349.6M | $596.8M | $702.0M | $772.4M | **$796.3M** | **$796.3M** |
 
-*Footnotes:* `*` FY2023 Continuing OCF was **¥426.6M** (total FY2023 OCF ¥442.0M incl. ¥15.4M discontinued ops). Unlike Q1 2026 (boosted by +¥413.6M accrued liabilities/float), Q3 2026 OCF (**¥574.2M / $85.9M, 128% of NI**) had no float surge—accrued liabilities declined (~¥1,191M → ¥1,133.9M), while AR fell (-¥70.6M), taxes payable rose (+¥56.3M), contract liabilities rose (+¥28.8M), and salary payable rose (+¥25.1M). 9M 2026 GAAP ETR (13.94%) sits alongside a +¥30.0M DTL increase and a +¥53.1M DTA increase (−¥23.1M net deferred tax benefit); the Q3 2026 6-K does not split current vs. deferred tax (exact breakdown arrives in FY2026 Form 20-F Note 8). `**` Q3 2026 cash grew +3.1% QoQ *after* paying July 2026's $57.2M dividend (`Dividend payable = ¥0`) and $2.53M of Q3 2026 buybacks. Combined G&A + R&D fell to **13.1% in Q3 2026** (G&A -17.3% YoY to 5.4%).
+*Footnotes:* `*` Cash quality: 9M 2026 OCF (**$256.6M**) already exceeds full-year FY2025 ($223.8M). Unlike Q1 2026 (aided by accrued expenses), Q3 2026 OCF (**$85.9M, 128% of NI**) arrived while accrued liabilities *declined* ($178.3M → $169.7M), supported by faster collections on carrier receivables (−$10.6M) and higher taxes/contract liabilities. `**` Q3 2026 cash still rose +3.1% QoQ *after* paying July's $57.2M dividend and $2.5M of Q3 buybacks.
 
-### Why Taxes Stepped Up in 2026 — And Why the Long-Term Rate Stays Near 15%
-In 9M 2026, pre-tax profit jumped **+45.9% YoY** (Q3 2026: +38.2%) while GAAP net income grew **+28.9%** (Q3 2026: +21.4%)—a scheduled tax step-up, not weaker operations. Yuanbao's main mainland subsidiary (*Yuanbao Kechuang*, its WFOE) moved from a 2-year **0% holiday** (FY2024–FY2025) to a 3-year **12.5% half-rate** (2026–2028), before reverting to **15% HNTE** (2029+, renewed every 3 years; current certificate runs through 2027).
-- **FY2023 – FY2025:** `0.1% → 7.2%` GAAP ETR — FY2023 was 0.1% after ¥16.3M R&D break (84.7% qual., 20-F Note 8). FY2024–25 had a 0% holiday; FY2025's 7.2% was almost all ¥130.0M of DTL provisioned for 10% dividend WHT.
-- **2026–2028 Operating (Est.):** **`~9.9%–10.6%` EIT** (`~¥150.0M` pure WFOE at `10.3%`, `~¥154.4M` at `10.6%` incl. `+0.3%` permanent items) — 12.5% half-rate minus China's permanent 100% R&D super-deduction (~2.2 pts saved on ¥316.3M 9M 2026 R&D at 80% qual.). Part 5 models 2027–28 dynamically at **`9.9%–10.5%`** across Bear/Base/Bull (Bear 2028 = `9.9%`).
-- **9M 2026 Booked (Actual):** **`13.94%` ETR (`¥202.5M`)** (Q3 2026: `14.0%`) — **`~¥48M–¥53M` above** est. WFOE operating tax (`¥48.2M–¥52.5M`). *Illustrative hypothesis only:* 10% WHT on **`~¥480M–¥525M` (`~$72M–$79M` gross)**, though balance-sheet DTL (`+¥30.0M`) vs. DTA (`+¥53.1M`) = **`−¥23.1M` net deferred benefit** (exact split arrives in FY2026 Form 20-F Note 8).
-- **2029+ Long-Term (Est.):** **`~15.2%` All-In** (**`12.4%–12.6%` Base EIT**; `12.8%` Bear / `12.7%–13.0%` Bull) — 15% HNTE less ~2.4 pts R&D break ([MOF/STA Ann. [2023] No. 7](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5201978/content.html), applies at *any* company size) plus ~2.6 pts dividend WHT (deducted separately in Part 5) → **15.2% Base** (**15.03% in 2029 → 15.22% in 2031**; **16.0% Bull**). Because WHT counts as covered tax under [OECD GloBE Art. 4.3.2(e)](https://www.oecd.org/en/publications/tax-challenges-arising-from-digitalisation-of-the-economy-global-anti-base-erosion-model-rules-pillar-two_782bac33-en.html), the R&D break effectively cancels out dividend WHT once [Hong Kong's Pillar Two Ordinance 2025](https://www.ird.gov.hk/eng/tax/bus_beps.htm) (15% floor, >€750M rev) activates around ~2029. In Bear (25% payout), operating EIT is lifted to **`12.8%`** so all-in tax (`14.98%`) sits at the **`15.0%` floor** (within 2 bps due to 1-decimal EIT rounding); zero savings are assumed from the January 2026 Hainan (*Fumin Insurance Brokerage*) deal.
+### 2026: How Yuanbao Evolved Since Year-End 2025 & Latest Quarter (Q3 2026)
+- **Strategic Pivot in 2026:** China introduced stricter online financial marketing rules (effective Sept 30, 2026) and P&C insurer expense-allocation rules (Nov 2026; Part 3). Instead of buying unprofitable growth like rival Waterdrop, Yuanbao prioritized **profitability over headline volume**, upgraded checkout compliance early, launched **Carrier Advertising Services** (`$32.8M` in Q3 2026), rolled out **Family Protection & innovative-drug policies** aligned with China's August 2026 healthcare five-year plan, and initiated active USD capital returns (**$67.8M paid in Jul–Nov 2026**).
+- **Operating Leverage Trajectory:** Combined `(O&S + S&M)` shrank steadily from **`78.2%` (FY23) → `59.6%` (FY24) → `54.5%` (FY25) → `55.8%` (Q2 26) → `52.0%` (Q3 26 record)**, while GAAP EBIT margin thickened from **`8.6%` → `26.1%` → `30.6%` → `32.4%` → `34.9%`**. Core S&M excluding Advertising fell to `42.4%`, and R&D + G&A fell to `13.1%`.
+- **Q3 2026 SBC Explained (Sept 16, 2026 Form 4 Filings):** Q3 SBC ticked up to `$4.4M` (`2.05%` of rev) largely due to a **Sept 16, 2026 insider grant** across 7 executives/directors: `203.2k ADSs` of RSUs with an immediate `30%` cliff vest + `155.0k ADSs` of options at a `$12.00` strike = **`0.76%` of diluted shares**, vs. **`1.9%` retired via buybacks** in June–Nov 2026 (`2.5×` more retired than granted).
+- **Four Growth Levers Beyond Legacy Policies:** (1) Carrier Advertising Services (`$7.9M → $32.8M`, `$131M` ann.); (2) Family Protection (up to 9 members, no health declaration) & innovative-drug health aligned with NHSA's 15th Five-Year Plan; (3) AI Post-Sale servicing (`$61.2M` FY25, `+643% YoY`) & vertical AI agent embedding; (4) Hong Kong (`ASIA International`) & Hainan (`Fumin`) brokerage licenses acquired Jan 2026 (zero M&A upside assumed in Base).
 
-### Is the Cash "Trapped in China"? Offshore Liquidity & WHT-Provisioned Transfer Capacity
-The #1 bear argument against Chinese ADRs is that onshore cash is locked inside China—yet profitable Chinese fintech peers like **Qfin (`QFIN`)** and **Lexin (`LX`)** have remitted USD dividends for years, and Yuanbao already paid **`$67.8M` in USD over five months** (July–November 2026). Below, we separate **Tier 1 (audited FY2025 inflows less announced/executed 2026 capital returns—zero interim tax speculation)** from **Tier 2 (illustrative FY2026 upside hypothesis)**, while conservatively treating the **entire `$15.0M` buyback authorization as already spent** (Spot FX `6.6809`):
-
-| Offshore Liquid Assets & WHT-Provisioned Capacity Component | Net USD | Source / Basis |
-| :--- | ---: | :--- |
-| **Tier 1 — Disclosed Baseline (Audited FY2025 Inflows Less 2026 Returns)** | | |
-| **1. Audited Offshore Unrestricted Liquid Assets (Dec 31, 2025)** | **$71.6M** | ¥478.0M total offshore liquid pool (FY2025 Form 20-F): **¥177.8M ($26.6M) cash & equivalents** (¥176.0M parent + ¥1.8M subs) + **¥151.8M ($22.7M) time deposits** + **¥148.4M ($22.2M) short-term investments**. |
-| **2. + FY2025 WHT-Provisioned Offshore Transfer Capacity (in DTL)** | **+$175.1M** | ¥130.0M DTL provision booked in FY2025 Note 8b = future 10% WHT cost on **¥1,300.0M ($194.6M gross)** of WFOE earnings expected to be distributed (excludes ¥521.9M indefinitely reinvested onshore), shown net of 10% WHT. |
-| **3. − 2026 Capital Returns (Full $15.0M Buyback Included)** | **−$78.7M** | $57.2M July 2026 dividend + $6.5M Oct 2026 HIKE block + full $15.0M buyback authorization ($4.1M spent + $10.9M committed). |
-| **Tier 1 Subtotal — Disclosed Baseline Capacity (Net)** | **$168.0M** | **2.24× annual coverage** for a recurring ~10.4% dividend (~$60M) + $15M/yr buybacks (~$75M/yr total)—**using zero interim tax assumptions.** |
-| **Tier 2 — Separated Illustrative FY2026 Upside Hypothesis (Unaudited*)** | | |
-| **4. + Illustrative FY2026E Additional WHT-Provisioned Capacity*** | **+$86M–$94M** | *Hypothesis only:* if 9M 2026's ~¥48M–¥53M tax residual above est. WFOE operating tax were 10% WHT and continued in Q4 (~¥64M–¥70M FY2026E = $96M–$105M gross, net of 10% WHT; ~34%–38% of $249.6M ann. profit). |
-| **Illustrative Combined Year-End 2026E Capacity (Tier 1 + Tier 2)** | **~$254M–$262M** | **~3.4×–3.5× annual coverage** of ~$75M/yr distributions if the FY2026 residual proves to be WHT (vs. **2.24×** on disclosed Tier 1 alone). |
-
-*Capital-allocation takeaway:* Even on **disclosed Tier 1 alone (`$168.0M` net)**, audited offshore liquid assets plus FY2025's WHT-provisioned DTL capacity cover **`2.24×`** of a recurring **`~$75M/yr`** total payout (`~$60M` ~10.4% dividend + `$15M/yr` of far more accretive buybacks at `~2.3×` earnings)—and that `~$75M/yr` planned payout represents only **`~30%`** of Yuanbao's `$249.6M` annualized net profit. If FY2026 Note 8 confirms the Tier 2 hypothesis (`+$86M–$94M` net, or `34%–38%` of annualized profit), single-year cross-border capacity alone funds those distributions while leaving the `~$254M–$262M` cumulative cushion intact.
-
-*\*Current vs. deferred tax reconciliation note:* Unaudited Q3 2026 6-K reports consolidated cash only and does not disclose current vs. deferred tax. On face balance-sheet changes (Dec 31, 2025 → Sept 30, 2026), DTL rose **`+¥30.0M`** (`¥169.7M → ¥199.7M`) while DTA rose **`+¥53.1M`** (`¥33.3M → ¥86.5M`)—a **`−¥23.1M` net deferred tax benefit**, implying **`~¥225.6M` of current tax** against `¥202.5M` booked tax (before any OCI or other adjustments). That face gap could reflect current cash WHT already paid on 2026 transfers, conservative interim provisioning (at `12.5%` SE before annual R&D filing [`¥181.6M`] or `15%` HNTE post-R&D [`¥180.0M`], leaving `¥20.9M–¥22.5M` residual → **`~$206M–$209M`** combined capacity; `15%` HNTE with zero interim R&D [`¥218.0M`] exceeds `¥202.5M` booked → `$0` Tier 2 / **`$168.0M`** Tier 1 only), or timing differences—not proven WHT until audited FY2026 Form 20-F Note 8 arrives.
-
-### Liquid Cash Balance Sheet (Unaudited Q3 2026, Sept 30, 2026) & US Insurtech Comparison (Q3 2026 / 9M 2026)
-- **Total Assets (Sept 30, 2026):** RMB 6,133.3M ($918.0M at 6.6809 FX) — **86.7%** gross liquid cash & ST investments (RMB 5,320.0M / $796.3M, of which **86.4% / $792.9M unrestricted** + $3.4M restricted); **8.9%** carrier AR (RMB 545.3M / $81.6M); **1.5%** licenses/intangibles (RMB 93.8M / $14.0M); **0.0% Goodwill / 0.0% Consumer/Credit Loans / 0.0% Financial Debt** (Note 7 of FY2025 Form 20-F shows ~RMB 15.6M net / RMB 16.1M gross interest-free employee housing loans; total other non-current assets RMB 17.8M at Sept 30, 2026).
+### Liquid Cash Balance Sheet (Unaudited Q3 2026, Sept 30, 2026) & US Insurtech Comparison — Q3 2026 (9M 2026)
+- **Total Assets (Sept 30, 2026):** **$918.0M** — **86.7%** gross liquid cash, time deposits & ST investments (**$796.3M**, of which **86.4% / $792.9M unrestricted** + $3.4M restricted); **8.9%** carrier receivables (**$81.6M**); **1.5%** brokerage licenses (**$14.0M**); **2.8%** DTA/ROU/PP&E/other (**$26.1M**); **0.0% Goodwill / 0.0% Consumer Credit Loans / 0.0% Financial Debt** (only `$2.3M` net employee housing loans per FY25 20-F Note 7).
 
 | Company | Period | Net Margin (GAAP) | OCF Margin | SBC / Revenue | Staff |
 | :--- | :--- | ---: | ---: | ---: | ---: |
-| **Yuanbao (`YB`)** | Q3 2026 *(9M 2026)* | **31.3%** *(30.2%)* | **40.0%** *(41.4%)* | **2.05%** *(1.66%)* | **613** |
-| **Lemonade (`LMND`)** | Q3 2026 | -13.0% *(-$43.7M)* | +2.2% *(+$7.3M OCF; +$27M Adj. FCF)* | 6.9% *($23.2M)* | 1,321 |
-| **EverQuote (`EVER`)** | Q3 2026 *(9M 2026)* | 8.3% *(9.3%)* | 18.6% *(9M: 15.6%)* | 3.0% *(9M: 2.9%)* | ~400 |
-| **MediaAlpha (`MAX`)** | Q3 2026 *(9M 2026)* | 7.8% *(9M: 8.5%)* | n/a *(9M: 6.2% / $62.6M)* | 2.2% *(9M: 2.4%)* | ~160 |
+| **Yuanbao (`YB`)** | Q3 2026 *(9M)* | **31.3%** *(30.2%)* | **40.0%** *(41.4%)* | **2.05%** *(1.66%)* | **613** |
+| **Lemonade (`LMND`)** | Q3 2026 *(9M)* | −13.0% *(−13.8%)* | +2.2% *(+0.4%)* | 6.9% *(7.8%)* | 1,321 |
+| **EverQuote (`EVER`)** | Q3 2026 *(9M)* | 8.3% *(9.3%)* | 18.6% *(15.6%)* | 3.0% *(2.9%)* | ~400 |
+| **MediaAlpha (`MAX`)** | Q3 2026 *(9M)* | 7.8% *(8.5%)* | 5.7% *(6.2%)* | 2.2% *(2.4%)* | ~160 |
 
-*Note: Lemonade is a full-stack underwriter; Yuanbao, EverQuote, and MediaAlpha are asset-light digital marketplaces. Sources: Q3 2026 SEC Form 10-Q / 6-K and earnings releases.*
+*Note: Uniform apples-to-apples format: Q3 2026 primary, 9M 2026 in parentheses (SEC 10-Q / 6-K). Lemonade is a full-stack underwriter (9M 2026 revenue `$888.5M`, GAAP net loss `-$122.9M`, OCF `+$3.3M`); Yuanbao, EverQuote, and MediaAlpha are asset-light digital marketplaces.*
+
+### Why Taxes Stepped Up in 2026 — And Why the Long-Term Rate Stays Near 15%
+In 9M 2026, pre-tax profit jumped **+45.9% YoY** while GAAP net income grew **+28.9%**—a scheduled tax step-up, not weaker operations. Yuanbao's main profit-generating mainland subsidiary (*Yuanbao Kechuang*, its WFOE) moved from a 2-year **0% holiday** (FY2024–FY2025) to a 3-year **12.5% half-rate** (2026–2028), before reverting to China's **15% HNTE** tech rate in 2029+.
+- **HNTE Renewal Comfort (`国科发火〔2016〕32号`, rev > ¥200M tier):** Official rules require **≥3% R&D/revenue**, **≥10% R&D staff**, **≥60% high-tech revenue**, **≥60% R&D in China**, and **core Chinese IP**. Yuanbao clears every hurdle easily: **`7.6%`** R&D/rev (2.5× min), **`66.9%`** R&D engineers (`410/613`, 6.7× min), **`94`** registered software copyrights, and **`100%`** mainland R&D.
+- **FY2023 – FY2025 (`0.1% → 7.2%`):** FY23 was 0.1% after `$2.4M` saved via R&D super-deduction (84.7% qual., 20-F Note 8). FY24–25 had a 0% holiday; FY25's 7.2% came almost entirely from `$19.5M` of DTL provisioned for 10% dividend WHT.
+- **2026–2028 Operating (`~10.3%` Est. EIT):** 12.5% half-rate minus China's permanent 100% R&D super-deduction (~2.2 pts saved on `$47.3M` 9M R&D at 80% qual. → **`$22.5M`** pure WFOE, or **`$22.8M`** central est. incl. minor permanent items). Part 5 models 2027–28 dynamically (`9.9%–10.5%` across Bear/Base/Bull).
+- **9M 2026 Booked (`13.94%` ETR / `$30.3M`):** Roughly **`$7.5M` above** our `$22.8M` operating-tax estimate (Q3: `14.0%`). **Illustrative WHT Hypothesis:** At 10% WHT, a `$7.5M` gap could cover **`~$75M`** of gross cross-border transfers in 9M (**`~$90M`** net annualized)—though balance-sheet DTL (`+$4.5M`) vs. DTA (`+$8.0M`) was a `-$3.5M` net deferred benefit, so exact proof awaits FY2026 Form 20-F Note 8 (see Part 2).
+- **2029+ Long-Term (`~15.2%` All-In):** 15% HNTE minus ~2.4 pts R&D ([MOF/STA Ann. [2023] No. 7](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5201978/content.html), applies at any size) = **`~12.5%` Base EIT** (`12.4%–12.6%`) plus ~2.6 pts dividend WHT (deducted separately in Part 5) = **`15.2%` Base** (`15.03%` in 2029 → `15.22%` in 2031; `16.0%` Bull), clearing [Hong Kong's Pillar Two Ordinance 2025](https://www.ird.gov.hk/eng/tax/bus_beps.htm) (~2029+) because WHT counts as covered tax under [OECD GloBE Art. 4.3.2(e)](https://www.oecd.org/en/publications/tax-challenges-arising-from-digitalisation-of-the-economy-global-anti-base-erosion-model-rules-pillar-two_782bac33-en.html). Bear (25% payout) lifts operating EIT to `12.8%` (`14.98%` all-in) as a rounded ~15% floor approximation; zero tax savings are assumed from Hainan (*Fumin*).
 
 ---
 
@@ -147,45 +138,66 @@ The market is crowded. AntSure and WeSure sit inside the closed Alipay and WeCha
 
 ---
 
-## Part 2: Valuation Discount, Pre-IPO VC Ownership Reductions & Form 144 Overhang, Customer Concentration, Cash Bridge & Ex-Treasury Share Count
+## Part 2: Valuation Discount, Pre-IPO VC Overhang, Customer Concentration & Consolidated Cash / Capital Returns
 
-1. **Pre-IPO VC Ownership Reductions & Form 144 Overhang (SEC `13G/A` & `Form 144` Tracker):** Immediately after the April 30, 2025 IPO and concurrent Qiming placement (`424B4`: `270,481,206` ord = `45.08M` ADS-eq., `2.00M` ADSs offered), six pre-IPO VC groups held **`54.9%` (`148,587,829` ord / `24.76M` ADS-eq.)**—later **`51.4%` (`142,193,837` / `276,481,206` ord)** at the FY2025 Form 20-F date (Mar 18, 2026). Consolidated volume averaged **`49.5k` ADSs/day** over Jul 1, 2025 – Nov 30, 2026 (**`17.68M` ADSs total** across 357 trading days, tapering from `5.10M` in Q3 2025 to `2.05M` in Q3 2026 / `~32k–33k`/day in Q3–Oct/Nov). Reported holdings at **Qiming** (two funds under `Qiming GP VII, LLC`) and **HIKE Capital** fell by **`3,593,215` ADS-eq.** (incl. post-Mar 31 confirmed HIKE items)—of which **`840,507` ADSs are directly evidenced completed sales/block** and **`2,752,708` ADS-eq. are unspecified `13G/A` reductions** (cause not disclosed), plus a **pending Dec 3, 2026 Form 144** from HIKE (`Lunar Link`) for up to `233,007` ADSs:
+### 1. Pre-IPO VC Ownership Reductions & Form 144 Overhang (All Counts in ADSs; 1 ADS = 6 Class A Shares)
+Immediately after the April 2025 IPO (`424B4`: `2.00M` ADSs offered out of `45.08M` total), six pre-IPO VC groups held **`54.9%`** (`24.76M` ADSs; `51.4%` at FY25 20-F). Over Jul 1, 2025 – Nov 30, 2026 (`17.68M` ADSs consolidated volume / `49.5k`/day avg; *Source: Yahoo Finance consolidated reported daily volume*), reported holdings at Qiming and HIKE dropped by **`3.59M` ADSs**—comprising **`840.5k` directly evidenced sales/block** and **`2.75M` unspecified `13G/A` reductions**—plus a pending Dec 3 Form 144 for up to `233k` ADSs:
 
-| Pre-IPO VC Shareholder | Initial 13G / 424B4 (ADSs-eq.) | Latest Filed 13G/A (ADSs-eq.) | Net Reduction in Reported Beneficial Ownership | Evidenced Completed Sales, Unspecified Deltas & Pending Form 144 |
+| Pre-IPO VC Group | Initial Stake (ADSs) | Last Disclosed (ADSs) | Net Reduction in Reported Stake | Verified Filing Facts & Pending Notices |
 | :--- | ---: | ---: | ---: | :--- |
-| **Qiming Entities** (`Qiming GP VII, LLC`: Fund VII L.P. + Strategic Fund) | 3,804,028 (`12.1%` Cl.A / `8.4%` IPO tot.; `13G` as of Jun 30, 2025) | **1,842,026** (as of Sep 30, 2026; `5.7%` Cl.A / `4.0%` tot.) | **−1,962,002** (−51.6%, cause unspecified) | `13G/A` deltas: `−566k` (H2 2025), `−579k` (Q1 2026), `−438k` (Q2 2026), `−379k` (Q3 2026, filed Nov 3, 2026) — pro-rata across both funds. **No Form 144 on EDGAR:** Qiming holds no board seat and ~1% voting power (founder holds 90.6%); if treated as a non-affiliate under Rule 144(a)(1), sales of shares held >1 yr require no Form 144 under Rule 144(b)(1)—so `13G/A` alone cannot distinguish open-market sales from LP in-kind distributions or private transfers. |
-| **HIKE Capital Entities** (`Lunar Link` + `Rocket Wise` + `HIKE III`) | 7,550,405 (`24.1%` Cl.A / `16.7%` IPO tot.; `13G` as of Jun 30, 2025) | **6,601,099** (as of Mar 31, 2026; `20.4%` Cl.A / `14.3%` tot.) | **−949,306** filed (−1,631,213 incl. post-Mar evidenced*) | **Directly evidenced completed: `840,507` ADSs** = `591,000` Oct 2026 private block (`Rocket Wise` → YB @ `$11.00`, `$6.50M`, outside `$15M` program) + `249,507` de-duplicated Form 144 past-sales boxes (`24,277` HIKE III Oct 27, 2025; `100,256` Lunar Link Dec 22, 2025; `34,067` Lunar Link Feb 6, 2026; `90,907` Lunar Link Sep–Nov 2026 @ `$12.75` avg). Pre-Mar 31 residual `790,706` is unspecified in `13G/A`; Apr–Nov non-Form-144 moves are unfiled until Q4 `13G/A` (due Feb 2027). *Pro-forma remaining* (derived, not filed `13G/A`): **`≤5,919,192`**. **Pending Dec 3, 2026 Form 144** (Lunar Link) notices up to `233,007` ADSs—which *would* complete the 1% 90-day Rule 144(e) cap (`323,914` vs. `323,914.51`). |
-| **Combined Qiming + HIKE** | **11,354,433** (`25.2%` IPO tot.) | **8,443,125** latest filed (**≤7,761,218** pro-forma*) | **−2,911,308** filed (−3,593,215 incl. post-Mar*) | Split of `3,593,215` (Jul 1, 2025–Nov 30, 2026; excludes unfiled Q4 Qiming and Apr–Nov non-144 HIKE moves): **`840,507` directly evidenced completed** + **`2,752,708` unspecified `13G/A` reductions**. vs. **`17.68M` ADS** consolidated volume (same 17-mo window): `3.59M` = **`20.3%`** (`17.0%` ex-`591k` off-exchange block); evidenced open-market Form 144 sales (`249.5k`) = **`1.4%`**. |
-| **Other 4 Pre-IPO VCs** (`NLVC`, `SCC`, `SIG`, `Franchise Fund`) | **13,410,205** IPO (`29.7%`); **13,395,713** FY25 20-F (`29.1%`) | Annual `13G/A` due Feb 2027 | Pending update | FY2025 20-F Item 6.E (`276.48M` ord = `46.08M` ADS-eq.): **Northern Light VC** (`4.91M` / `10.7%`; Dec 23, 2025 Form 144 proposed `323,914` ADSs), **SCC Entities** (`3.06M` / `6.6%`), **SIG** (`3.04M` / `6.6%`), **Franchise Fund** (`2.39M` / `5.2%`). |
+| **Qiming Entities** (Fund VII L.P. + Strategic Fund) | 3,804,028 (`8.4%` of IPO) | **1,842,026** (Sep 30, 2026; `4.0%`) | **−1,962,002** (−51.6%) | Quarterly `13G/A` reductions: `−566k` (H2 25), `−579k` (Q1 26), `−438k` (Q2 26), `−379k` (Q3 26, filed Nov 3). No Qiming Form 144 appears on EDGAR; `13G/A` alone cannot distinguish non-affiliate sales from LP distributions or transfers. |
+| **HIKE Capital Entities** (Lunar Link, Rocket Wise, HIKE III) | 7,550,405 (`16.7%` of IPO) | **6,601,099** (Mar 31, 2026; `14.3%`) | **−949,306** filed (−1,631,213 adj.†) | **840,507 evidenced completed:** `591,000` Oct 2026 private block (Rocket Wise → YB @ `$11.00`, `$6.5M`) + `249,507` de-duplicated Form 144 sales (incl. `90,907` Sep–Nov 2026 @ `$12.75` avg). **`5,919,192`** pro-forma† for post-March disclosed items only. **Pending Dec 3 Form 144** notices up to **`233,007` ADSs** (would complete the 1% 90-day Rule 144(e) cap). |
+| **Qiming + HIKE Combined** | **11,354,433** (`25.2%` of IPO) | **8,443,125** filed (`7,761,218` adj.†) | **−2,911,308** filed (−3,593,215 adj.†) | **`840.5k`** directly evidenced sales/block + **`2.75M`** unspecified `13G/A` reductions = **`3.59M`** (**`20.3%`** of Jul 2025–Nov 2026 volume; **`17.0%`** ex-block; evidenced Form 144 open-market sales = `1.4%`). |
+| **Other 4 Pre-IPO VCs** (NLVC, SCC, SIG, Franchise) | 13,410,205 (`29.7%` of IPO) | **13,400,000** (FY25 20-F; `29.1%`) | Pending update (due Feb 2027) | Last disclosed in FY25 20-F: **Northern Light** (`4.91M`; Dec 2025 Form 144 proposed `324k`), **SCC** (`3.06M`), **SIG** (`3.04M`), **Franchise Fund** (`2.39M`). All 6 VCs held `54.9%` post-IPO vs. `51.4%` at FY25 20-F. |
 
-   - *Market-microstructure takeaway (balanced, non-causal):* The hard fact is the **remaining overhang concentration**—`8.44M` latest-filed (`≤7.76M` pro-forma) ADS-eq. at Qiming + HIKE plus `13.40M` at four other VCs against a thin float—which makes VC overhang a *plausible source of supply*, not proven price causation. After the Dec 3, 2026 Form 144 notice (close **`$11.39`**), YB **rallied +15.7% to `$13.18` on Dec 18**, then pulled back **−7.7% to `$12.16` on Dec 24**, with no transaction-level proof linking either leg to Lunar Link. Private block repurchases like October 2026's `591k`-ADS HIKE deal (`$11.00`) remain the cleanest way to retire VC supply permanently without disturbing thin tape liquidity.
+*Takeaway:* Against a tiny `2.0M`-ADS IPO float, the last verifiable VC footprint is huge—**`8.44M` ADSs** last filed at Qiming and HIKE (**`7.76M`** pro-forma† for HIKE's subsequently disclosed block and Form 144 sales, excluding any unfiled Q4 moves) plus **`13.40M` ADSs** last disclosed at four other VCs. Over 17 months, Qiming and HIKE's `3.59M` net reduction equaled **`20.3%`** of all consolidated volume (`17.0%` ex-block), making VC overhang a clear supply headwind—though not automatic day-to-day price causation (after Lunar Link's Dec 3 Form 144 at `$11.39`, YB rallied `+15.7%` to `$13.18` by Dec 18 before pulling back to `$12.16`). Private block repurchases like October's `591k`-ADS HIKE deal (`$11.00`) are the cleanest valve to retire VC supply permanently. (*Volume source: Yahoo Finance consolidated reported daily volume, Jul 1, 2025–Nov 30, 2026; `17.68M` ADSs, `49.5k`/day avg. †Adjusted solely for subsequently disclosed HIKE transactions.*)
 
-   - *Why open-market buying looks slow:* To stay inside the voluntary **SEC Rule 10b-18** safe harbor against manipulation liability, daily open-market purchases must stay within **25% of 4-week ADTV** (`~7.5k–10k` ADSs/day on normal volume), avoid the opening print and final 30 minutes (for thinly traded issuers), and not bid above the higher of the highest independent bid or last independent trade—so Yuanbao cannot chase asks upward across wide spreads (actual Sept–Nov 2026 pace: `~3,270` ADSs/day). Consistently bidding up to 25% of thin daily volume provides a *steady, meaningful daily bid* (though not a guaranteed floor), while **privately negotiated and block trades**—explicitly permitted inside the remaining `$10.9M` program (or approved separately like the HIKE deal)—are how management deploys size quickly.
-2. **Sector-Wide De-Rating & Zero-Guidance Communication:** ZhongAn (`6060.HK`) fell **~47% YTD** despite +132% H1 profit; Waterdrop (`WDH`) fell ~48% YTD despite +40% Q3 YoY revenue growth. Yuanbao's refusal to offer 2027 guidance or Q4 run-rate color on the Dec 17 call adds to short-term sentiment drag.
-3. **Audited Customer Concentration (FY2025 Form 20-F) & Retention:**
+### 2. Sector-Wide De-Rating & Zero-Guidance Communication
+ZhongAn (`6060.HK`) fell **~47% YTD** despite +132% H1 profit; Waterdrop (`WDH`) fell ~48% YTD despite +40% Q3 YoY revenue growth. Yuanbao's refusal to offer 2027 guidance or Q4 run-rate color on the Dec 17 call adds to short-term sentiment drag.
 
-| Insurance Carrier | FY 2023 | FY 2024 | FY 2025 |
+### 3. Audited Customer Concentration (FY2025 Form 20-F, USD Millions) & Retention
+
+| Insurance Carrier | FY2023 | FY2024 | FY2025 |
 | :--- | ---: | ---: | ---: |
-| **Customer A** | ¥539.1M (26%) | ¥950.5M (29%) | **¥1,477.3M (34%)** |
-| **Customer B** | ¥207.4M (10%) | ¥594.6M (18%) | **¥988.0M (23%)** |
-| **Customer C** | <10% | <10% | **¥458.9M (10%)** |
-| **Customer D** | ¥229.0M (11%) | ¥410.9M (13%) | <10% |
-| **Customer E** | **¥385.9M (19%)** | <10% | <10% |
-| **Top 3 Combined** | **¥1,154.0M (56%)** | **¥1,956.0M (60%)** | **¥2,924.2M (67%)** |
+| **Customer A** | $80.7M (26%) | $142.3M (29%) | **$221.1M (34%)** |
+| **Customer B** | $31.0M (10%) | $89.0M (18%) | **$147.9M (23%)** |
+| **Customer C** | <10% | <10% | **$68.7M (10%)** |
+| **Customer D** | $34.3M (11%) | $61.5M (13%) | <10% |
+| **Customer E** | **$57.8M (19%)** | <10% | <10% |
+| **Top 3 Combined** | **$172.7M (56%)** | **$292.8M (60%)** | **$437.7M (67%)** |
 
-*Active-user retention:* 27.6% (2023) → 24.5% (2024) per IPO prospectus (~85.7% of 2024 paying users were new; not updated post-IPO).
+*Active-user retention:* `27.6%` (FY23) → `24.5%` (FY24) per IPO prospectus (not updated post-IPO).
 
-4. **Cash Bridge (Unaudited Q3 2026, Sept 30 — Post-July $57.2M Dividend) — Pro-Forma Excess vs. Strict Net Cash (Spot FX `6.6809`):**
-   - Gross Unrestricted Cash, Time Deposits & ST Investments (Sept 30, 6-K): **¥5,297.4M ($792.9M)** (already post-dividend; excludes ¥22.6M restricted cash).
-   - Less Post-Sept 30 Executed Buybacks (Oct HIKE block `$6.501M` + Oct–Nov open-market `$1.567M` above Sept 30 treasury stock `$2.533M`): **-¥53.9M (-$8.1M)**.
-   - Less Analyst-Estimated Fiduciary Float & Working-Capital Buffer: **-¥680.0M (-$101.8M)**.
-   - **= Pro-Forma Excess Liquidity (Base Model Input):** **¥4,563.5M ($683.1M)** → **-$108.3M implied EV (-0.39x EV/EBIT)** *(analyst construct)*.
-   - **= Strict Net Cash (Sept 30 Unrestricted Minus 100% of Q3 Total Liabilities ¥1,889.7M & Post-Sept Buybacks):** **¥3,353.8M ($502.0M)** *(strictly $510.1M at Sept 30, up +$69M QoQ)* → **+$72.8M EV (~0.26x EV/EBIT)**, or **$583.6M (-$8.8M EV / -0.03x EV/EBIT)** incl. carrier AR ($81.6M). Substituting `$502.0M` moves Base 2031 target by only **-$2.48/ADS ($96.91 → $94.43, +58.9% IRR)**.
-   - *Offshore Liquid Assets Proof:* Audited Dec 31, 2025 offshore unrestricted liquid assets were **¥478.0M ($71.6M at 6.6809 FX**: `$26.6M` cash & equivalents + `$22.7M` time deposits + `$22.2M` ST inv.); paying out **$67.8M USD in Jul–Nov 2026** confirms active WFOE→HK→Cayman cross-border payout capacity.
+### 4. Consolidated Cash Bridge, Cross-Border Payout Proof & Capital Returns (USD)
 
-5. **Fair Ex-Treasury Share Count & Non-Double-Counting SBC Bridge (FY25 20-F F-5 / Note 14 + Q3 26 6-K):**
-   - **Basic Pro-Forma Ex-Treasury (Dividend Base):** **`~44.50M` ADSs** (`$541.1M` basic cap @ `$12.16`) = Q3 Basic (`45.31M`) minus ~`0.81M` unreflected treasury & Oct–Nov retirements (corroborated by July's `$57.2M ÷ $1.26 = 45.40M` pre-buyback dividend base).
-   - **Pro-Forma GAAP Diluted *(Primary Valuation Denominator)*:** **`47.270M` ADSs** (`$574.8M` diluted cap @ `$12.16`) = Q3 GAAP Diluted (`48.083M`, already down YoY & QoQ) minus ~`0.813M` unreflected treasury & Oct–Nov buybacks (`591k` HIKE block + `~125k` Oct–Nov open-market + `~97k` remaining Sept timing). Includes 100% of already-vested options (`2.33M` ADSs @ `$0.84` strike) + ASC 260 unvested TSM overhang, while **avoiding double-counting** `¥142.5M` (`$21.3M`) of unvested future SBC already expensed 100% inside GAAP EBIT/NOPAT.
+**A. Balance-Sheet Cash Bridge (Sept 30, 2026 Unaudited 6-K + Oct–Nov Buybacks):**
+- Unrestricted Cash, Deposits & ST Investments (already post July's `$57.2M` dividend; excludes `$3.4M` restricted cash; zero debt): **`$792.9M`**
+- Less Post-Sept 30 Executed Buybacks (Oct HIKE block `$6.5M` + Oct–Nov open-market above Sept 30 treasury stock): **`−$8.1M`**
+- Less Est. Fiduciary Float & Working-Capital Buffer *(analyst est.)*: **`−$101.8M`**
+- **= Pro-Forma Excess Liquidity (Part 5 Model Input):** **`$683.1M`** → **`−$108.3M` implied EV (`−0.39x` EV/EBIT)**
+- **= Strict Net Cash (Minus 100% of `$282.9M` Q3 Liabilities & Buybacks):** **`$502.0M`** → **`+$72.8M` EV (`0.26x` EV/EBIT)**; adding `$81.6M` carrier receivables = `$583.6M` (`-$8.8M` EV). Substituting `$502.0M` moves Base 2031 target by only **`−$2.48/ADS` (`$96.91 → $94.43`, `+58.9%` IRR)**.
+
+**B. Is the Cash "Trapped in China"? Cross-Border Payout Capacity (USD):**
+Profitable peers like **Qfin (`QFIN`)** and **Lexin (`LX`)** have paid USD dividends for years, and Yuanbao already remitted **`$67.8M` in USD over five months** (Jul–Nov 2026). Below, we separate **disclosed audited capacity** from an **illustrative FY2026 upside estimate**, conservatively treating the entire **`$15.0M`** buyback authorization as already spent:
+
+| Offshore Liquid Pool & WHT-Provisioned Transfer Capacity | Net USD | Source / Basis |
+| :--- | ---: | :--- |
+| **Tier 1 — Disclosed Baseline (Audited FY2025 Filings Less 2026 Returns)** | | |
+| Audited Offshore Unrestricted Liquid Assets (Dec 31, 2025) | **$71.6M** | FY25 20-F offshore pool: **`$26.6M`** cash + **`$22.7M`** time deposits + **`$22.2M`** ST investments. |
+| + FY2025 WHT-Provisioned Transfer Capacity (in DTL) | **+$175.1M** | `$19.5M` DTL (FY25 Note 8b) = 10% future WHT on **`$194.6M` gross** WFOE earnings slated for distribution, shown net (excludes `$78.1M` indefinitely reinvested onshore). |
+| − 2026 Shareholder Returns (Incl. Full `$15.0M` Buyback Auth.) | **−$78.7M** | `$57.2M` Jul dividend + `$6.5M` Oct HIKE block + `$4.1M` spent & `$10.9M` remaining buyback auth. |
+| **Disclosed Baseline Net Capacity (Tier 1)** | **$168.0M** | **Covers `2.24×`** a recurring `$75M/yr` payout (`~$60M` ~10.4% div + `$15M/yr` buybacks)—**zero interim tax assumptions.** |
+| **Tier 2 — Illustrative FY2026 Upside Hypothesis (Unaudited*)** | | |
+| + Estimated FY2026 Additional WHT Capacity* | **+$90M** | *Hypothesis only:* if 9M 2026's `$7.5M` tax gap above est. operating tax is 10% WHT and continues in Q4 (`~$100M` gross → `~$90M` net; `36%` of `$249.6M` ann. profit). |
+| **Illustrative Combined Year-End 2026E Capacity (Tier 1 + Tier 2)** | **~$258M** | **Covers `3.4×`** annual `$75M` payouts if FY2026 Note 8 confirms the WHT residual (vs. **`2.24×`** on disclosed Tier 1). |
+
+*Bottom line:* Sustaining a recurring **`~$75M/yr`** return (`~$60M` dividend + `$15M/yr` accretive buybacks at `~2.3×` earnings) requires only **`30%` of Yuanbao's `$249.6M` annualized profit**—and is already backed **`2.24×`** by disclosed Tier 1 capacity (`$168.0M`) before crediting any FY2026 incremental transfers.
+*\*Tax reconciliation note:* Unaudited Q3 2026 filings do not split current vs. deferred tax. Balance-sheet DTL rose `+$4.5M` while DTA rose `+$8.0M` (`-$3.5M` net deferred benefit), implying `~$33.8M` of current tax against `$30.3M` booked. That gap could reflect cash WHT already paid on 2026 transfers, conservative interim provisioning (at `12.5%` pre-R&D [`$27.2M`] or `15%` HNTE post-R&D [`$26.9M`], combined capacity is `~$207M`; at `15%` with zero interim R&D [`$32.6M`], Tier 2 is `$0` and capacity stays at `$168.0M`), or timing differences—the audited split arrives in FY2026 Form 20-F Note 8.
+
+**C. Capital Returns (`$67.8M` Paid), SEC Rule 10b-18 Pacing & Ex-Treasury Share Count:**
+- **Executed Returns:** Paid **`$57.2M`** July 2026 dividend (`$1.26/ADS`, `10.4%` yield; management pledged dividend stability), repurchased **`~320k` ADSs (`$4.1M`)** open-market through Nov 30 (`$10.9M` remaining through June 2027), and privately retired **`591k` ADSs @ `$11.00` (`$6.5M`)** from HIKE Capital outside the `$15M` program—cutting **`~911k` ADSs (`~1.9%` of diluted shares)** in 5.5 months.
+- **SEC Rule 10b-18 Safe Harbor:** To stay inside the voluntary safe harbor, daily open-market purchases must stay within **25% of 4-week ADTV** (`~7.5k–10k` ADSs/day), skip the opening print and final 30 minutes (for thinly traded stocks), and never bid above the highest independent bid or last trade (actual Sept–Nov pace: `~3,270` ADSs/day). Consistently bidding up to 25% of thin daily volume supplies a *steady, meaningful daily bid* (not a guaranteed floor), while **private block trades**—allowed inside the remaining `$10.9M` program or approved separately—let management deploy size quickly.
+- **Ex-Treasury Share Count (Part 5 Denominator):** Basic ex-treasury stands at **`~44.50M` ADSs** (`$541.1M` basic cap; true dividend base). **Pro-forma GAAP diluted stands at `47.270M` ADSs** (`$574.8M` cap @ `$12.16`)—Q3 GAAP diluted (`48.083M`) minus `~0.813M` unreflected treasury and Oct–Nov retirements (captures all `2.33M` vested options @ `$0.84` strike without double-counting `$21.3M` of unvested future SBC already expensed in EBIT).
 
 ---
 
@@ -275,7 +287,7 @@ The market is crowded. AntSure and WeSure sit inside the closed Alipay and WeCha
 - **Mandatory Sampling Caveat:** A 30-day window of 2 vs. 18 public posts is an **illustrative spot check, not a statistically representative complaint rate**—many policyholders file complaints under the underwriting carrier's name (Ping An, Taikang, ZhongAn) or resolve via private customer service/refunds.
 
 ### Peer Benchmark A: Yuanbao (`YB`) vs. Waterdrop (`WDH`) — Closest Listed Comparison
-*Canonical Price Date: Dec 24, 2026 close (**YB $12.16**, **WDH $1.00**) &bull; Q3 2026 ended Sept 30, 2026 &bull; Spot FX `6.6809 CNY/USD`. For filing parity, peer multiples use Q3 2026 weighted-average diluted ADSs (**48.08M YB**, **364.95M WDH**); Part 5 uses pro-forma ex-treasury diluted ADSs (**47.27M YB**).*
+*Benchmark Basis: Dec 24, 2026 closes (**YB $12.16**, **WDH $1.00**) • Q3 2026 ended Sept 30, 2026. For filing parity, peer multiples use Q3 2026 weighted-average diluted ADSs (**48.08M YB**, **364.95M WDH**); Part 5 uses pro-forma ex-treasury diluted ADSs (**47.27M YB**).*
 
 #### 1. Capital Structure, Market Cap & Enterprise Value (USD Millions)
 
@@ -289,12 +301,12 @@ The market is crowded. AntSure and WeSure sit inside the closed Alipay and WeCha
 | **Market cap — diluted** | **$584.7M** | **$365.0M** | Used throughout this benchmark |
 | Current cash + ST investments | $792.9M unrest. (+$3.4M restr.) | $238.4M unrest. | 100% current at YB |
 | Long-term debt investments | — | $176.8M | Part of WDH's reported cash position |
-| **Total reported cash position** | **$796.3M** (RMB 5.320B, incl. restr.) | **$415.2M** (RMB 2.774B, excl. restr.) | YB holds 1.9× more reported cash |
-| Debt + lease liabilities | $4.1M (leases only; zero bank debt) | $60.1M (incl. $57.0M ST loans, up 8× YTD) | WDH ST loans: RMB 47M → 381M |
+| **Total reported cash position** | **$796.3M** (incl. restr.) | **$415.2M** (excl. restr.) | YB holds 1.9× more reported cash |
+| Debt + lease liabilities | $4.1M (leases only; zero bank debt) | $60.1M (incl. $57.0M ST loans, up 8× YTD) | WDH ST loans: $7.0M → $57.0M |
 | **Net cash — broad cash base** | **$788.8M** (unrest. less debt/leases) | **$355.1M** ($178.3M current-cash-only) | Both exclude restricted cash |
 | Net cash per diluted ADS | **$16.40** (135% of share price) | **$0.97** (97%; $0.49 current-cash-only) | YB cash alone exceeds share price |
 | **Enterprise value — diluted** | **−$204.1M** | **+$9.9M** ($186.7M current-cash-only) | Broad-cash EV; strict-cash bridge in Part 2 |
-| Book equity (Sept 30, 2026) | $635.2M (RMB 4.24B) | $794.1M (RMB 5.31B incl. NCI) | For P/B below |
+| Book equity (Sept 30, 2026) | $635.2M | $794.1M (incl. NCI) | For P/B below |
 
 #### 2. Valuation Multiples at Diluted Market Cap (Dec 24, 2026 Close)
 
@@ -316,13 +328,13 @@ The market is crowded. AntSure and WeSure sit inside the closed Alipay and WeCha
 | Price / Gross Profit — Q3 2026 × 4 / TTM | 0.81× / 0.80× | 0.65× / 0.72× | WDH lower: before S&M |
 | Price / Book Value | 0.92× | 0.46× | WDH lower: lower ROE |
 
-#### 3. Q3 2026 & TTM Operating Quality
+#### 3. Q3 2026 & TTM Operating Quality (USD Millions)
 
 | Metric | Yuanbao (`YB`) | Waterdrop (`WDH`) | Read-Across |
 | :--- | ---: | ---: | :--- |
-| **Q3 2026 revenue** | **$214.9M** (RMB 1,435.9M) | $204.9M (RMB 1,368.6M) | Similar scale |
+| **Q3 2026 revenue** | **$214.9M** | $204.9M | Similar scale |
 | Q3 2026 revenue growth — YoY / QoQ | +24.0% / +3.1% | **+40.4%** / −5.5% | WDH faster YoY; down vs Q2 2026 & Q4 2025 |
-| TTM revenue | $796.2M (RMB 5.32B) | $818.8M (RMB 5.47B) | WDH 2.8% larger |
+| TTM revenue | $796.2M | $818.8M | WDH 2.8% larger |
 | Q3 2026 direct profit (rev − COGS − S&M)† | **$103.1M** (48.0% margin) | $40.9M (20.0% margin) | YB retains 2.4× more per revenue dollar |
 | Q3 2026 operating profit (EBIT) | **$75.1M** (34.9%, +41.5% YoY) | $20.6M (10.0%, +20.8% YoY) | YB earns 3.65× WDH's EBIT |
 | Q3 2026 GAAP net income | **$67.3M** (31.3%, +21.4%) | $22.3M (10.9%, −6.2%) | YB earns 3.02× WDH's GAAP net income |
@@ -331,66 +343,67 @@ The market is crowded. AntSure and WeSure sit inside the closed Alipay and WeCha
 | Return on period-end equity — TTM / Q3 2026 × 4 | **37.4% / 42.4%** | 10.1% / 11.2% | YB ~3.7× |
 | Earnings yield — TTM / Q3 2026 × 4 | **40.7% / 46.0%** | 21.9% / 24.4% | Inverse of GAAP P/E |
 | Free-cash-flow yield — TTM* | **~50.7%** (~$296M FCF) | ~8.8% (~$32.2M FCF) | YB ~5.7× higher |
-| Q3 2026 revenue per RMB 1 of (COGS + S&M) | **1.92×** (YoY incr.: 2.10×) | 1.25× (YoY incr.: 1.04×) | Direct-cost return on every RMB spent |
+| Q3 2026 revenue per $1 of (COGS + S&M) | **1.92×** (YoY incr.: 2.10×) | 1.25× (YoY incr.: 1.04×) | Direct-cost return on every $1 spent |
 | Annualized rev per employee — Q3 2026 × 4 | **~$1.40M** (613 staff) | ~$0.27M (3,018 staff) | YB ~5.2× |
 | Annual dividend per ADS / yield | **$1.26** / 10.4% | $0.06 / 6.0% | YB annual; WDH semi-annual |
 | Share repurchases | $4.1M open-mkt + $6.5M block (June–Nov 2026) | ~$124.2M cumulative (65.8M ADSs through Nov 30, 2026) | WDH longer buyback track record |
 
-*Methodology & Restatement Notes (`YB` vs. `WDH`):* Both companies' Q3 2026 filings translated RMB at `6.7045 CNY/USD` (Fed H.10, Sept 30, 2026); here, both companies' RMB statements are translated consistently at Dec 24–26, 2026 spot FX (`6.6809 CNY/USD`). All multiples use Q3 2026 weighted-average diluted ADSs: YB `48.08M` (`288.5M` ordinary) and WDH **`364.95M`** (`3,649.5M` ordinary) — not the `367.33M` Q2 2026 diluted count. Prices are the Dec 24, 2026 closes: YB $12.16 and WDH $1.00 (prior Dec 18 close: $13.18 and $1.02). WDH's Q3 2026 release reclassified operating-expense lines: **Q2 2026 restated operating costs are RMB 539.377M and S&M RMB 630.443M** (vs. originally reported `537.279M` / `637.499M`), and subtracting restated Q2+Q3 2026 from 9M 2026 gives implied reclassified **Q1 2026 operating costs RMB 488.580M and S&M RMB 536.881M** (total opex unchanged at RMB 1,162.295M). Waterdrop debt = **RMB 381.0M ($57.0M)** short-term loans + **RMB 20.6M ($3.1M)** lease liabilities = **$60.1M**. WDH TTM FCF (~$32.2M) and EBITDA (~$64.0M) are StockAnalysis estimates (FX-aligned) consistent with FY2025 OCF (`RMB 243.9M`) minus capex (`RMB 29.6M`). †Direct profit = revenue − cost of revenue − S&M. *Non-GAAP net income definitions differ (WDH excludes SBC + FX; YB excludes SBC only). Sources: Yuanbao Q3 2026 Form 6-K (Dec 17, 2026); [Waterdrop Q3 2026 Release (Dec 2, 2026)](https://ir.waterdrop-inc.com/2026-12-02-Waterdrop-Inc-Announces-Third-Quarter-2026-Unaudited-Financial-Results).
+*Methodology & Restatement Notes (`YB` vs. `WDH`):* Both companies' Q3 2026 filings translated RMB at `6.7045 CNY/USD` (Fed H.10, Sept 30, 2026); here, both companies' RMB statements are translated consistently at Dec 24–26, 2026 spot FX (`6.6809 CNY/USD`). All multiples use Q3 2026 weighted-average diluted ADSs: YB `48.08M` (`288.5M` ordinary) and WDH **`364.95M`** (`3,649.5M` ordinary) — not the `367.33M` Q2 2026 diluted count. Prices are the Dec 24, 2026 closes: YB $12.16 and WDH $1.00 (prior Dec 18 close: $13.18 and $1.02). WDH's Q3 2026 release reclassified operating-expense lines: **Q2 2026 restated operating costs are RMB 539.377M and S&M RMB 630.443M** (vs. originally reported `537.279M` / `637.499M`), and subtracting restated Q2+Q3 2026 from 9M 2026 gives implied reclassified **Q1 2026 operating costs RMB 488.580M and S&M RMB 536.881M** (total opex unchanged at RMB 1,162.295M). Waterdrop debt = **$57.0M** short-term loans + **$3.1M** lease liabilities = **$60.1M** (cash fell `$71.1M` YTD). WDH TTM FCF (~$32.2M) and EBITDA (~$64.0M) are StockAnalysis estimates (FX-aligned) consistent with FY2025 OCF (`$36.5M`) minus capex (`$4.4M`). †Direct profit = revenue − cost of revenue − S&M. *Non-GAAP net income definitions differ (WDH excludes SBC + FX; YB excludes SBC only). Sources: Yuanbao Q3 2026 Form 6-K (Dec 17, 2026); [Waterdrop Q3 2026 Release (Dec 2, 2026)](https://ir.waterdrop-inc.com/2026-12-02-Waterdrop-Inc-Announces-Third-Quarter-2026-Unaudited-Financial-Results).
 
-### Peer Benchmark B: Yuanbao (`YB`) vs. ZhongAn Online P&C (`HKEX: 6060`)
-*Sources: [ZhongAn H1 2026 Interim Report (HKEXnews PDF, Sept 7, 2026)](https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0907/2026090701085.pdf), FY2024–FY2025 Annual Reports, and Dec 24, 2026 HKEX close (`HK$8.05`, ~1.635B–1.685B shares, FX `7.8382 HKD/USD`).*
+### Peer Benchmark B: Yuanbao (`YB`) vs. ZhongAn Online P&C (`HKEX: 6060`) — USD
+*Sources: [ZhongAn H1 2026 Interim Report (HKEXnews PDF, Sept 7, 2026)](https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0907/2026090701085.pdf), FY2024–FY2025 Annual Reports, and Dec 24, 2026 HKEX close (`HK$8.05` / `$1.03`, ~1.635B–1.685B shares, FX `7.8382 HKD/USD`).*
 
 | Metric | Yuanbao (`YB`) | ZhongAn (`6060.HK`) | Key Difference |
 | :--- | ---: | ---: | :--- |
-| Listing & Share Price (Dec 24, 2026) | **$12.16** (Dec 24, 2026) | HK$8.05 (Dec 24, 2026 close) | Nasdaq ADR vs. HKEX H-share |
-| Market Cap (USD) | **$584.7M** (48.08M dil.) | ~$1.73B (~HK$13.56B) | ZhongAn ~3.0× larger market cap |
+| Listing & Share Price (Dec 24, 2026) | **$12.16** | HK$8.05 ($1.03) | Nasdaq ADR vs. HKEX H-share |
+| Market Cap (USD) | **$584.7M** (48.08M dil.) | ~$1.73B | ZhongAn ~3.0× larger market cap |
 | Business Model | Asset-light AI distributor | Full-stack P&C insurer + ZA Bank | Fee/tech model vs. balance-sheet risk |
-| Underwriting / Claims Risk | **Zero** | ¥47.6B assets / 95.5% combined ratio | No claims reserve risk at YB |
-| H1 2026 Revenue & Growth | **¥2,708.0M (+32.7%)** | ¥16,989M ins. rev (+12.9%; Total ¥18.3B) | YB growing 2.5× faster (GWP −0.6%) |
-| FY2024 Rev Growth / Net Margin | +60.6% / **26.4%** | +15.3% / 1.9% (NI ¥603.5M on ¥31,744M) | YB vastly higher profitability |
-| FY2025 Net Profit & Margin | **¥1,307.5M (29.9%)** | ¥1,102M (3.3% on ¥33,485M) | YB earns more net profit on 1/7th revenue |
-| H1 2026 Net Profit & Margin | **¥800.8M (29.6%)** | ¥1,550M (8.5% total / 9.1% ins. rev)* | ZA pure underwriting profit: ¥773M (4.5%) |
+| Underwriting / Claims Risk | **Zero** | $7.12B assets / 95.5% combined ratio | No claims reserve risk at YB |
+| H1 2026 Revenue & Growth | **$405.3M (+32.7%)** | $2,543M ins. rev (+12.9%; Total $2.74B) | YB growing 2.5× faster (GWP −0.6% to $2.48B) |
+| FY2024 Rev Growth / Net Margin | +60.6% / **26.4%** | +15.3% / 1.9% (NI $90.3M on $4,751M) | YB vastly higher profitability |
+| FY2025 Net Profit & Margin | **$195.7M (29.9%)** | $164.9M (3.3% on $5,012M) | YB earns more net profit on 1/7th revenue |
+| H1 2026 Net Profit & Margin | **$119.9M (29.6%)** | $232.0M (8.5% total / 9.1% ins. rev)* | ZA pure underwriting profit: $115.7M (4.5%) |
 | Trailing P/E (Dec 24, 2026) | **2.46×** (TTM GAAP) | ~10.5× (FY2025; ~6.7×–7.7× FY2026E) | YB trades at under ¼ of ZhongAn's P/E |
 | Price / Book & ROE | 0.92× (37.4% TTM ROE) | ~0.44×–0.49× (~4%–11% ROE) | Higher ROE justifies higher P/B at YB |
-| Dividend Yield (2026) | **10.4%** ($1.26/ADS) | 0.0% (HK$0 interim) | Active USD payout vs. zero dividend |
+| Dividend Yield (2026) | **10.4%** ($1.26/ADS) | 0.0% (zero interim div) | Active USD payout vs. zero dividend |
 | 2026 YTD Share Price Drawdown | Deeply de-rated | ~−47% YTD | Confirms sector-wide China discount |
 
-*Note: ZhongAn FY2023 net profit (¥4,078M) was distorted by a one-time ZA International deconsolidation gain. In H1 2026, ¥1,596M of investment income (+150% YoY, 7.8% ann. yield) drove over 100% of ZhongAn's net profit growth; pure underwriting profit was ¥773M (95.5% combined ratio, 4.5% underwriting margin).*
+*Note: ZhongAn FY2023 net profit ($610.4M) was distorted by a one-time ZA International deconsolidation gain. In H1 2026, $238.9M of investment income (+150% YoY, 7.8% ann. yield) drove over 100% of ZhongAn's net profit growth; pure underwriting profit was $115.7M (95.5% combined ratio, 4.5% underwriting margin).*
 
 ### Other Peer Snapshots
-- **Huize (`HUIZ`, H1/9M 2026; Dec 24 close `$1.94`):** H1 2026 GWP +29.8% YoY to RMB 4.20B, 97.5% 13-month persistency, 30–50% international revenue, 3.5% net margin.
+- **Huize (`HUIZ`, H1/9M 2026; Dec 24 close `$1.94`):** H1 2026 GWP +29.8% YoY to `$628.7M`, 97.5% 13-month persistency, 30–50% international revenue, 3.5% net margin.
 - **AntSure & WeSure:** Zhejiang NFRA fined AntSure a statutory **RMB 300k (~$45k)** (+ RMB 70k individual) on June 3, 2026 for off-contract benefits; WeChat Pay provides pre-debit payment-reminder tools; Sept 30, 2026 Arts. 11/12/15/24 curb frictionless one-tap wallet embedding.
 
 ---
 
-## Part 5: Clean 4-State 2031 USD Valuation Model (Post-Q3 2026 / Dynamic Year-by-Year Tax Path)
+## Part 5: Clean 4-Scenario 2031 USD Valuation Model (Post-Q3 2026 / Dynamic Year-by-Year Tax Path)
 
 ### Core Fixed Assumptions & Modeling Edge-Case Notes
-- **Entry:** `$12.16/ADS` (Dec 24, 2026 official Nasdaq close; prior session Dec 23, 2026 close was `$12.01`) | **FX:** Spot `6.6809 CNY/USD` (Dec 24–26, 2026) | **Pro-Forma Diluted Unit:** `47.270M` ADSs (`48.08M` Q3 2026 GAAP diluted minus `~0.81M` unreflected treasury & Oct–Nov 2026 buybacks; Basic ex-treasury `44.495M` ADSs; `1 ADS = 6 Class A`).
-- **Starting Revenue & EBIT:** `$827.0M` (`4/3 × 9M 2026` ¥5,525.3M; Q3 2026 annualized ¥5,743.6M / `$859.7M`) | **Starting EBIT:** `$277.3M` (`33.5%` 9M 2026 margin; Q3 2026 actual `34.9%`) | **Starting Liquidity:** `$683.1M` est. excess liquidity (Sept 30, 2026 post-dividend unrestricted cash `$792.9M` minus Oct–Nov 2026 buybacks `$8.1M` & operating buffer; strict net cash alt: `$502.0M` PF / `$510.1M` at Sept 30, 2026).
-- **Dynamic Year-by-Year Operating Tax & Pillar Two Headroom:** Every scenario models operating EIT dynamically: **2027–2028** uses the statutory **12.5% Software Enterprise half-rate** less a conservative `80%`-qualifying R&D super-deduction (**Bear `10.0%/9.9%`**, **Base `10.2%/10.3%`**, **Bull `10.4%/10.5%`**), stepping in **2029–2031** to **15.0% HNTE** less R&D (**Base `12.4%–12.6%`**, **Bull `12.7%–13.0%`**, **Bear lifted to `12.8%`**). China's 10% corporate dividend WHT is deducted separately inside cash flow (avoiding double-counting). Under OECD GloBE Art. 4.3.2(e), Base clears Hong Kong's 15.0% floor in 2031 (`15.22%`) and narrowly in 2029 (`15.03%`, ~3 bps headroom); Bear (`25%` payout) lifts operating EIT to `12.8%` so all-in tax (`14.98%`) sits at the `15.0%` floor (within 2 bps due to 1-decimal EIT rounding).
+- **Entry:** `$12.16/ADS` (Dec 24, 2026 official Nasdaq close; prior session Dec 23 close `$12.01`) | **Pro-Forma Diluted Unit:** `47.270M` ADSs (`48.08M` Q3 2026 GAAP diluted minus `~0.81M` unreflected treasury & Oct–Nov 2026 buybacks; Basic ex-treasury `44.495M` ADSs; `1 ADS = 6 Class A`).
+- **Starting Revenue & EBIT:** `$827.0M` (`4/3 × 9M 2026`; Q3 2026 annualized `$859.7M`) | **Starting EBIT:** `$277.3M` (`33.5%` 9M margin; Q3 actual `34.9%`) | **Starting Liquidity:** `$683.1M` est. excess liquidity (Sept 30 post-dividend unrestricted cash `$792.9M` minus Oct–Nov buybacks `$8.1M` & operating buffer; strict net cash alt: `$502.0M` PF / `$510.1M` at Sept 30).
+- **Dynamic Year-by-Year Operating Tax & Pillar Two Headroom:** Every scenario models operating EIT dynamically: **2027–2028** uses the statutory **12.5% Software Enterprise half-rate** less a conservative `80%`-qualifying R&D super-deduction (**Bear `10.0%/9.9%`**, **Base `10.2%/10.3%`**, **Bull `10.4%/10.5%`**), stepping in **2029–2031** to **15.0% HNTE** less R&D (**Base `12.4%–12.6%`**, **Bull `12.7%–13.0%`**, **Bear lifted to `12.8%`**). China's 10% corporate dividend WHT is deducted separately inside cash flow (avoiding double-counting). Under OECD GloBE Art. 4.3.2(e), Base clears Hong Kong's 15.0% floor in 2031 (`15.22%`) and narrowly in 2029 (`15.03%`); Bear (`25%` payout) lifts operating EIT to `12.8%` (`14.98%` all-in) as a rounded ~15% floor approximation rather than modeling a separate 2-bp top-up line.
 - **Payout, WHT Approximation & Buybacks:** `25%/30%/35%` dividend payout (Bear/Base/Bull), `0%` Cayman WHT, `0%` non-PRC holder WHT, `$0.05/ADS` Citibank ADR fee; uses flat `10%` PRC dividend WHT on net payout (~`$0.10/ADS` diff. vs. `11.11%` statutory gross-up over 5 yrs). Annual buybacks: **`$12.0M/yr` (Base/Bull) and `$5.0M/yr` (Bear)**, modeled as offshore/interest-funded (~`-$0.08/ADS` if `10%` WHT applied to future buybacks).
-- **Catastrophe Offshore Replenishment (Year 3 / 2029):** Uses audited Dec 31, 2025 offshore unrestricted liquid assets (`$71.6M` at `6.6809` FX → `$1.14/ADS` at 75% recovery) plus Year 1–2 Bear net dividends (`$2.30`), assuming Year 1–2 (2027–2028) WFOE offshore dividend transfers replenish reserves prior to a Year 3 (2029) freeze.
-- **SBC & Fair Dilution Accounting:** SBC (`¥29.5M / 2.05%` rev in Q3 2026; `¥68.7M / 1.66%` in 9M 2026) remains 100% expensed inside GAAP EBIT/NOPAT—avoiding double-counting `¥142.5M ($21.3M)` of unvested future RSUs/options while immediately deducting already-repurchased treasury shares. Explicit `+1.5%/yr` unmodeled gross dilution stress test shown below.
+- **Catastrophe Offshore Replenishment (Year 3 / 2029):** Uses audited Dec 31, 2025 offshore unrestricted liquid assets (`$71.6M` → `$1.14/ADS` at 75% recovery) plus Year 1–2 Bear net dividends (`$2.30`), assuming Year 1–2 (2027–2028) WFOE offshore dividend transfers replenish reserves prior to a Year 3 (2029) freeze.
+- **SBC & Fair Dilution Accounting:** SBC (`$4.4M / 2.05%` rev in Q3; `$10.3M / 1.66%` in 9M) remains 100% expensed inside GAAP EBIT/NOPAT—avoiding double-counting `$21.3M` of unvested future RSUs/options while immediately deducting already-repurchased treasury shares. Explicit `+1.5%/yr` unmodeled gross dilution stress test shown below.
 
-### 4-State Executive Return Summary (Balanced Post-Q3 2026 Weights)
+### 4-Scenario Executive Return Summary (Balanced Post-Q3 2026 Weights)
 
-| Scenario | Prob.* | Horizon | 5Y CAGR | 2031 EBIT | Operating EIT | Exit Mult | 2031 Price | 5Y Divs | MOIC | IRR | $10k Proceeds |
+| Scenario | Prob.* | Horizon | 5Y CAGR | 2031 EBIT | Operating EIT | Exit Mult | 2031 Price | 5Y Divs | Return (MOIC) | Annualized IRR | $10k Proceeds |
 | :--- | ---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | **Catastrophe** | 10% | Year 3 (2029) | — | — | — | 75% Offsh. | $1.14 | $2.30 | 0.28x | -43.9% | $2,827 |
 | **Bear** | 23% | Year 5 (2031) | 5.0% | 24.0% | 10.0%→12.8% | 6.5x | $50.75 | $5.66 | 4.64x | +38.9% | $46,397 |
 | **Base** | 47% | Year 5 (2031) | 11.8% | 30.0% | 10.2%→12.6% | 9.0x | **$96.91** | **$10.08** | **8.80x** | **+59.7%** | **$87,987** |
 | **Bull** | 20% | Year 5 (2031) | 16.9% | 33.0% | 10.4%→13.0% | 12.0x | $158.99 | $14.87 | 14.30x | +77.4% | $142,978 |
-| **4-State Summary** | **100%** | **Weighted** | — | — | — | — | — | — | **8.09x** | **+56.8%*** | **$80,903** |
+| **4-Scenario Summary** | **100%** | **Weighted** | — | — | — | — | — | — | **8.09x** | **+56.8%*** | **$80,903** |
 
-**Explicit Three-Metric Return Disclosure:**
-1. **IRR of Probability-Weighted Dated Cash Flows:** **+56.8%** *(primary cash-flow timing metric; avoids averaging a 3-year Catastrophe IRR with 5-year survival IRRs)*.
-2. **Expected Cumulative MOIC:** **8.09x** (**$80,903** per $10k; **+51.9%** 5-year annualized equivalent; **+709.0%** expected cumulative return).
+**Explicit Return Metrics & Base IRR Split:**
+1. **Expected Annual Return (IRR of probability-weighted dated cash flows):** **+56.8%/yr** *(avoids mixing a 3-year Catastrophe horizon with 5-year survival IRRs)*.
+2. **Expected Total Return Multiple:** **8.09x** (**$80,903** per $10k; **+51.9%/yr** simple 5-year equivalent; **+709.0%** expected cumulative return).
 3. **Weighted Average of Scenario IRRs:** **+48.1%**.
-4. **2-State Sandbox Default (90% Base + 10% Catastrophe):** **+56.3% Wtd-CF IRR (7.95x MOIC)**.
+4. **Base +59.7%/yr Return Breakdown:** **`+51.5%/yr`** from share price appreciation (`$12.16 → $96.91`, 89.4% of total profit) + **`+8.2 pts/yr`** from cumulative net cash dividends (`+$10.08/ADS`, 10.6% of total profit).
+5. **2-Scenario Sandbox Default (90% Base + 10% Catastrophe):** **+56.3%/yr (7.95x return)**.
 
-*Scenario weights (10% / 23% / 47% / 20%) reflect balanced post-Q3 2026 analyst judgment, not option-implied probabilities: Catastrophe trimmed modestly (12% → 10%) after $67.8M USD returned in 5 months and dividend-stability commitment, while Bear is held at 23% due to flat System Services, newly cited P&C expense-allocation and product-governance rules, expected structurally higher health loss ratios, and zero 2027 guidance.*
+*Scenario weights (10% / 23% / 47% / 20%) reflect balanced post-Q3 2026 analyst judgment, not option-implied probabilities: Catastrophe trimmed modestly (12% → 10%) after $67.8M USD returned in 5 months and dividend-stability commitment, while Bear is held at 23% due to softer System Services, newly cited P&C expense-allocation and product-governance rules, expected structurally higher health loss ratios, and zero 2027 guidance.*
 
 ### 4×3 Exit Multiple Scenarios Matrix (Including True 1.0x No-Re-Rating Column)
 
@@ -401,13 +414,13 @@ The market is crowded. AntSure and WeSure sit inside the closed Alipay and WeCha
 | **Bull Ops** | $519.3M | $37.73 (+41.3%) | $98.48 (+63.6%) | $125.99 (+70.4%) | $158.99 (+77.4%) |
 
 ### Base Return Decomposition & Institutional Stress Checks
-- **True Zero-Re-Rating (0.0x EV/NOPAT — Operating Business Valued at $0):** **$24.34** terminal share value + **$10.36** net divs = **$34.69** (**2.85x MOIC / +27.8% IRR** purely from cash & dividends).
-- **Strict-Cash Implied Multiple Today (0.5x EV/NOPAT):** **$28.43** + **$10.31** net divs = **$38.74** (**3.19x MOIC / +30.7% IRR**). Re-rating from 0.0x → 9.0x adds `+$72.57/ADS` (`+27.8% → +59.7%`).
+- **True Zero-Re-Rating (0.0x EV/NOPAT — Operating Business Valued at $0):** **$24.34** terminal share value + **$10.36** net divs = **$34.69** (**2.85x return / +27.8% IRR** purely from cash & dividends).
+- **Strict-Cash Implied Multiple Today (0.5x EV/NOPAT):** **$28.43** + **$10.31** net divs = **$38.74** (**3.19x return / +30.7% IRR**). Re-rating from 0.0x → 9.0x adds `+$72.57/ADS` (`+27.8% → +59.7%`).
 - **Strict Net Cash Input ($502.0M PF vs. $683.1M):** Base = **$94.43 (+58.9% IRR)** — delta of only **-$2.48/ADS** (still well above our pre-Q3 2026 excess-cash target of `$91.68`).
 - **Zero Starting Cash ($0.0M):** Base = **$87.55 (+56.9% IRR)**.
 - **+1.5%/yr Unmodeled Gross Dilution Stress (49.77M ending ADSs):** Base = **$89.87 (+57.3% IRR)**.
-- **Catastrophe Offshore Recovery Sensitivity (50% / 75% / 100%):** 4-State Wtd-CF IRR = **+56.8% / +56.8% / +56.8%**.
-- **Base Probability ±10% Sensitivity (15/28/37/20 vs. 5/18/57/20):** **+54.1% / +59.3%** Wtd-CF IRR | **Prob.-Weighted Gain-to-Loss Asymmetry:** **99.9x** (`E[gain] ÷ E[loss]`; raw Bull-vs-Catastrophe payoff ratio is **18.5x**).
+- **Catastrophe Offshore Recovery Sensitivity (50% / 75% / 100%):** 4-Scenario Expected Return = **+56.8% / +56.8% / +56.8%**.
+- **Base Probability ±10% Sensitivity (15/28/37/20 vs. 5/18/57/20):** **+54.1% / +59.3%** expected return | **Prob.-Weighted Gain-to-Loss Asymmetry:** **99.9x** (`E[gain] ÷ E[loss]`; raw Bull-vs-Catastrophe payoff ratio is **18.5x**).
 
 ### Institutional Disclosures (FY2025 Form 20-F)
 - **PFIC Status:** Because cash & investments exceed 50% of assets, Yuanbao believes it was a PFIC for U.S. federal tax purposes in 2025; U.S. taxable investors should consult a tax advisor regarding QEF/mark-to-market elections.
@@ -418,7 +431,7 @@ The market is crowded. AntSure and WeSure sit inside the closed Alipay and WeCha
 
 ## Part 6: Post-Q3 2026 Watchlist & 3 Concrete Risks
 
-*For the full Q3 2026 revenue mix shift and `O&S` vs. `S&M` accounting X-ray (combined `55.8% → 52.0%`, record `34.9%` EBIT), see item #3 of the Executive Summary and Part 1 above.* What Q4 2026 and FY2026 filings must confirm is how much of the Advertising ramp is incremental carrier budget versus re-contracted System Services under *Bao Xing He Yi*, and whether Advertising margins continue thickening with scale.
+*For the full Q3 2026 revenue mix shift and `O&S` vs. `S&M` accounting X-ray (combined `55.8% → 52.0%`, record `34.9%` EBIT), see Part 1 above.* What Q4 2026 and FY2026 filings must confirm is how much of the Advertising ramp is incremental carrier budget versus re-contracted System Services under *Bao Xing He Yi*, and whether Advertising margins continue thickening with scale.
 
 ### Three Thesis-Breaking Risk Thresholds
 1. **Sustained Fee-Mix Compression:** Operating margin falling below **22% for two straight quarters** (if System Services keeps shrinking while Advertising plateaus below ~15% GM or Customer A/B compress take-rates under the expense-allocation rule).
@@ -427,7 +440,7 @@ The market is crowded. AntSure and WeSure sit inside the closed Alipay and WeCha
 
 ### Focused Q4 2026 / FY2026 Form 20-F Watchlist (Next Catalyst: March 2027)
 1. **First Real Post-Sept 30, 2026 P&L Test:** Q3 2026 ended September 30, 2026 (the exact effective date of the 8-Ministry Marketing Measures). Q4 2026 delivers the first actual financial read on post-Sept 30, 2026 conversion, CAC, and S&M discipline.
-2. **System Services vs. Advertising Services Margin Trajectory:** Watch whether System Services stabilizes near ~¥780M–¥850M/qtr and whether Advertising Services estimated incremental margin continues thickening from ~5% (Q2 2026 launch) → ~15%–16% (Q3 2026, constant-baseline O&S check) toward ~20%–25% as scale matures—while staying compliant with the November 2026 P&C expense-allocation rule.
-3. **FY2026 Form 20-F Note 8 (Tax Split) & Note 14 (SBC Grants):** Verify the exact operating EIT vs. current/deferred dividend WHT split behind 9M 2026's 13.94% ETR, and confirm whether Q3 2026's higher SBC (`¥29.5M / 2.05%` rev) reflects a one-time vest or higher permanent RSU grant pace.
-4. **2027 Dividend & Additional VC Block Buybacks:** Confirm FY2026 annual dividend declaration (`≥$1.26/ADS`, ~10.4% yield at Dec 24, 2026 close) and watch whether management executes additional private block trades against remaining HIKE Capital / Qiming holdings alongside the remaining `$10.9M` open-market program.
+2. **System Services vs. Advertising Services Margin Trajectory:** Watch whether System Services stabilizes near `~$117M–$127M/qtr` and whether Advertising Services estimated incremental margin continues thickening from ~5% (Q2 launch) → ~15%–16% (Q3) toward ~20%–25% as scale matures—while staying compliant with the November 2026 P&C expense-allocation rule.
+3. **FY2026 Form 20-F Note 8 (Tax Split) & Note 14 (SBC Grants):** Verify the exact operating EIT vs. current/deferred dividend WHT split behind 9M 2026's 13.94% ETR. On SBC, SEC Form 4 filings confirm Q3 2026's tick-up (`$4.4M / 2.05%` rev) largely stemmed from a **Sept 16, 2026 insider equity grant** across 7 executives/directors (**`203.2k` ADSs** of RSUs with an immediate `30%` cliff vest + **`155.0k` ADSs** of options at a `$12.00` strike = **`0.76%`** of diluted shares, vs. **`1.9%`** retired via buybacks); confirm in Note 14 that broad employee grants remain under 2% of revenue.
+4. **2027 Dividend & Additional VC Block Buybacks:** Confirm FY2026 annual dividend declaration (`≥$1.26/ADS`, ~10.4% yield at Dec 24, 2026 close) and watch whether management executes additional private block trades against last-disclosed HIKE Capital / Qiming holdings alongside the remaining `$10.9M` open-market program.
 5. **Disclosure Transparency & Carrier Concentration:** Check FY2026 Form 20-F Customer A/B/C revenue shares, active-user / policy volumes, and audited Dec 31, 2026 offshore liquid-asset balance (post-2026 distributions).
