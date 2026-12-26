@@ -1055,7 +1055,7 @@ function solveScenario(params) {
   // Live 2-State Tail-Risk Blend (Active Survival Scenario + Year 3 Catastrophe @ catProb)
   const pCat = params.catProb / 100;
   const pSurv = 1 - pCat;
-  const catRec = (m.offshoreCashTcatUsd * 0.75) / m.dilutedAdsM; // $1.1312
+  const catRec = (m.offshoreCashTcatUsd * 0.75) / m.dilutedAdsM; // $1.1353
   const catCfs = [-m.priceUsd, m.catDiv1, m.catDiv2, catRec, 0, 0];
   const catTot = m.catDiv1 + m.catDiv2 + catRec;
   const expCfs = [-m.priceUsd];

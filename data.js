@@ -4,29 +4,29 @@
    - Quarterly Series (FY2023–FY2025 Audited 20-F; Q1–Q3 2026 Unaudited 6-K)
    - Peer Datasets: Waterdrop (NYSE: WDH) & ZhongAn (HKEX: 6060)
    - Plain-English Glossary Dictionary (Hover / Tap Tooltips)
-   - 2031 Valuation Constants (Valuation Date: 2026-12-19; Market Price Date: 2026-12-18; Q3 2026 6-K Fed H.10 FX 6.7045)
+   - 2031 Valuation Constants (Valuation Date: 2026-12-26; Market Price Date: 2026-12-24; Spot FX 6.6809 CNY/USD)
    ========================================================================== */
 
 window.YB_DATA = {
   meta: {
-    valuationDate: "2026-12-19",
-    marketPriceDate: "2026-12-18",
-    priceUsd: 13.18,
-    fxUsdCny: 6.7045,
-    fxCnyUsd: 1 / 6.7045,
+    valuationDate: "2026-12-26",
+    marketPriceDate: "2026-12-24",
+    priceUsd: 12.16,
+    fxUsdCny: 6.6809,
+    fxCnyUsd: 1 / 6.6809,
     dilutedAdsM: 47.270,
     basicAdsM: 44.495,
-    y0RevUsd: 824.11812961,
-    y0EbitUsd: 276.35568151,
-    startingExcessCashUsd: 680.63451413,
-    strictLiquidationCashUsd: 500.2,
-    offshoreCashTcatUsd: 71.29539861287195,
+    y0RevUsd: 827.02929246,
+    y0EbitUsd: 277.33190139,
+    startingExcessCashUsd: 683.06642800,
+    strictLiquidationCashUsd: 502.0,
+    offshoreCashTcatUsd: 71.55323385,
     salesToCap: 40.0,
     netIntYield: 0.015,
     corpDivWht: 0.10,
     adrFee: 0.05,
-    catDiv1: 1.11595,
-    catDiv2: 1.12702
+    catDiv1: 1.14546,
+    catDiv2: 1.15679
   },
 
   layerSources: {
@@ -171,7 +171,7 @@ window.YB_DATA = {
     nopat: { title: "NOPAT — After-Tax Operating Profit", text: "Operating profit (EBIT) minus operating income tax. Shows what the core business earns before excess-cash interest." },
     ev: { title: "EV — Enterprise Value", text: "Market cap minus net cash (plus debt). A negative EV means net cash alone is larger than the entire market value of the stock." },
     ttm: { title: "TTM — Trailing Twelve Months", text: "The last four reported quarters added together (here Q4 2025 through Q3 2026)." },
-    moic: { title: "MOIC — Multiple on Invested Capital", text: "Total cash returned (ending stock price + dividends) divided by starting price. For example, 8.07x turns $10,000 into $80,700." },
+    moic: { title: "MOIC — Multiple on Invested Capital", text: "Total cash returned (ending stock price + dividends) divided by starting price. For example, 8.80x turns $10,000 into $88,000." },
     irr: { title: "IRR — Internal Rate of Return", text: "Annualized compound return per year, accounting for the exact timing of dividends and the final sale price." },
     pfic: { title: "PFIC — Passive Foreign Investment Co.", text: "A U.S. tax label triggered when a foreign company holds over 50% of assets in cash/investments. U.S. taxable investors should ask a tax advisor about elections." },
     os: { title: "O&S — Operations & Support", text: "Direct fulfillment costs (similar to COGS), including ad space Yuanbao buys on behalf of carriers for Carrier Advertising Services." },
@@ -199,27 +199,27 @@ window.YB_DATA = {
       cagr: 5.0, ebit: 24.0, tax: 12.8, cashCredit: 60, exitMult: 6.5, payout: 25, buyback: 5.0, catProb: 10,
       gs: [0.07, 0.06, 0.05, 0.04, 0.03],
       ebits: [0.285, 0.27, 0.255, 0.245, 0.24],
-      taxes: [0.119, 0.118, 0.128, 0.128, 0.128],
+      taxes: [0.100, 0.099, 0.128, 0.128, 0.128],
       gTerm: 0.025,
-      note: "Bear Case (23% weight — held intact post-Q3 2026 call): Revenue slows to 5.0% CAGR under P&C fee-consistency and expense-allocation rules & rising health loss ratios, EBIT trims ~11 pts from Q3 2026's 34.9% to 24.0%, effective EIT 11.9%→12.8% (floored at 12.8% in 2029–2031 so +2.2% PRC WHT meets Pillar Two's 15% floor); $5M/yr buybacks; 6.5x EV/NOPAT."
+      note: "Bear Case (23% weight — held intact post-Q3 2026 call): Revenue slows to 5.0% CAGR under P&C fee-consistency and expense-allocation rules & rising health loss ratios, EBIT trims ~11 pts from Q3 2026's 34.9% to 24.0%, dynamic operating EIT steps from 10.0%/9.9% (2027–28, 12.5% SE half-rate − R&D) to 12.8% (2029–31, 15% HNTE floored so +2.2% PRC WHT meets Pillar Two's 15% floor); $5M/yr buybacks; 6.5x EV/NOPAT."
     },
     base: {
       label: "Base (Steady Compounder)",
       cagr: 11.8, ebit: 30.0, tax: 12.6, cashCredit: 60, exitMult: 9.0, payout: 30, buyback: 12.0, catProb: 10,
       gs: [0.16, 0.13, 0.11, 0.10, 0.09],
       ebits: [0.315, 0.31, 0.305, 0.30, 0.30],
-      taxes: [0.122, 0.123, 0.124, 0.125, 0.126],
+      taxes: [0.102, 0.103, 0.124, 0.125, 0.126],
       gTerm: 0.035,
-      note: "Base Case (47% weight): Decaying 11.8% CAGR; 30.0% EBIT margin (~350–490 bps below 9M/Q3 2026 actuals, backed by management's margin-first pledge); effective EIT 12.2%→12.6% (+2.6% WHT clears 15% Pillar Two floor under GloBE Art. 4.3.2(e)); $12M/yr buybacks (vs. $10.6M executed in 5.5 mos); 9.0x EV/NOPAT."
+      note: "Base Case (47% weight): Decaying 11.8% CAGR; 30.0% EBIT margin (~350–490 bps below 9M/Q3 2026 actuals, backed by management's margin-first pledge); dynamic operating EIT steps from 10.2%/10.3% (2027–28, 12.5% SE half-rate − R&D) to 12.4%–12.6% (2029–31, 15% HNTE − R&D; +2.6% PRC WHT deducted separately clears 15% Pillar Two floor under GloBE Art. 4.3.2(e)); $12M/yr buybacks (vs. $10.6M executed in 5.5 mos); 9.0x EV/NOPAT."
     },
     bull: {
       label: "Bull (Shakeout Winner)",
       cagr: 16.9, ebit: 33.0, tax: 13.0, cashCredit: 60, exitMult: 12.0, payout: 35, buyback: 12.0, catProb: 10,
       gs: [0.22, 0.20, 0.17, 0.14, 0.12],
       ebits: [0.33, 0.33, 0.33, 0.33, 0.33],
-      taxes: [0.124, 0.125, 0.127, 0.129, 0.130],
+      taxes: [0.104, 0.105, 0.127, 0.129, 0.130],
       gTerm: 0.045,
-      note: "Bull Case (20% weight): Captures share as unlicensed rivals exit while scaling Advertising Services & family plans, 33.0% EBIT margin (below Q3 2026's 34.9%), effective EIT 12.4%→13.0% (+3.0% WHT = 16.0% GloBE ETR); $12M/yr buybacks; 12.0x EV/NOPAT."
+      note: "Bull Case (20% weight): Captures share as unlicensed rivals exit while scaling Advertising Services & family plans, 33.0% EBIT margin (below Q3 2026's 34.9%), dynamic operating EIT steps from 10.4%/10.5% (2027–28, 12.5% SE half-rate − R&D) to 12.7%–13.0% (2029–31, 15% HNTE − R&D; +3.0% WHT = 16.0% GloBE ETR); $12M/yr buybacks; 12.0x EV/NOPAT."
     }
   },
   /* 52 reading cards: 32 sep30 (39 Arts.) + 3 pc_official + 9 draft + 8 nov25.
