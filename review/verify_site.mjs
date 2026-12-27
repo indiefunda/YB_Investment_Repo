@@ -484,7 +484,7 @@ assert.ok(
   bridgeHtml.includes("$22.7M") &&
   bridgeHtml.includes("$22.2M") &&
   bridgeHtml.includes("+$175.1M") &&
-  bridgeHtml.includes("$78.1M indefinitely reinvested onshore") &&
+  bridgeHtml.includes("$194.6M gross") &&
   bridgeHtml.includes("$168.0M") &&
   bridgeHtml.includes("2.24&times;") &&
   bridgeHtml.includes("+$90M") &&
@@ -494,7 +494,7 @@ assert.ok(
 assert.ok(
   dossier.includes("Audited Baseline (FY2025 Filings Less 2026 Returns)") &&
   dossier.includes("Assumed 2026 Running Total (Entering 2027E)") &&
-  dossier.includes("$168.0M") && dossier.includes("2.24×") && dossier.includes("+$90M") && dossier.includes("~$258M") && dossier.includes("$78.1M` indefinitely reinvested onshore"),
+  dossier.includes("$168.0M") && dossier.includes("2.24×") && dossier.includes("+$90M") && dossier.includes("~$258M") && dossier.includes("$194.6M` gross"),
   "Dossier offshore bridge must stay synced with recomputed USD Audited & Assumed 2026 Running Total values"
 );
 

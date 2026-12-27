@@ -183,7 +183,7 @@ Peers like **Qfin (`QFIN`)** and **Lexin (`LX`)** have paid USD dividends for ye
 | :--- | ---: | :--- |
 | **Audited Baseline (FY2025 Filings Less 2026 Returns)** | | |
 | Audited Offshore Liquid Assets (Dec 31, 2025) | **$71.6M** | FY25 20-F offshore pool: **`$26.6M`** cash + **`$22.7M`** time deposits + **`$22.2M`** ST investments. |
-| + FY2025 WHT-Provisioned Transfer Capacity (in DTL) | **+$175.1M** | `$19.5M` DTL (FY25 Note 8b) = 10% WHT on **`$194.6M` gross** WFOE earnings slated for distribution, shown net (excludes `$78.1M` indefinitely reinvested onshore). |
+| + FY2025 WHT-Provisioned Transfer Capacity (in DTL) | **+$175.1M** | `$19.5M` DTL (FY25 Note 8b) = 10% WHT on **`$194.6M` gross** WFOE earnings slated for distribution, shown net. |
 | − 2026 Dividends & Full `$15.0M` Buyback Program | **−$78.7M** | `$57.2M` Jul dividend + `$6.5M` Oct HIKE block + `$4.1M` spent & `$10.9M` remaining buybacks. |
 | **Audited Entering-2027 Capacity** | **$168.0M** | **Covers `2.24×`** a recurring `$75M/yr` payout (`~30%` of `$249.6M` annualized profit). |
 | **Assumed 2026 Running Total (Unaudited*)** | | |
