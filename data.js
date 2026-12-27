@@ -207,7 +207,7 @@ window.YB_DATA = {
       ebits: [0.285, 0.27, 0.255, 0.245, 0.24],
       taxes: [0.100, 0.099, 0.128, 0.128, 0.128],
       gTerm: 0.025,
-      note: "Bear (23% weight): 5.0% CAGR, 24.0% EBIT, 10.0%/9.9% → 12.8% EIT, 60% cash credit, $5M/yr buybacks, 6.5x EV/NOPAT."
+      note: "23% weight • 5.0% CAGR, 24.0% EBIT, 10.0%/9.9% → 12.8% EIT, 60% cash credit, $5M/yr buybacks, 6.5x EV/NOPAT."
     },
     base: {
       label: "Base (Steady Compounder)",
@@ -216,7 +216,7 @@ window.YB_DATA = {
       ebits: [0.315, 0.31, 0.305, 0.30, 0.30],
       taxes: [0.102, 0.103, 0.124, 0.125, 0.126],
       gTerm: 0.035,
-      note: "Base (47% weight): 11.8% CAGR, 30.0% EBIT, 10.2%/10.3% → 12.6% EIT, 80% cash credit (10% WHT + 10% conservative slack), $12M/yr buybacks, 9.0x EV/NOPAT."
+      note: "47% weight • 11.8% CAGR, 30.0% EBIT, 10.2%/10.3% → 12.6% EIT, 80% cash credit (10% WHT + 10% conservative slack), $12M/yr buybacks, 9.0x EV/NOPAT."
     },
     bull: {
       label: "Bull (Shakeout Winner)",
@@ -225,7 +225,7 @@ window.YB_DATA = {
       ebits: [0.33, 0.33, 0.33, 0.33, 0.33],
       taxes: [0.104, 0.105, 0.127, 0.129, 0.130],
       gTerm: 0.045,
-      note: "Bull (20% weight): 16.9% CAGR, 33.0% EBIT, 10.4%/10.5% → 13.0% EIT, 85% cash credit (10% WHT + 5% conservative slack), $12M/yr buybacks, 12.0x EV/NOPAT."
+      note: "20% weight • 16.9% CAGR, 33.0% EBIT, 10.4%/10.5% → 13.0% EIT, 85% cash credit (10% WHT + 5% conservative slack), $12M/yr buybacks, 12.0x EV/NOPAT."
     }
   },
   /* 52 reading cards: 32 sep30 (39 Arts.) + 3 pc_official + 9 draft + 8 nov25.
