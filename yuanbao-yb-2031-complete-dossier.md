@@ -105,7 +105,7 @@ Its AI stack operates **5,100+ models analyzing 6,000+ behavioral labels** (Q3 2
 
 *Note: Uniform apples-to-apples format: Q3 2026 primary, 9M 2026 in parentheses (SEC 10-Q / 6-K). Lemonade is a full-stack underwriter (9M 2026 revenue `$888.5M`, GAAP net loss `-$122.9M`, OCF `+$3.3M`); Yuanbao, EverQuote, and MediaAlpha are asset-light digital marketplaces.*
 
-### Why Taxes Stepped Up in 2026 — And Why the Long-Term Rate Stays Near 15%
+### Why Taxes Stepped Up in 2026, Why They Are Higher Than Expected — And Why the Long-Term Rate Stays Near 15%
 In 9M 2026, pre-tax profit jumped **+45.9% YoY** while GAAP net income grew **+28.9%**—a scheduled tax step-up, not weaker operations. Yuanbao's main profit-generating mainland subsidiary (*Yuanbao Kechuang*, its WFOE) moved from a 2-year **0% holiday** (FY2024–FY2025) to a 3-year **12.5% half-rate** (2026–2028), before reverting to China's **15% HNTE** tech rate in 2029+.
 - **HNTE Renewal Comfort (`国科发火〔2016〕32号`, rev > ¥200M tier):** Official rules require **≥3% R&D/revenue**, **≥10% R&D staff**, **≥60% high-tech revenue**, **≥60% R&D in China**, and **core Chinese IP**. Yuanbao clears every hurdle easily: **`7.6%`** R&D/rev (2.5× min), **`66.9%`** R&D engineers (`410/613`, 6.7× min), **`94`** registered software copyrights, and **`100%`** mainland R&D.
 - **FY2023 – FY2025 (`0.1% → 7.2%`):** FY23 was 0.1% after `$2.4M` saved via R&D super-deduction (84.7% qual., 20-F Note 8). FY24–25 had a 0% holiday; FY25's 7.2% came almost entirely from `$19.5M` of DTL provisioned for 10% dividend WHT.
