@@ -184,8 +184,10 @@ assert.ok(html.includes("Five Official Documents, Two Media Reports") && dossier
 assert.ok(html.includes("Part 01 &bull; Meet the Company") && html.includes("Part 01B &bull; Chinese Insurance Industry"), "The industry chapter must not duplicate Part 01");
 assert.ok(html.includes('<a href="#industry">Industry</a>') && html.includes('<section class="chapter" id="industry">'), "The industry section must have a working navigation link");
 assert.ok(html.includes("not 52 separate rules") && dossier.includes("The “52 entries” are reading cards, not 52 separate rules"), "52 entries must be explained as reading cards, not 52 separate rules");
-assert.ok(htmlText.includes("The official rulebook: five documents at a glance") && htmlText.includes("Four P&amp;C insurer documents from the NFRA."), "The five-document count and the one-law/four-P&C split must be explicit");
+assert.ok(htmlText.includes("The official rulebook: five documents at a glance") && htmlText.includes("4 P&amp;C insurer documents from the NFRA"), "The five-document count and the one-law/four-P&C split must be explicit");
 assert.ok(html.includes("four official NFRA P&amp;C documents") && !html.includes("3 official NFRA P&amp;C rules"), "The explorer must not imply three NFRA documents when there are four");
+assert.ok(!html.includes("2.3x") && !html.includes("2.46×") && html.includes("2.1x") && html.includes("2.17×"), "Headline and peer P/E must be unified on Q3 2026 x 4 annualized earnings");
+assert.ok((html.match(/\$67\.8M/g) || []).length <= 3, "$67.8M capital-returns figure should not be repeated more than 3 times across index.html");
 assert.ok(html.includes("Official NFRA P&amp;C Rules (2025–26)") && !html.includes("Official P&amp;C Rules + Reported Draft"), "The impact matrix must keep official P&C rules separate from press reports");
 assert.ok(appCode.includes('switching to "All Cards"'), "Explorer empty-state copy must match the cards terminology");
 assert.ok(!html.includes("Official Final Law") && !dossier.includes("Official Final Law"), "Departmental notices must not be labelled as statutes");

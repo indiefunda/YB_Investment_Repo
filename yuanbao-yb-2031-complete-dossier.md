@@ -12,8 +12,8 @@
 | :--- | :--- | :--- |
 | **Quoted Security** | NASDAQ: YB ($12.16/ADS) | 1 ADS = 6 Class A ordinary shares; **47.27M pro-forma diluted ADSs** (ex-treasury; basic ex-treasury **44.50M**) |
 | **Market Capitalization** | **$574.8M** *(Basic: $541.1M)* | $12.16 × 47.270M pro-forma diluted ADSs (Q3 2026 GAAP diluted 48.08M minus ~0.81M unreflected treasury & Oct–Nov 2026 buybacks) |
-| **Annualized Run-Rate P/E** | **2.3x** ($5.28/ADS EPS) | 43.4% earnings yield ($574.8M ÷ $249.6M annualized 9M 2026 GAAP Net Income) |
-| **Forward P/E (+15% Growth)** | **2.0x** (<1.8x at +26%) | $6.07/ADS EPS on +15% growth |
+| **Annualized P/E (Q3 × 4)** | **2.1x** ($5.70/ADS EPS) | 46.8% earnings yield ($574.8M ÷ $269.2M annualized Q3 2026 GAAP Net Income) |
+| **Forward P/E (+15% Growth)** | **1.9x** (<1.7x at +26%) | $6.55/ADS EPS on +15% growth |
 | **Price / OCF (FY2025 → 9M 2026)** | **2.6x → 1.7x** | $574.8M ÷ $223.8M audited FY2025 OCF (2.6x) or $342.2M annualized 9M 2026 OCF (1.7x); Q3 2026 standalone OCF **$85.9M (128% NI)** |
 | **Gross Liquid Cash & ST Investments** | **$796.3M** (86.7% of Total Assets) | **$792.9M (86.4%) unrestricted** + $3.4M restricted (unaudited Q3 2026 6-K, Sept 30, 2026 — **already post July 2026's $57.2M dividend**); **zero consumer/credit loans, zero claims, zero goodwill, zero debt** |
 | **Pro-Forma Excess Liquidity (Base Input)** | **$683.1M** | Sept 30, 2026 unrestricted cash ($792.9M) minus $8.1M post-Sept buybacks & $101.8M est. float/op buffer → **-$108.3M implied EV (-0.39x EV/EBIT)** |
@@ -87,7 +87,7 @@ Its AI stack operates **5,100+ models analyzing 6,000+ behavioral labels** (Q3 2
 *Footnotes:* `*` Cash quality: 9M 2026 OCF (**$256.6M**) already exceeds full-year FY2025 ($223.8M). Unlike Q1 2026 (aided by accrued expenses), Q3 2026 OCF (**$85.9M, 128% of NI**) arrived while accrued liabilities *declined* ($178.3M → $169.7M), supported by faster collections on carrier receivables (−$10.6M) and higher taxes/contract liabilities. `**` Q3 2026 cash still rose +3.1% QoQ *after* paying July's $57.2M dividend and $2.5M of Q3 buybacks.
 
 ### 2026: How Yuanbao Evolved Since Year-End 2025 & Latest Quarter (Q3 2026)
-- **Strategic Pivot in 2026:** China introduced stricter online financial marketing rules (effective Sept 30, 2026) and P&C insurer expense-allocation rules (Nov 2026; Part 3). Instead of buying unprofitable growth like rival Waterdrop, Yuanbao prioritized **profitability over headline volume**, upgraded checkout compliance early, launched **Carrier Advertising Services** (`$32.8M` in Q3 2026), rolled out **Family Protection & innovative-drug policies** aligned with China's National Healthcare Security Administration (NHSA) August 2026 five-year plan, and initiated active USD capital returns (**$67.8M paid across June–November 2026**).
+- **Strategic Pivot in 2026:** China introduced stricter online financial marketing rules (effective Sept 30, 2026) and P&C insurer expense-allocation rules (Nov 2026; Part 3). Instead of buying unprofitable growth like rival Waterdrop, Yuanbao prioritized **profitability over headline volume**, upgraded checkout compliance early, launched **Carrier Advertising Services** (`$32.8M` in Q3 2026), rolled out **Family Protection & innovative-drug policies** aligned with China's National Healthcare Security Administration (NHSA) August 2026 five-year plan, and initiated a recurring USD dividend and share buyback program (Part 2).
 - **Operating Leverage Trajectory:** Combined `(O&S + S&M)` shrank steadily from **`78.2%` (FY23) → `59.6%` (FY24) → `54.5%` (FY25) → `55.8%` (Q2 26) → `52.0%` (Q3 26 record)**, while GAAP EBIT margin thickened from **`8.6%` → `26.1%` → `30.6%` → `32.4%` → `34.9%`**. Core S&M excluding Advertising fell to `42.4%`, and R&D + G&A fell to `13.1%`.
 - **Q3 2026 SBC Explained (Sept 16, 2026 Form 4 Filings):** Q3 SBC ticked up to `$4.4M` (`2.05%` of rev) largely due to a **Sept 16, 2026 insider grant** across 7 executives/directors: `203.2k ADSs` of RSUs with an immediate `30%` cliff vest + `155.0k ADSs` of options at a `$12.00` strike = **`0.76%` of diluted shares**, vs. **`1.9%` retired via buybacks** across June–Nov 2026 (`2.5×` more retired than granted).
 - **Four Growth Levers Beyond Legacy Policies:** (1) Carrier Advertising Services (`$7.9M → $32.8M`, `$131M` ann.); (2) Family Protection (up to 9 members, no health declaration) & innovative-drug health aligned with China's NHSA 15th Five-Year Plan; (3) AI Post-Sale servicing (`$61.2M` FY25, `+643% YoY`) & vertical AI agent embedding; (4) Hong Kong (`ASIA International`) & Hainan (`Fumin`) brokerage licenses acquired Jan 2026 (zero M&A upside assumed in Base).
@@ -177,7 +177,7 @@ ZhongAn (`6060.HK`) fell **~47% YTD** despite +132% H1 profit; Waterdrop (`WDH`)
 - **= Pro-Forma Excess Liquidity (Part 5 Model Input):** **`$683.1M`** → **`−$108.3M` implied EV (`−0.39x` EV/EBIT)**
 
 **B. Is the Cash "Trapped in China"? How 2027 Starts for Outside-China Payouts (USD):**
-Peers like **Qfin (`QFIN`)** and **Lexin (`LX`)** have paid USD dividends for years, and Yuanbao already paid **`$67.8M` in USD across June–November 2026**. The table below shows **how 2027 starts** against another **`~$75M/yr`** of dividends (`~$60M`) and buybacks (`$15M`, treating 100% of 2026's buyback program as spent):
+Peers like **Qfin (`QFIN`)** and **Lexin (`LX`)** have paid USD dividends for years, and Yuanbao already demonstrated active USD payouts across dividends and buybacks in 2026. The table below shows **how 2027 starts** against another **`~$75M/yr`** of dividends (`~$60M`) and buybacks (`$15M`, treating 100% of 2026's buyback program as spent):
 
 | Outside-China Liquidity & Transfer Capacity | Net USD | Basis & 2026 Payout Coverage (~$75M/yr) |
 | :--- | ---: | :--- |
@@ -353,8 +353,8 @@ China's 2026 insurance tightening consists of **one cross-industry online-market
 | FY2024 Rev Growth / Net Margin | +60.6% / **26.4%** | +15.3% / 1.9% (NI $90.3M on $4,751M) | YB vastly higher profitability |
 | FY2025 Net Profit & Margin | **$195.7M (29.9%)** | $164.9M (3.3% on $5,012M) | YB earns more net profit on 1/7th revenue |
 | H1 2026 Net Profit & Margin | **$119.9M (29.6%)** | $232.0M (8.5% total / 9.1% ins. rev)* | ZA pure underwriting profit: $115.7M (4.5%) |
-| Trailing P/E (Dec 24, 2026) | **2.46×** (TTM GAAP) | ~10.5× (FY2025; ~6.7×–7.7× FY2026E) | YB trades at under ¼ of ZhongAn's P/E |
-| Price / Book & ROE | 0.92× (37.4% TTM ROE) | ~0.44×–0.49× (~4%–11% ROE) | Higher ROE justifies higher P/B at YB |
+| GAAP P/E (Dec 24, 2026) | **2.17×** (Q3 × 4 GAAP) | ~10.5× (FY2025; ~6.7×–7.7× FY2026E) | YB trades at ~⅕ of ZhongAn's P/E |
+| Price / Book & ROE | 0.92× (42.4% Q3 × 4 ROE) | ~0.44×–0.49× (~4%–11% ROE) | Higher ROE justifies higher P/B at YB |
 | Dividend Yield (2026) | **10.4%** ($1.26/ADS) | 0.0% (zero interim div) | Active USD payout vs. zero dividend |
 | 2026 YTD Share Price Drawdown | −40% YTD (−34% incl. div) | ~−47% YTD | Confirms sector-wide China discount |
 
