@@ -453,10 +453,8 @@ const plannedPayoutPctOfNi = (75.0 / ann9mNiUsd) * 100;
 const tier2MidUsd = residMid9mUsd * 10 * (4 / 3) * 0.90; // ~$90.4M net
 const combinedMidUsd = tier1NetUsd + tier2MidUsd;        // ~$258.4M net
 
-const alt125NoRdComb = tier1NetUsd + ((bookedTax9mExact - ebt9mRmb * 0.125) * 4 / 3 * 9) / m.fxUsdCny;
-const alt15WithRdComb = tier1NetUsd + ((bookedTax9mExact - (ebt9mRmb * 0.15 - rd9mRmb * 0.80 * 0.15)) * 4 / 3 * 9) / m.fxUsdCny;
-approx((alt125NoRdComb + alt15WithRdComb) / 2, 207.0, 0.5, "Alt interim provisioning midpoint combined capacity (USD)");
-approx(ebt9mRmb * 0.15 > bookedTax9mExact ? 1 : 0, 1, 0, "15% HNTE without interim R&D must exceed 9M booked tax (leaving $0 assumed addition)");
+const fy25OpTaxPlusVaRmb = 101.171 - 130.0; // -28.829M (-2.0% of 1,408.7M EBT)
+approx((fy25OpTaxPlusVaRmb / 1408.712) * 100, -2.05, 0.05, "FY2025 operating ETR before WHT");
 
 approx(offTotalUsd, 71.6, 0.1, "Bridge Row 1: Audited offshore liquid assets (USD)");
 approx(offPureCashUsd, 26.6, 0.1, "Bridge Row 1 component: cash & equivalents");
@@ -475,8 +473,10 @@ assert.ok(
   bridgeHtml.includes("Audited Baseline (FY2025 Filings Less 2026 Returns)") &&
   !html.includes("from audited FY2025 disclosures alone") &&
   !dossier.includes("from audited FY2025 disclosures alone") &&
-  bridgeHtml.includes("~$207M") &&
-  dossier.includes("~$207M") &&
+  !html.includes("~$207M") &&
+  !dossier.includes("~$207M") &&
+  bridgeHtml.includes("100% of the jump to 7.2% ETR was $19.5M") &&
+  dossier.includes("100% of the jump to `7.2%` ETR was `$19.5M`") &&
   bridgeHtml.includes("Assumed 2026 Running Total (Unaudited*)") &&
   bridgeHtml.includes("Assumed 2026 Running Total (Entering 2027E)") &&
   bridgeHtml.includes("$71.6M") &&

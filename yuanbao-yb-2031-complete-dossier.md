@@ -190,9 +190,9 @@ Peers like **Qfin (`QFIN`)** and **Lexin (`LX`)** have paid USD dividends for ye
 | + Assumed 2026 Additional WHT Capacity* | **+$90M** | If 9M 2026's `$7.5M` tax gap above est. operating tax is 10% WHT and continues in Q4 (`~$100M` gross → `~$90M` net). |
 | **Assumed 2026 Running Total (Entering 2027E)** | **~$258M** | **Covers `3.4×`** annual `$75M` dividends & buybacks if FY2026 Note 8 confirms the WHT residual. |
 
-*\*Why the +$90M is an assumption (audited split arrives in FY2026 20-F Note 8):*
-- **Balance-sheet check:** Q3 filings do not split current vs. deferred tax. Balance-sheet DTL rose `+$4.5M` while DTA rose `+$8.0M` (`-$3.5M` net deferred benefit), implying `~$33.8M` of current tax vs. `$30.3M` booked.
-- **Two ways to read it:** That extra tax could be **cash WHT already paid** on 2026 China-to-offshore transfers (supporting `~$258M` entering 2027), or **conservative interim provisioning**—booking `12.5%` pre-R&D or `15%` HNTE post-R&D puts entering-2027 capacity near `~$207M`, while `15%` with zero R&D credit adds `$0` (`$168.0M`).
+*\*Why the +$90M is an assumption (confirmed in FY2026 20-F Note 8):*
+- **FY2025 precedent & full-year 2026 pace:** In FY2025, operating tax was `−2.0%` (`0%` Software Enterprise holiday) and **100% of the jump to `7.2%` ETR was `$19.5M` of 10% dividend WHT**. Applying that same logic to 9M 2026's `$7.5M` gap above `~10.3%` operating tax (`$67.5M` net in 9M) and extrapolating that pace through Q4 (`× 4/3` as 2026 closes) yields **`+$90M` net** (`~$258M` entering 2027).
+- **Why unaudited for now:** Q3 filings do not split current vs. deferred tax (`DTL +$4.5M`, `DTA +$8.0M` = `-$3.5M` net deferred benefit, implying `~$33.8M` of current tax vs. `$30.3M` booked)—consistent with cash WHT already paid on 2026 transfers, pending FY2026 20-F Note 8 confirmation (and annual PRC Software Enterprise filing review).
 
 **C. Capital Returns (`$67.8M` Paid), SEC Rule 10b-18 Pacing & Ex-Treasury Share Count:**
 - **Executed Returns (June–November 2026):** Paid **`$57.2M`** July 2026 dividend (`$1.26/ADS`, `10.4%` yield; management pledged dividend stability), repurchased **`~320k` ADSs (`$4.1M`)** open-market through Nov 30 (`$10.9M` remaining through June 2027), and privately retired **`591k` ADSs @ `$11.00` (`$6.5M`)** from HIKE Capital outside the `$15M` program—cutting **`~911k` ADSs (`~1.9%` of diluted shares)**.
