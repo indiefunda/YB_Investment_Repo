@@ -43,7 +43,12 @@ function approx(actual, expected, tol, label) {
   );
 }
 
-// 1. Verify exact preset outputs (Dec 24, 2026 close $12.16 | Spot FX 6.6809 | Dynamic 2027-2031 taxes)
+// 1. Verify exact preset outputs (Dec 24, 2026 close $12.16 | Spot FX 6.6809 | Cash Credit 60%/80%/85%)
+assert.equal(YB.presets.bear.cashCredit, 60, "Bear cash credit must be 60%");
+assert.equal(YB.presets.base.cashCredit, 80, "Base cash credit must be 80%");
+assert.equal(YB.presets.bull.cashCredit, 85, "Bull cash credit must be 85%");
+assert.ok(html.includes('id="slCash" min="0" max="100" step="5" value="80"'), "Sandbox cash credit slider must default to 80%");
+
 const bear = solveScenario({ ...YB.presets.bear, catProb: 10 });
 const base = solveScenario({ ...YB.presets.base, catProb: 10 });
 const bull = solveScenario({ ...YB.presets.bull, catProb: 10 });
@@ -55,17 +60,17 @@ approx(bear.irr * 100, 38.9, 0.1, "Bear IRR");
 approx(bear.y5Nopat, 220.8, 0.1, "Bear NOPAT");
 approx(bear.y5Cash, 1539, 1, "Bear Cash");
 
-approx(base.tvUsd, 96.91, 0.01, "Base TV");
-approx(base.cumDivs, 10.08, 0.01, "Base Divs");
-approx(base.moic, 8.80, 0.01, "Base MOIC");
-approx(base.irr * 100, 59.7, 0.1, "Base IRR");
+approx(base.tvUsd, 104.46, 0.01, "Base TV");
+approx(base.cumDivs, 10.07, 0.01, "Base Divs");
+approx(base.moic, 9.42, 0.01, "Base MOIC");
+approx(base.irr * 100, 61.8, 0.1, "Base IRR");
 approx(base.y5Nopat, 378.3, 0.1, "Base NOPAT");
 approx(base.y5Cash, 1781, 1, "Base Cash");
 
-approx(bull.tvUsd, 158.99, 0.01, "Bull TV");
+approx(bull.tvUsd, 169.32, 0.01, "Bull TV");
 approx(bull.cumDivs, 14.87, 0.01, "Bull Divs");
-approx(bull.moic, 14.30, 0.01, "Bull MOIC");
-approx(bull.irr * 100, 77.4, 0.1, "Bull IRR");
+approx(bull.moic, 15.15, 0.01, "Bull MOIC");
+approx(bull.irr * 100, 79.3, 0.1, "Bull IRR");
 approx(bull.y5Nopat, 519.3, 0.1, "Bull NOPAT");
 approx(bull.y5Cash, 1952, 1, "Bull Cash");
 
@@ -95,20 +100,20 @@ const avgScenIrr = (0.10 * catIrr + 0.23 * bear.irr + 0.47 * base.irr + 0.20 * b
 const annExpMoic = (Math.pow(expMoic, 1 / 5) - 1) * 100;
 const asymRatio = (0.23 * (bear.moic - 1) + 0.47 * (base.moic - 1) + 0.20 * (bull.moic - 1)) / (0.10 * (1 - catMoic));
 
-approx(wtdCfIrr, 56.8, 0.1, "4-State Wtd-CF IRR");
-approx(expMoic, 8.09, 0.01, "4-State Exp MOIC");
-approx(avgScenIrr, 48.1, 0.1, "4-State Avg Scenario IRR");
-approx(annExpMoic, 51.9, 0.1, "4-State Ann Exp MOIC");
-approx(asymRatio, 99.85, 0.05, "4-State Asymmetry Ratio");
+approx(wtdCfIrr, 58.5, 0.1, "4-State Wtd-CF IRR");
+approx(expMoic, 8.55, 0.01, "4-State Exp MOIC");
+approx(avgScenIrr, 49.5, 0.1, "4-State Avg Scenario IRR");
+approx(annExpMoic, 53.6, 0.1, "4-State Ann Exp MOIC");
+approx(asymRatio, 106.27, 0.05, "4-State Asymmetry Ratio");
 
-approx(base.expIrr * 100, 56.3, 0.1, "2-State Sandbox Wtd-CF IRR");
-approx(base.expMoic, 7.95, 0.01, "2-State Sandbox MOIC");
+approx(base.expIrr * 100, 58.4, 0.1, "2-State Sandbox Wtd-CF IRR");
+approx(base.expMoic, 8.50, 0.01, "2-State Sandbox MOIC");
 
 // 3. Verify all 12 cells of the 4x3 Exit Multiple Matrix + 0.0x and 0.5x no-re-rating
 const expectedGrid = {
   bear: { 1.0: [24.92, 22.8], 6.5: [50.75, 38.9], 9.0: [62.46, 44.2], 12.0: [76.50, 49.7] },
-  base: { 1.0: [32.50, 33.3], 6.5: [76.85, 53.4], 9.0: [96.91, 59.7], 12.0: [120.97, 66.1] },
-  bull: { 1.0: [37.73, 41.3], 6.5: [98.48, 63.6], 9.0: [125.99, 70.4], 12.0: [158.99, 77.4] }
+  base: { 1.0: [40.12, 37.8], 6.5: [84.40, 55.9], 9.0: [104.46, 61.8], 12.0: [128.51, 67.9] },
+  bull: { 1.0: [48.15, 46.3], 6.5: [108.82, 66.3], 9.0: [136.33, 72.7], 12.0: [169.32, 79.3] }
 };
 for (const [k, cols] of Object.entries(expectedGrid)) {
   for (const [multStr, [expTv, expIrr]] of Object.entries(cols)) {
@@ -123,12 +128,12 @@ for (const [k, cols] of Object.entries(expectedGrid)) {
 }
 
 const baseZero = solveScenario({ ...YB.presets.base, exitMult: 0.0, catProb: 10 });
-approx(baseZero.tvUsd, 24.34, 0.01, "Base @ 0.0x TV");
-approx(baseZero.irr * 100, 27.8, 0.1, "Base @ 0.0x IRR");
+approx(baseZero.tvUsd, 32.01, 0.01, "Base @ 0.0x TV");
+approx(baseZero.irr * 100, 33.0, 0.1, "Base @ 0.0x IRR");
 
 const baseHalf = solveScenario({ ...YB.presets.base, exitMult: 0.5, catProb: 10 });
-approx(baseHalf.tvUsd, 28.43, 0.01, "Base @ 0.5x TV");
-approx(baseHalf.irr * 100, 30.7, 0.1, "Base @ 0.5x IRR");
+approx(baseHalf.tvUsd, 36.07, 0.01, "Base @ 0.5x TV");
+approx(baseHalf.irr * 100, 35.5, 0.1, "Base @ 0.5x IRR");
 
 // 4. Verify 20,000 sampled slider combinations (including 0.0x exit multiple) produce finite outputs
 let seed = 42;
@@ -172,8 +177,8 @@ assert.ok(html.includes('role="tab"') && html.includes('role="tabpanel"'), "Stat
 assert.ok(html.includes('id="slMult" min="0.0"'), "Exit multiple slider must allow 0.0x");
 assert.ok(!html.includes("Ten Don'ts #10"), "Invented 'Ten Don'ts #10' must not appear in index.html");
 assert.ok(!html.includes("All 57 Clauses"), "'All 57 Clauses' must be replaced in index.html");
-assert.ok(html.includes("$96.91") && html.includes("+56.8%"), "The Dec 24 close recalculation must appear in index.html");
-assert.ok(dossier.includes("$96.91") && dossier.includes("+56.8%") && !dossier.includes("Ten Don'ts #10"), "Dossier must be synced to the Dec 24 close and cleaned of invented clause IDs");
+assert.ok(html.includes("$104.46") && html.includes("+58.5%"), "The 80%/85% cash-credit recalculation must appear in index.html");
+assert.ok(dossier.includes("$104.46") && dossier.includes("+58.5%") && !dossier.includes("Ten Don'ts #10"), "Dossier must be synced to the updated valuation and cleaned of invented clause IDs");
 assert.ok(html.includes("金办发〔2026〕88号") && dossier.includes("金办发〔2026〕88号"), "Official P&C Decree 88号 must appear in both index.html and dossier");
 assert.ok(html.includes("Five Official Documents, Two Media Reports") && dossier.includes("Five Official Documents, Two Media Reports"), "The regulation section must lead with an exact, simple inventory");
 assert.ok(html.includes("Part 01 &bull; Meet the Company") && html.includes("Part 01B &bull; Chinese Insurance Industry"), "The industry chapter must not duplicate Part 01");
@@ -194,15 +199,15 @@ assert.ok(html.includes('data-layer="pc_official"') && html.includes('data-layer
 const jsonMatch = html.match(/<!-- valuation-summary-json (\{.*?\}) -->/);
 assert.ok(jsonMatch, "valuation-summary-json comment must exist");
 const summaryJson = JSON.parse(jsonMatch[1]);
-assert.equal(summaryJson.base_price_usd, 96.91, "summary JSON base_price_usd");
+assert.equal(summaryJson.base_price_usd, 104.46, "summary JSON base_price_usd");
 assert.equal(summaryJson.bear_price_usd, 50.75, "summary JSON bear_price_usd");
-assert.equal(summaryJson.bull_price_usd, 158.99, "summary JSON bull_price_usd");
-assert.equal(summaryJson.wtd_cf_irr_pct, 56.8, "summary JSON wtd_cf_irr_pct");
-assert.equal(summaryJson.avg_scenario_irr_pct, 48.1, "summary JSON avg_scenario_irr_pct");
+assert.equal(summaryJson.bull_price_usd, 169.32, "summary JSON bull_price_usd");
+assert.equal(summaryJson.wtd_cf_irr_pct, 58.5, "summary JSON wtd_cf_irr_pct");
+assert.equal(summaryJson.avg_scenario_irr_pct, 49.5, "summary JSON avg_scenario_irr_pct");
 assert.equal(summaryJson.catastrophe_recovery_usd, 1.14, "summary JSON catastrophe_recovery_usd");
 assert.equal(summaryJson.catastrophe_total_return_pct, -71.7, "summary JSON catastrophe_total_return_pct");
 assert.equal(summaryJson.catastrophe_irr_pct, -43.9, "summary JSON catastrophe_irr_pct");
-assert.equal(summaryJson.asymmetry_ratio, 99.85, "summary JSON asymmetry_ratio");
+assert.equal(summaryJson.asymmetry_ratio, 106.27, "summary JSON asymmetry_ratio");
 assert.equal(summaryJson.current_price_usd, 12.16, "summary JSON current_price_usd");
 assert.equal(summaryJson.market_price_date, "2026-12-24", "summary JSON market_price_date");
 assert.equal(YB.meta.valuationDate, summaryJson.valuation_date, "data.js valuationDate must match summary JSON valuation_date");
@@ -229,9 +234,9 @@ for (const [name, r] of Object.entries({ bear, base, bull })) {
   assert.ok(html.includes(`${r.irr >= 0 ? "+" : ""}${(r.irr * 100).toFixed(1)}%`), `${name} IRR must be refreshed in HTML`);
   assert.ok(html.includes(`${r.moic.toFixed(2)}x`), `${name} MOIC must be refreshed in HTML`);
 }
-for (const stale of ["$96.44", "$50.47", "$158.30", "+56.5%", "8.07x", "7.42x", "53.7%", "$623.0M", "2.68×", "4.66×", "$76.44", "$97.99", "Dec 18, 2026 close", "$680.6M", "$500.2M", "$71.3M"]) {
-  assert.ok(!html.includes(stale), `Stale Dec 18 value remains in HTML: ${stale}`);
-  assert.ok(!dossier.includes(stale), `Stale Dec 18 value remains in dossier: ${stale}`);
+for (const stale of ["$96.91", "$158.99", "+59.7%", "+56.8%", "8.09x", "8.80x", "14.30x", "$87,987", "$80,903", "$142,978", "$96.44", "$50.47", "$158.30", "+56.5%", "8.07x", "7.42x", "+53.7% IRR", "$623.0M", "2.68×", "4.66×", "$76.44", "$97.99", "Dec 18, 2026 close", "$680.6M", "$500.2M", "$71.3M"]) {
+  assert.ok(!html.includes(stale), `Stale valuation value remains in HTML: ${stale}`);
+  assert.ok(!dossier.includes(stale), `Stale valuation value remains in dossier: ${stale}`);
 }
 assert.ok(html.includes("HK$8.05") && dossier.includes("HK$8.05"), "ZhongAn comparison must use the Dec 24, 2026 HK$8.05 close");
 assert.ok(!html.includes("HK$7.815") && !dossier.includes("HK$7.815"), "Stale ZhongAn Dec 18 quote must be removed from both copies");
@@ -285,7 +290,7 @@ assert.ok(html.includes("survey n=4,054") && html.includes("co-authored with Yua
 assert.ok(!html.includes("This is medium-term potential, not a current-quarter catalyst."), "The repetitive valuation/caveat paragraph must be removed");
 assert.ok(html.includes("17.3% six-year CAGR") && html.includes("largest independent distributor and second-largest overall distributor"), "Industry thesis key growth and competitive proof points must appear");
 
-// Peer benchmark (WDH Dec 24, 2026 @ $12.16 YB / $1.00 WDH)
+// Peer benchmark (WDH Dec 24, 2026 @ $12.16 YB / $1.00 WDH — Clean Q3x4 + June-Nov 2026 Buybacks)
 assert.ok(html.includes('id="peer-benchmark"'), "The detailed YB-vs-WDH peer benchmark must be present");
 const wdhTabIdx = html.indexOf('id="tab-wdh"');
 const benchmarkIdx = html.indexOf('id="peer-benchmark"');
@@ -295,12 +300,11 @@ assert.ok(/id="tabbtn-wdh"[^>]*class="tab-btn active"|class="tab-btn active"[^>]
 assert.ok(html.includes('id="wdhSmRevChart"') && html.includes('id="wdhCostStackChart"'), "Waterdrop comparison Chart.js canvases must be present");
 assert.ok(YB.wdhCompare && YB.wdhCompare.quarters.length === 5, "YB_DATA.wdhCompare must hold 5 quarters");
 assert.ok(!html.includes("$381.0M short-term loans") && !html.includes("$20.6M lease liabilities"), "Currency unit typo ($381.0M/$20.6M instead of RMB) must be fixed");
-assert.ok(html.includes("<strong>$57.0M</strong> short-term loans") && html.includes("<strong>$3.1M</strong> lease liabilities") && html.includes("$60.1M"), "WDH debt note must show exact USD equivalents ($57.0M + $3.1M = $60.1M)");
-assert.ok(html.includes("364.95M") && html.includes("3,649.5M ord."), "Peer table must use WDH Q3 2026 diluted ADSs");
-assert.ok(!html.includes("$367.3M") && !html.includes("$189.8M"), "Stale WDH Q2 2026 diluted market cap / EV must not remain in peer tables");
-assert.ok(html.includes("2.46×") && html.includes("4.56×") && html.includes("46% cheaper"), "Peer GAAP P/E comparison must use Dec 24, 2026 close");
-assert.ok(html.includes("0.15×") && html.includes("2.92× current-cash-only") && html.includes("0.31×"), "Peer EV/EBITDA and EV/FCF must use Dec 24, 2026 WDH close and 6.6809 FX");
-assert.ok(html.includes("giving $186.7M EV") && !html.includes("giving $194.6M EV"), "WDH current-cash-only EV must reflect Dec 24 $1.00 price and 6.6809 FX");
+assert.ok(html.includes("$57.0M") && html.includes("$3.1M") && html.includes("$60.1M"), "WDH debt note must show exact USD equivalents ($57.0M + $3.1M = $60.1M)");
+assert.ok(html.includes("364.95M") && !html.includes("3,649.5M ord."), "Peer table must use WDH Q3 2026 diluted ADSs without ordinary-share clutter");
+assert.ok(!html.includes("$367.3M") && !html.includes("$189.8M") && !html.includes("$186.7M"), "Stale WDH market cap / current-cash-only EV clutter must not remain in peer tables");
+assert.ok(html.includes("2.17×") && html.includes("4.10×") && html.includes("47% cheaper"), "Peer GAAP P/E comparison must use clean Q3 2026 × 4 basis");
+assert.ok(html.includes("$10.6M") && html.includes("$4.1M") && html.includes("2.6×") && dossier.includes("$4.1M"), "Peer buybacks must compare apples-to-apples June–Nov 2026 ($10.6M YB vs $4.1M WDH = 2.6×)");
 assert.ok(!html.includes("compressing GAAP net profit") && html.includes("Operating profit still rose +20.8%"), "Waterdrop net-profit wording must not attribute the GAAP decline to S&M");
 assert.ok(!html.includes("thicker trading liquidity"), "Unsupported WDH liquidity claim must not remain");
 
@@ -324,7 +328,7 @@ const usInsIdx = html.indexOf("Cash &amp; <span class=\"glossary-term\" tabindex
 assert.ok(usInsIdx > -1, "US Insurtech table heading must exist");
 const beforeUsIns = html.slice(Math.max(0, usInsIdx - 3000), usInsIdx);
 assert.ok(!beforeUsIns.includes('class="two-col"'), "US Insurtech table must NOT be nested inside .two-col");
-assert.ok(YB.glossary && Object.keys(YB.glossary).length === 45, "YB.glossary must contain 45 plain-English entries");
+assert.ok(YB.glossary && Object.keys(YB.glossary).length === 44, "YB.glossary must contain 44 plain-English entries");
 assert.ok(appCode.includes("initGlossaryTooltips"), "app.js must define initGlossaryTooltips");
 assert.ok(
   html.includes('data-term="etr"') && html.includes('data-term="eit"') &&
@@ -384,13 +388,16 @@ assert.ok(!html.includes("founded in 2020"), "Founding year must align with 2019
 assert.ok(html.includes("How Yuanbao Actually Makes Money: Three Distinct Engines") && html.includes('id="evolution-2026"'), "Part 01 must include Three Distinct Engines and evergreen 2026 Evolution section");
 assert.ok(html.includes("sm-col sm-g1") && html.includes("sm-col sm-g5 best"), "Operating leverage cards must include progressive color grades");
 assert.ok(html.includes("Where Every $100 of Revenue Goes") && html.includes("Q1 2024 – Q3 2026 &bull; USD Millions"), "Charts must be presented in USD across the site");
+const visibleHtml = html.replace(/<!--[\s\S]*?-->/g, "");
+assert.equal((visibleHtml.match(/6\.6809/g) || []).length, 1, "Spot FX rate 6.6809 must appear only once (in the Hero note)");
+assert.equal((visibleHtml.match(/1 YB ADS = 6 shares|1 ADS = 6/g) || []).length, 1, "ADS share ratio must appear only once (in the Hero note)");
 
 // Verify Base IRR price vs. dividend return split
 const basePriceOnlyCagr = (Math.pow(base.tvUsd / m.priceUsd, 1 / 5) - 1) * 100;
 const baseDivPts = base.irr * 100 - basePriceOnlyCagr;
-approx(basePriceOnlyCagr, 51.5, 0.1, "Base 5-yr price-only CAGR");
-approx(baseDivPts, 8.2, 0.1, "Base dividend contribution to IRR (pts/yr)");
-assert.ok(YB.glossary.base_irr_split.text.includes("+51.5%/yr") && YB.glossary.base_irr_split.text.includes("+8.2 percentage points/yr") && !YB.glossary.base_irr_split.text.startsWith("Yes"), "base_irr_split tooltip must state price vs. dividend split cleanly without chat-reply phrasing");
+approx(basePriceOnlyCagr, 53.7, 0.1, "Base 5-yr price-only CAGR");
+approx(baseDivPts, 8.0, 0.1, "Base dividend contribution to IRR (pts/yr)");
+assert.ok(YB.glossary.base_irr_split.text.includes("+53.7%/yr") && YB.glossary.base_irr_split.text.includes("+8.0 percentage points/yr") && !YB.glossary.base_irr_split.text.startsWith("Yes"), "base_irr_split tooltip must state price vs. dividend split cleanly without chat-reply phrasing");
 
 // Verify Sept 16, 2026 Form 4 SBC grant math
 const sept16AdsTotal = (1219362 + 930000) / 6; // 203,227 RSUs + 155,000 options = 358,227 ADSs
@@ -610,7 +617,22 @@ for (const banned of [
   "$72.8M",
   "Tier 1",
   "Tier 2",
-  "vs. 2.24"
+  "vs. 2.24",
+  "The Rest Is Detail",
+  "Bear Ops",
+  "Base Ops",
+  "Bull Ops",
+  "Direct Profit",
+  "Direct profit",
+  "direct profit",
+  ", not guidance",
+  "$186.7M current-cash-only",
+  "incl. non-controlling interests",
+  "pending FY2026 20-F Note 8 confirmation",
+  "3,649.5M ord.",
+  "288.5M ord.",
+  "EV / EBITDA",
+  "EV / Free Cash Flow"
 ]) {
   assert.ok(!html.includes(banned) && !dossier.includes(banned) && !dataCode.includes(banned) && !appCode.includes(banned), `Forbidden, chat-reply, changelog, or stale phrasing must not appear: ${banned}`);
 }
@@ -633,11 +655,11 @@ assert.ok(
 
 console.log("ALL VERIFICATION CHECKS PASSED:");
 console.log(`  Entry: $${m.priceUsd.toFixed(2)}/ADS (${m.marketPriceDate} close) | Spot FX: ${m.fxUsdCny} CNY/USD`);
-console.log(`  Bear: $${bear.tvUsd.toFixed(2)} (+${(bear.irr * 100).toFixed(1)}% IRR, ${bear.moic.toFixed(2)}x)`);
-console.log(`  Base: $${base.tvUsd.toFixed(2)} (+${(base.irr * 100).toFixed(1)}% IRR [${basePriceOnlyCagr.toFixed(1)}% price + ${baseDivPts.toFixed(1)} pts divs], ${base.moic.toFixed(2)}x)`);
-console.log(`  Bull: $${bull.tvUsd.toFixed(2)} (+${(bull.irr * 100).toFixed(1)}% IRR, ${bull.moic.toFixed(2)}x)`);
+console.log(`  Bear (60% cash): $${bear.tvUsd.toFixed(2)} (+${(bear.irr * 100).toFixed(1)}% IRR, ${bear.moic.toFixed(2)}x)`);
+console.log(`  Base (80% cash): $${base.tvUsd.toFixed(2)} (+${(base.irr * 100).toFixed(1)}% IRR [${basePriceOnlyCagr.toFixed(1)}% price + ${baseDivPts.toFixed(1)} pts divs], ${base.moic.toFixed(2)}x)`);
+console.log(`  Bull (85% cash): $${bull.tvUsd.toFixed(2)} (+${(bull.irr * 100).toFixed(1)}% IRR, ${bull.moic.toFixed(2)}x)`);
 console.log(`  4-Scenario: +${wtdCfIrr.toFixed(1)}%/yr | ${expMoic.toFixed(2)}x Return (+${annExpMoic.toFixed(1)}% 5Y equiv) | +${avgScenIrr.toFixed(1)}% Avg Scen IRR | ${asymRatio.toFixed(2)}x Asym`);
 console.log(`  2-Scenario Sandbox Default: +${(base.expIrr * 100).toFixed(1)}% (${base.expMoic.toFixed(2)}x)`);
 console.log(`  Base 0.0x No-Re-Rating: $${baseZero.tvUsd.toFixed(2)} (+${(baseZero.irr * 100).toFixed(1)}% IRR)`);
-console.log(`  Offshore Bridge (USD): Tier 1 = $${tier1NetUsd.toFixed(1)}M (${tier1Coverage.toFixed(2)}x) | Tier 1+2 = ~$${combinedMidUsd.toFixed(0)}M | Face Def Tax = ${netDefTaxUsd.toFixed(1)}M USD (Implied Curr Tax = $${impliedCurrTaxUsd.toFixed(1)}M)`);
+console.log(`  Offshore Bridge (USD): Audited = $${tier1NetUsd.toFixed(1)}M (${tier1Coverage.toFixed(2)}x) | Assumed 2026 Running Total = ~$${combinedMidUsd.toFixed(0)}M | Face Def Tax = ${netDefTaxUsd.toFixed(1)}M USD (Implied Curr Tax = $${impliedCurrTaxUsd.toFixed(1)}M)`);
 console.log(`  20,000 Monte-Carlo slider samples: 100% finite | 52 regulatory reading cards (32/3/9/8): 100% sourced | ${Object.keys(YB.glossary).length} glossary terms.`);
