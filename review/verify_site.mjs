@@ -178,7 +178,7 @@ assert.ok(html.includes("金办发〔2026〕88号") && dossier.includes("金办�
 assert.ok(html.includes("Five Official Documents, Two Media Reports") && dossier.includes("Five Official Documents, Two Media Reports"), "The regulation section must lead with an exact, simple inventory");
 assert.ok(html.includes("Part 01 &bull; Meet the Company") && html.includes("Part 01B &bull; Chinese Insurance Industry"), "The industry chapter must not duplicate Part 01");
 assert.ok(html.includes('<a href="#industry">Industry</a>') && html.includes('<section class="chapter" id="industry">'), "The industry section must have a working navigation link");
-assert.ok(html.includes("What are the “52 entries”?") && dossier.includes("The “52 entries” are reading cards, not 52 separate rules"), "52 entries must be explained as reading cards, not 52 separate rules");
+assert.ok(html.includes("not 52 separate rules") && dossier.includes("The “52 entries” are reading cards, not 52 separate rules"), "52 entries must be explained as reading cards, not 52 separate rules");
 assert.ok(htmlText.includes("The official rulebook: five documents at a glance") && htmlText.includes("Four P&amp;C insurer documents from the NFRA."), "The five-document count and the one-law/four-P&C split must be explicit");
 assert.ok(html.includes("four official NFRA P&amp;C documents") && !html.includes("3 official NFRA P&amp;C rules"), "The explorer must not imply three NFRA documents when there are four");
 assert.ok(html.includes("Official NFRA P&amp;C Rules (2025–26)") && !html.includes("Official P&amp;C Rules + Reported Draft"), "The impact matrix must keep official P&C rules separate from press reports");
@@ -275,9 +275,9 @@ assert.deepEqual([...industry.claimsSatisfaction.pct], [90, 95, 93, 96, 97, 96])
 assert.deepEqual([...industry.purchaseFactors.commercialMedical], [56, 55, 52, 49, 45]);
 assert.equal((html.match(/class="industry-rebut"/g) || []).length, 6, "Six thesis exhibits must each state the bear claim they challenge");
 assert.ok(!html.includes("assets/frost-") && !dossier.includes("assets/frost-"), "2024 Frost chart images must not remain in the rendered thesis");
-assert.ok(html.includes("No original chart images are republished") && html.includes("Tsinghua PBCSF &amp; Yuanbao, 2025 China Internet Insurance Consumer Insight Report"), "Industry charts must attribute the report and avoid republishing original chart images");
+assert.ok(html.includes("Tsinghua PBCSF &amp; Yuanbao, 2025 China Internet Insurance Consumer Insight Report") && !html.includes("No original chart images are republished"), "Industry charts must attribute the report cleanly without meta-commentary");
 assert.ok(html.includes("Already taking share in a crowded market") && !html.includes("Not a blank map") && !html.includes("uncontested white space"), "Industry competition heading must be direct and jargon-free");
-assert.ok(html.includes("Waterdrop was founded in 2016—three years before Yuanbao") && !html.includes("That is evidence it can win share"), "Competition paragraph must give Waterdrop's earlier founding and drop the editorial qualifier");
+assert.ok(html.includes("Waterdrop launched three years earlier in 2016") && !html.includes("already a listed independent distributor") && !html.includes("That is evidence it can win share"), "Competition paragraph must state Waterdrop's earlier launch cleanly without implying Yuanbao is unlisted");
 assert.ok(html.includes("Share of buyers naming each channel") && html.includes("not market share") && html.includes("multiple answers allowed"), "Channel chart must explain that overlapping multi-response percentages are not market share");
 assert.ok(!html.includes("2. Intermediaries win new online purchases"), "Channel chart headline must not imply exclusive market share");
 assert.ok(html.includes("What the 2025 report shows: six charts") && html.includes("$105.2B in 2025E"), "Industry section must lead with the 2025 report's published figures in USD");
@@ -576,7 +576,18 @@ for (const banned of [
   "$172.7M",
   "4-Scenario Wtd",
   "Canonical anchor",
-  "Non-Double-Counting"
+  "Non-Double-Counting",
+  "already a listed independent distributor",
+  "Default View",
+  "Deeply de-rated",
+  "Negative (negative EV)",
+  "Matters Hugely",
+  "Full Transparency",
+  "Plain-English Basis",
+  "own their own",
+  "No original chart images are republished",
+  "outlier offender",
+  "Slapping a 10x"
 ]) {
   assert.ok(!html.includes(banned) && !dossier.includes(banned) && !dataCode.includes(banned) && !appCode.includes(banned), `Forbidden, chat-reply, changelog, or stale phrasing must not appear: ${banned}`);
 }

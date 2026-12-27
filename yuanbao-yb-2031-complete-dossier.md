@@ -103,7 +103,7 @@ Its AI stack operates **5,100+ models analyzing 6,000+ behavioral labels** (Q3 2
 | **EverQuote (`EVER`)** | Q3 2026 *(9M)* | 8.3% *(9.3%)* | 18.6% *(15.6%)* | 3.0% *(2.9%)* | ~400 |
 | **MediaAlpha (`MAX`)** | Q3 2026 *(9M)* | 7.8% *(8.5%)* | 5.7% *(6.2%)* | 2.2% *(2.4%)* | ~160 |
 
-*Note: Uniform apples-to-apples format: Q3 2026 primary, 9M 2026 in parentheses (SEC 10-Q / 6-K). Lemonade is a full-stack underwriter (9M 2026 revenue `$888.5M`, GAAP net loss `-$122.9M`, OCF `+$3.3M`); Yuanbao, EverQuote, and MediaAlpha are asset-light digital marketplaces.*
+*Note: Q3 2026 primary, 9M 2026 in parentheses (SEC 10-Q / 6-K). Lemonade is a full-stack underwriter (9M 2026 revenue `$888.5M`, GAAP net loss `-$122.9M`, OCF `+$3.3M`); Yuanbao, EverQuote, and MediaAlpha are asset-light digital marketplaces.*
 
 ### Why Taxes Stepped Up in 2026, Why They Are Higher Than Expected — And Why the Long-Term Rate Stays Near 15%
 In 9M 2026, pre-tax profit jumped **+45.9% YoY** while GAAP net income grew **+28.9%**—a scheduled tax step-up, not weaker operations. Yuanbao's main profit-generating mainland subsidiary (*Yuanbao Kechuang*, its WFOE) moved from a 2-year **0% holiday** (FY2024–FY2025) to a 3-year **12.5% half-rate** (2026–2028), before reverting to China's **15% HNTE** tech rate in 2029+.
@@ -117,26 +117,22 @@ In 9M 2026, pre-tax profit jumped **+45.9% YoY** while GAAP net income grew **+2
 
 ## Part 1B: Chinese Insurance Industry — The Long Runway
 
-**The thesis in one sentence:** China has to buy more protection; more of it is being bought online; and the distributor layer Yuanbao sits in is growing faster than the overall market. If Yuanbao keeps taking share inside that layer, the macro tailwinds become revenue growth—without it taking underwriting risk.
-
-Yuanbao is a **licensed insurance distributor**, not an underwriter. It earns distribution commissions, carrier-paid System Services fees, and now Advertising Services revenue. The industry question is therefore not merely “will China buy more insurance?” It is **how much insurance will be bought online and through distributors—and who will own that demand?**
-
-**Policy is aligned:** the NHSA’s August 2026 15th Five-Year Plan promotes commercial medical insurance as a supplement to basic cover, plus data sharing and direct claims settlement. That is a tailwind—not a subsidy or a guarantee.
+**The Industry Setup:** China remains structurally under-insured, buying is moving online, and independent distributors are growing faster than the overall market. Policy is aligned too—the NHSA's August 2026 15th Five-Year Plan actively promotes commercial medical insurance alongside basic public cover, data sharing, and direct claims settlement.
 
 ### What the 2025 report shows: six charts
 
-The website renders these as original English-language code charts from the published figures of the [Tsinghua PBCSF & Yuanbao, 2025 China Internet Insurance Consumer Insight Report](https://www.pbcsf.tsinghua.edu.cn/__local/1/EE/DF/E88FA9B45FF2AE9AD34CF599B8C_EC1EE233_D6DAC8.pdf) (May 2026; survey n=4,054; full 60-page PDF). No original chart images are republished. The report is co-authored with Yuanbao; results are survey responses or industry-exchange estimates, not audited company financials. Survey monetary figures (originally RMB 269.6B–702.8B premiums and RMB 5,000 household spend) are translated to USD at the report's central FX rate.
+Figures below come from the [Tsinghua PBCSF & Yuanbao, 2025 China Internet Insurance Consumer Insight Report](https://www.pbcsf.tsinghua.edu.cn/__local/1/EE/DF/E88FA9B45FF2AE9AD34CF599B8C_EC1EE233_D6DAC8.pdf) (May 2026; survey n=4,054; full 60-page PDF). Note: co-authored with Yuanbao; figures reflect consumer surveys and industry-exchange estimates rather than audited financials (RMB survey figures translated to USD at the report's central FX rate).
 
 1. **China’s internet-insurance market is re-accelerating.** Internet premiums: $40.4B in 2019 → $105.2B in 2025E (17.3% six-year CAGR), with growth re-accelerating to 25.8% in 2025E versus 7.4% for the total insurance industry. Penetration is still only 11.5%. *Report p.43 (PDF p.52); 2025E is the report’s estimate; industry-association and industry-exchange data.*
-2. **Intermediaries are the most-named channel for new online purchases.** Each bar is the share of surveyed buyers naming that channel—not a market share. Buyers could name multiple channels, so the bars for each product add to more than 100%. Excluding renewals, internet intermediaries were named most often in commercial medical (62% vs. 49% insurer-online / 47% internet insurers), critical illness (58% vs. 46% / 36%), accident (55% vs. 47% / 35%) and savings/life (49% vs. 46% / 39%). Traditional insurers still lead legacy renewals and auto insurance online. *Report p.18 (PDF p.22); related pp.28, 30.*
-3. **Discovery is shifting into feeds—and AI.** AI models/apps rose from 10% to 16% usage (+60% YoY); short-video apps 39% (+15%), social media 42% (+5%). Even after declines, 2025 usage is 37% for insurer sites/apps (−26% YoY), 31% for agent promotion (−31%) and 20% for search engines (−29%). Among insurance novices, usage is 47% social, 45% short-video and 18% AI; 31% name insurer sites/apps, 21% search and 19% agent promotion. Multiple sources could be named. *Report p.9 (PDF p.12).*
-4. **AI helps discovery; it is not yet the transaction.** Only 1% choose the final product entirely on AI; 15% use AI as the core decision basis, 53% as one of several references, and 29% only to get familiar (2% other). Top complaints: accuracy hard to verify 47%, too generic 47%, bias concern 40%, outdated products 28%; only 6% report no problem. *Report pp.12, 34–35 (PDF pp.15, 40–41).*
-5. **Insurance spending is rising, not shrinking.** 45% of surveyed households increased annual family insurance spending, 50% kept it flat, and only 5% cut it. 52% of online-only households and 70% of hybrid buyers already spend at least ~$750 a year. *Report p.7 (PDF p.10).*
-6. **Claims trust is high; buyers value protection over price.** Online claims satisfaction held at 96% in 2025, up from 90% in 2020 and earlier. Coverage (56–58%) and sum insured (55–57%) rank ahead of price (45–48%); medical deductible (52%) and claims (49–51%) also outweigh price. Price still matters—but it is not the only buying criterion. *Report p.15 (PDF p.18) and p.41 (PDF p.49).*
+2. **Intermediaries are the most-named channel for new online purchases.** Bars show the share of surveyed buyers naming each channel—not market share (multiple answers allowed), with intermediaries named most often across commercial medical (62%), critical illness (58%), accident (55%), and savings/life (49%) while traditional insurers still lead renewals and auto. *Report p.18 (PDF p.22); related pp.28, 30.*
+3. **Discovery is shifting into feeds—and AI.** Discovery is migrating rapidly toward AI apps (10% → 16%, +60% YoY), short-video (39%, +15%), and social media (42%, +5%), while traditional insurer sites (37%, −26%), agents (31%, −31%), and search engines (20%, −29%) lose ground—especially among insurance novices (47% social, 45% short-video, 18% AI; multiple sources allowed). *Report p.9 (PDF p.12).*
+4. **AI helps discovery; it is not yet the transaction.** Only 1% buy purely on AI recommendations (53% use it as one reference), with nearly half citing hard-to-verify accuracy or generic answers. *Report pp.12, 34–35 (PDF pp.15, 40–41).*
+5. **Insurance spending is rising, not shrinking.** 45% of surveyed households raised annual insurance spend (only 5% cut it), with 52% of online-only and 70% of hybrid buyers spending at least ~$750/yr. *Report p.7 (PDF p.10).*
+6. **Claims trust is high; buyers value protection over price.** Online claims satisfaction reached 96% in 2025, and buyers rank coverage (56–58%), sum insured (55–57%), and claims (49–51%) ahead of price (45–48%). *Report p.15 (PDF p.18) and p.41 (PDF p.49).*
 
 ### Already taking share in a crowded market
 
-The market is crowded. AntSure and WeSure sit inside the closed Alipay and WeChat ecosystems; Waterdrop was founded in 2016—three years before Yuanbao—and is already a listed independent distributor; and traditional carriers own their own agents and online channels. Yet Frost & Sullivan ranked Yuanbao the **largest independent distributor and second-largest overall distributor** in China’s personal life, accident & health (A&H) market by 2023 first-year premiums.
+AntSure and WeSure sit inside Alipay and WeChat, Waterdrop launched three years earlier in 2016, and traditional carriers operate their own agents and online channels. Yet Frost & Sullivan ranked Yuanbao the **largest independent distributor and second-largest overall distributor** in China’s personal life, accident & health (A&H) market by 2023 first-year premiums.
 
 ---
 
@@ -205,7 +201,7 @@ Profitable peers like **Qfin (`QFIN`)** and **Lexin (`LX`)** have paid USD divid
 
 ## Part 3: China's 2026 Regulatory Landscape — Five Official Documents, Two Media Reports
 
-**Start here:** Chinese insurance regulation is not one blanket crackdown. It is **one cross-industry online-marketing rule plus four P&C documents from the insurance regulator**, laid over a policy push that encourages commercial health insurance.
+China's 2026 insurance tightening consists of **one cross-industry online-marketing rule plus four P&C documents from the insurance regulator**—focusing on marketing conduct, product filing, and insurer expense accounting rather than curbing commercial health insurance (which China's August 2026 five-year healthcare plan actively encourages).
 
 - **One cross-industry rule:** the **8-Ministry Online Marketing Measures** (39 articles), effective September 30, 2026. Rules for online marketing of all financial products, not insurance alone.
 - **Four NFRA P&C documents:** the **Non-Auto Notice** (`金发〔2025〕36号`, issued September 30, 2025) is the baseline; the **Non-Auto Action Plan** (`金办发〔2026〕68号`, August 2026), **P&C Product Rules** (`金规〔2026〕9号`, dated September 30, published October 9, effective November 1, 2026), and **P&C Expense Notice** (`金办发〔2026〕88号`, issued November 6, published November 13, 2026) are the three 2026 additions. Management grouped those three with the online-marketing rule as the “four 2026 pillars.”
@@ -220,7 +216,7 @@ Profitable peers like **Qfin (`QFIN`)** and **Lexin (`LX`)** have paid USD divid
 | [P&C Product Rules](https://www.nfra.gov.cn/cn/view/pages/governmentDetail.html?docId=1274236&itemId=861&generaltype=1) | 金规〔2026〕9号 | Dated Sept 30; published Oct 9; effective Nov 1, 2026 | Product committee, standard clauses, benchmark loss ratios, fewer unnecessary add-ons, no side deals. Art. 40 defers to specialized rules for short-term health and accident. |
 | [P&C Expense Notice](https://www.nfra.gov.cn/cn/view/pages/governmentDetail.html?docId=1279049&itemId=861&generaltype=1) | 金办发〔2026〕88号 | Issued Nov 6; published Nov 13, 2026 | Insurers must allocate and audit expenses by exact product and channel inside finance and actuarial IT systems. It does not ban tech or ad fees; it stops cost-shifting under filed budgets. |
 
-**Why 88号 matters for Yuanbao:** It regulates P&C insurers, not brokers. Carrier-paid marketing and analytics were **57.4% of FY2025 revenue** and the top three carriers were **67%**, so tighter product-level expense budgets can reduce how much carriers can pay Yuanbao. The notice arrived after Q3 2026 closed; its first possible P&L effect is Q4 2026 and FY2026 reporting.
+**Why 88号 matters for Yuanbao:** It regulates P&C insurers, not brokers like Yuanbao. Because carrier-paid marketing and analytics were **57.4% of FY2025 revenue** (and the top three carriers **67%**), tighter product-level expense budgets make carrier fee mechanics the primary 2027 watch item. Issued in November 2026, its first potential P&L effect arrives in Q4 2026 and FY2026 reporting.
 
 ### Complete 52-Card Regulatory Database (Synced 1:1 With `data.js`: 32 `sep30` + 3 `pc_official` + 9 `draft` + 8 `nov25`)
 
@@ -286,7 +282,7 @@ Profitable peers like **Qfin (`QFIN`)** and **Lexin (`LX`)** have paid USD divid
 ### Sina Black Cat (黑猫投诉) — Illustrative 30-Day Snapshot (Captured Dec 2026, Not a Representative Rate)
 - **Yuanbao (`元保`):** 2 posts in last 30 days, 2 replied, 1 completed, 4/5 ★, Fast Resolution badge (~1,200 cumulative multi-year posts across 30.66M policies/yr). Direct profile: [View Yuanbao (元保) on Sina Black Cat](https://tousu.sina.com.cn/company/view/?couid=1851973114&sid=21969).
 - **Waterdrop Insurance Mall (`水滴保险商城`):** 18 posts in last 30 days, 18 replied, 12 completed, 4/5 ★ (~2,800+ cumulative posts + Dec 2026 press scrutiny on subsidiary *Haikebao (海客保)*). Direct profile: [View Waterdrop Insurance Mall (水滴保险商城) on Sina Black Cat](https://tousu.sina.com.cn/company/view/?couid=6210090912&sid=15467).
-- **Mandatory Sampling Caveat:** A 30-day window of 2 vs. 18 public posts is an **illustrative spot check, not a statistically representative complaint rate**—many policyholders file complaints under the underwriting carrier's name (Ping An, Taikang, ZhongAn) or resolve via private customer service/refunds.
+- **Sampling Caveat:** A 30-day window of 2 vs. 18 public posts is only a narrow snapshot—many policyholders file complaints under the underwriting carrier's name (Ping An, Taikang, ZhongAn) or resolve via private customer service/refunds.
 
 ### Peer Benchmark A: Yuanbao (`YB`) vs. Waterdrop (`WDH`) — Closest Listed Comparison
 *Benchmark Basis: Dec 24, 2026 closes (**YB $12.16**, **WDH $1.00**) • Q3 2026 ended Sept 30, 2026. To match Waterdrop's reporting basis, peer multiples use Q3 2026 weighted-average diluted ADSs (**48.08M YB**, **364.95M WDH**); Part 5 adjusts for post-Q3 buybacks (**47.27M YB** pro-forma).*
@@ -295,12 +291,12 @@ Profitable peers like **Qfin (`QFIN`)** and **Lexin (`LX`)** have paid USD divid
 
 | Metric | Yuanbao (`YB`) | Waterdrop (`WDH`) | Read-Across |
 | :--- | ---: | ---: | :--- |
-| **Share price (Dec 24, 2026 close)** | **$12.16** | **$1.00** | Closing prices as of Dec 24, 2026 |
+| **Share price (Dec 24, 2026 close)** | **$12.16** | **$1.00** | Both U.S.-listed ADRs |
 | ADS ratio | 1 ADS = 6 ordinary shares | 1 ADS = 10 ordinary shares | Both Class A ADSs |
 | Basic ADSs (Q3 2026 wtd. avg.) | 45.31M (271.8M ord.) | 359.16M (3,591.6M ord.) | Including Class A + Class B |
-| **Diluted ADSs (Q3 2026 wtd. avg.)** | **48.08M** (288.5M ord.) | **364.95M** (3,649.5M ord.) | Denominator for all multiples below |
-| Market cap — basic | $551.0M | $359.2M | At Dec 24, 2026 closing prices |
-| **Market cap — diluted** | **$584.7M** | **$365.0M** | Used throughout this benchmark |
+| **Diluted ADSs (Q3 2026 wtd. avg.)** | **48.08M** (288.5M ord.) | **364.95M** (3,649.5M ord.) | Q3 2026 reported diluted basis |
+| Market cap — basic | $551.0M | $359.2M | YB 1.53× larger basic cap |
+| **Market cap — diluted** | **$584.7M** | **$365.0M** | YB 1.60× larger diluted cap |
 | Current cash + ST investments | $792.9M unrest. (+$3.4M restr.) | $238.4M unrest. | 100% current at YB |
 | Long-term debt investments | — | $176.8M | Part of WDH's reported cash position |
 | **Total reported cash position** | **$796.3M** (incl. restr.) | **$415.2M** (excl. restr.) | YB holds 1.9× more reported cash |
@@ -308,7 +304,7 @@ Profitable peers like **Qfin (`QFIN`)** and **Lexin (`LX`)** have paid USD divid
 | **Net cash — broad cash base** | **$788.8M** (unrest. less debt/leases) | **$355.1M** ($178.3M current-cash-only) | Both exclude restricted cash |
 | Net cash per diluted ADS | **$16.40** (135% of share price) | **$0.97** (97%; $0.49 current-cash-only) | YB cash alone exceeds share price |
 | **Enterprise value — diluted** | **−$204.1M** | **+$9.9M** ($186.7M current-cash-only) | Broad-cash EV; strict-cash bridge in Part 2 |
-| Book equity (Sept 30, 2026) | $635.2M | $794.1M (incl. non-controlling interests) | For P/B below |
+| Book equity (Sept 30, 2026) | $635.2M | $794.1M (incl. non-controlling interests) | WDH larger equity from past raises |
 
 #### 2. Valuation Multiples at Diluted Market Cap (Dec 24, 2026 Close)
 
@@ -324,10 +320,10 @@ Profitable peers like **Qfin (`QFIN`)** and **Lexin (`LX`)** have paid USD divid
 | Price / EBIT — Q3 2026 × 4 | 1.95× | 4.44× | 56% cheaper at YB |
 | Price / EBIT — TTM | **2.19×** | 5.91× | **63% cheaper** at YB |
 | Price / EBITDA — TTM* | 2.16× | 5.70× | 62% cheaper at YB |
-| EV / EBITDA — TTM* | Negative (neg. EV) | 0.15× (2.92× current-cash-only) | Broad-cash EV |
-| EV / Free Cash Flow — TTM* | Negative (neg. EV) | 0.31× (5.79× current-cash-only) | Broad-cash EV |
+| EV / EBITDA — TTM* | N/M (net cash > cap) | 0.15× (2.92× current-cash-only) | Broad-cash EV |
+| EV / Free Cash Flow — TTM* | N/M (net cash > cap) | 0.31× (5.79× current-cash-only) | Broad-cash EV |
 | Price / Sales — Q3 2026 × 4 / TTM | 0.68× / 0.73× | 0.45× / 0.45× | WDH lower: thin-margin sales |
-| Price / Gross Profit — Q3 2026 × 4 / TTM | 0.81× / 0.80× | 0.65× / 0.72× | WDH lower: before S&M |
+| Price / Gross Profit — Q3 2026 × 4 / TTM | 0.81× / 0.80× | 0.65× / 0.72× | Before S&M acquisition costs |
 | Price / Book Value | 0.92× | 0.46× | WDH lower: lower ROE |
 
 #### 3. Q3 2026 & TTM Operating Quality (USD Millions)
@@ -343,9 +339,9 @@ Profitable peers like **Qfin (`QFIN`)** and **Lexin (`LX`)** have paid USD divid
 | Q3 2026 non-GAAP net income* | $71.7M (33.4%, +22.9%) | $23.4M (11.4%, −7.0%) | Definitions differ; GAAP is primary |
 | TTM GAAP net income | **$237.7M** (29.9% margin) | $80.1M (9.8% margin) | YB 3.0× profit on 2.8% less revenue |
 | Return on period-end equity — TTM / Q3 2026 × 4 | **37.4% / 42.4%** | 10.1% / 11.2% | YB ~3.7× |
-| Earnings yield — TTM / Q3 2026 × 4 | **40.7% / 46.0%** | 21.9% / 24.4% | Inverse of GAAP P/E |
+| Earnings yield — TTM / Q3 2026 × 4 | **40.7% / 46.0%** | 21.9% / 24.4% | YB nearly 2× WDH yield |
 | Free-cash-flow yield — TTM* | **~50.7%** (~$296M FCF) | ~8.8% (~$32.2M FCF) | YB ~5.7× higher |
-| Q3 2026 revenue per $1 of (COGS + S&M) | **1.92×** (YoY incr.: 2.10×) | 1.25× (YoY incr.: 1.04×) | Direct-cost return on every $1 spent |
+| Q3 2026 revenue per $1 of (COGS + S&M) | **1.92×** (YoY incr.: 2.10×) | 1.25× (YoY incr.: 1.04×) | Revenue per $1 of direct cost |
 | Annualized rev per employee — Q3 2026 × 4 | **~$1.40M** (613 staff) | ~$0.27M (3,018 staff) | YB ~5.2× |
 | Annual dividend per ADS / yield | **$1.26** / 10.4% | $0.06 / 6.0% | YB annual; WDH semi-annual |
 | Share repurchases | $4.1M open-mkt + $6.5M block (June–Nov 2026) | ~$124.2M cumulative (65.8M ADSs through Nov 30, 2026) | WDH longer buyback track record |
@@ -368,13 +364,13 @@ Profitable peers like **Qfin (`QFIN`)** and **Lexin (`LX`)** have paid USD divid
 | Trailing P/E (Dec 24, 2026) | **2.46×** (TTM GAAP) | ~10.5× (FY2025; ~6.7×–7.7× FY2026E) | YB trades at under ¼ of ZhongAn's P/E |
 | Price / Book & ROE | 0.92× (37.4% TTM ROE) | ~0.44×–0.49× (~4%–11% ROE) | Higher ROE justifies higher P/B at YB |
 | Dividend Yield (2026) | **10.4%** ($1.26/ADS) | 0.0% (zero interim div) | Active USD payout vs. zero dividend |
-| 2026 YTD Share Price Drawdown | Deeply de-rated | ~−47% YTD | Confirms sector-wide China discount |
+| 2026 YTD Share Price Drawdown | −40% YTD (−34% incl. div) | ~−47% YTD | Confirms sector-wide China discount |
 
 *Note: ZhongAn FY2023 net profit ($610.4M) was distorted by a one-time ZA International deconsolidation gain. In H1 2026, $238.9M of investment income (+150% YoY, 7.8% ann. yield) drove over 100% of ZhongAn's net profit growth; pure underwriting profit was $115.7M (95.5% combined ratio, 4.5% underwriting margin).*
 
 ### Other Peer Snapshots
 - **Huize (`HUIZ`, H1/9M 2026; Dec 24 close `$1.94`):** H1 2026 GWP +29.8% YoY to `$628.7M`, 97.5% 13-month persistency, 30–50% international revenue, 3.5% net margin.
-- **AntSure & WeSure:** Zhejiang NFRA fined AntSure a statutory **RMB 300k (~$45k)** (+ RMB 70k individual) on June 3, 2026 for off-contract benefits; WeChat Pay provides pre-debit payment-reminder tools; Sept 30, 2026 Arts. 11/12/15/24 curb frictionless one-tap wallet embedding.
+- **AntSure & WeSure:** Zhejiang NFRA fined AntSure **$45k** (+$10k individual fine) on June 3, 2026 for off-contract benefits; WeChat Pay provides pre-debit payment-reminder tools; Sept 30, 2026 Arts. 11/12/15/24 curb frictionless one-tap wallet embedding.
 
 ---
 
@@ -399,7 +395,7 @@ Profitable peers like **Qfin (`QFIN`)** and **Lexin (`LX`)** have paid USD divid
 | **4-Scenario Summary** | **100%** | **Weighted** | — | — | — | — | — | — | **8.09x** | **+56.8%*** | **$80,903** |
 
 **Return Metrics & Base IRR Split:**
-1. **Expected Annual Return (IRR of probability-weighted dated cash flows):** **+56.8%/yr** *(properly aligns a 3-year Catastrophe horizon with 5-year survival outcomes)*.
+1. **Expected Annual Return (IRR of probability-weighted dated cash flows):** **+56.8%/yr** *(weights Year-3 tail and Year-5 survival cash flows by timing)*.
 2. **Expected Total Return Multiple:** **8.09x** (**$80,903** per $10k; **+51.9%/yr** simple 5-year equivalent; **+709.0%** expected cumulative return).
 3. **Weighted Average of Scenario IRRs:** **+48.1%**.
 4. **Base +59.7%/yr Return Breakdown:** **`+51.5%/yr`** from share price appreciation (`$12.16 → $96.91`, 89.4% of total profit) + **`+8.2 pts/yr`** from cumulative net cash dividends (`+$10.08/ADS`, 10.6% of total profit).
@@ -426,7 +422,7 @@ Profitable peers like **Qfin (`QFIN`)** and **Lexin (`LX`)** have paid USD divid
 
 ### Institutional Disclosures (FY2025 Form 20-F)
 - **PFIC Status:** Because cash & investments exceed 50% of assets, Yuanbao believes it was a PFIC for U.S. federal tax purposes in 2025; U.S. taxable investors should consult a tax advisor regarding Qualified Electing Fund (QEF) or mark-to-market elections.
-- **Internal Controls (Emerging Growth Company, Item 15):** Unremediated material weakness regarding insufficient U.S. GAAP technical staff for equity transactions (standard Emerging Growth Company disclosure, under remediation; PwC unqualified audit opinions since 2021).
+- **Internal Controls (Emerging Growth Company, Item 15):** Unremediated material weakness regarding insufficient U.S. GAAP technical staff for equity transactions (common among newly listed Emerging Growth Companies, under remediation; PwC unqualified audit opinions since 2021).
 - **2024 Equity Incentive Plan:** Includes a 1.5% annual evergreen if unallocated shares fall below 3%, and the Board may increase the unallocated pool at its full discretion at any time.
 
 ---
