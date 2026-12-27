@@ -162,9 +162,9 @@ ZhongAn (`6060.HK`) fell **~47% YTD** despite +132% H1 profit; Waterdrop (`WDH`)
 | :--- | ---: | ---: | ---: |
 | **Customer A** | $80.7M (26%) | $142.3M (29%) | **$221.1M (34%)** |
 | **Customer B** | $31.0M (10%) | $89.0M (18%) | **$147.9M (23%)** |
-| **Customer C** | <10% | <10% | **$68.7M (10%)** |
-| **Customer D** | $34.3M (11%) | $61.5M (13%) | <10% |
-| **Customer E** | **$57.8M (19%)** | <10% | <10% |
+| **Customer C** | — (<10%) | — (<10%) | **$68.7M (10%)** |
+| **Customer D** | $34.3M (11%) | $61.5M (13%) | — (<10%) |
+| **Customer E** | **$57.8M (19%)** | — (<10%) | — (<10%) |
 | **Top 3 Combined** | **$172.8M (56%)** | **$292.8M (60%)** | **$437.7M (67%)** |
 
 *Active-user retention:* `27.6%` (FY23) → `24.5%` (FY24) per IPO prospectus (not updated post-IPO).

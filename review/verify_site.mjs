@@ -600,7 +600,7 @@ for (const banned of [
 ]) {
   assert.ok(!html.includes(banned) && !dossier.includes(banned) && !dataCode.includes(banned) && !appCode.includes(banned), `Forbidden, chat-reply, changelog, or stale phrasing must not appear: ${banned}`);
 }
-assert.ok(html.includes("$172.8M") && dossier.includes("$172.8M"), "FY2023 Top 3 customer concentration total must equal exact rounded USD sum $172.8M");
+assert.ok(html.includes("$172.8M") && dossier.includes("$172.8M") && !html.includes('<td class="num">*</td>'), "FY2023 Top 3 customer concentration total must equal exact rounded USD sum $172.8M and concentration Share cells must not contain '*'");
 assert.ok(
   html.includes('id="vc-overhang"') &&
   html.includes("Who Owns Yuanbao?") &&
