@@ -596,7 +596,15 @@ for (const banned of [
   "Slapping a 10x",
   "2.0M-ADS IPO float",
   "IPO Float: 2.00M",
-  "thin public float"
+  "thin public float",
+  "Strict Net Cash",
+  "strict net cash",
+  "Strict Cash",
+  "Strict Alt",
+  "$502.0M",
+  "$510.1M",
+  "$94.43",
+  "$72.8M"
 ]) {
   assert.ok(!html.includes(banned) && !dossier.includes(banned) && !dataCode.includes(banned) && !appCode.includes(banned), `Forbidden, chat-reply, changelog, or stale phrasing must not appear: ${banned}`);
 }
