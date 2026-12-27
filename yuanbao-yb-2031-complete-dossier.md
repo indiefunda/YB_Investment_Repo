@@ -69,19 +69,19 @@ Its AI stack operates **5,100+ models analyzing 6,000+ behavioral labels** (Q3 2
 
 ### Financial Track Record: Annual (FY2023–FY2025 Audited) & 2026 Quarters (Unaudited 6-K) — USD Millions
 
-| Financial Metric (USD Millions) | FY2023 | FY2024 | FY2025 | Q1 2026 | Q2 2026 | Q3 2026 | 9M 2026 Ann. |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Total Revenue** | $306.1M | $491.6M | $654.6M | $197.0M | $208.4M | **$214.9M** | **$827.0M** |
-| Revenue YoY Growth | — | +60.6% | +33.1% | +35.6% | +30.1% | **+24.0%** | +29.6% (9M YoY) |
-| **S&M / Combined (O&S+S&M) % Rev** | 71.5% / 78.2% | 54.5% / 59.6% | 50.7% / 54.5% | 48.5% / 52.1% | 48.8% / 55.8% | **35.9% / 52.0%** | **44.2% / 53.3%** |
-| **Operating Income (EBIT)** | $26.3M (8.6%) | $128.5M (26.1%) | $200.1M (30.6%) | $65.4M (33.2%) | $67.5M (32.4%) | **$75.1M (34.9%)** | **$277.3M (33.5%)** |
-| **Pre-Tax Income (EBT)** | $30.8M (10.0%) | $133.4M (27.1%) | $210.9M (32.2%) | $68.4M (34.7%) | $70.8M (34.0%) | **$78.3M (36.4%)** | **$290.0M (35.1%)** |
-| Pre-Tax YoY Growth | — | +333.8% | +58.0% | +51.4% | +49.8% | **+38.2%** | **+45.9% (9M YoY)** |
-| Income Tax & **Effective Tax Rate** | $0.04M (0.1%) | $3.8M (2.9%) | $15.1M (7.2%) | $10.4M (15.2%) | $9.0M (12.7%) | $11.0M (**14.0%**) | **$40.4M (13.94%)** |
-| **GAAP Net Income** | $30.7M (10.0%) | $129.6M (26.4%) | $195.7M (29.9%) | $58.0M (29.5%) | $61.8M (29.7%) | **$67.3M (31.3%)** | **$249.6M (30.2%)** |
-| **Operating Cash Flow*** | $63.9M | $180.8M | $223.8M | $108.0M | $62.7M | **$85.9M (128% NI)** | **$342.2M (137% NI)** |
-| **Stock-Based Comp (% Rev)** | $5.6M (1.8%) | $9.6M (1.9%) | $11.1M (1.7%) | $3.2M (1.6%) | $2.7M (1.3%) | $4.4M (2.05%) | **$13.7M (1.66%)** |
-| **Cash, Deposits, Restr. & ST Inv.**** | $170.0M | $349.6M | $596.8M | $702.0M | $772.4M | **$796.3M** | **$796.3M** |
+| Financial Metric (USD Millions) | FY2023 | FY2024 | FY2025 | Q1 2026 | Q2 2026 | Q3 2026 |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Total Revenue** | $306.1M | $491.6M | $654.6M | $197.0M | $208.4M | **$214.9M** |
+| Revenue YoY Growth | — | +60.6% | +33.1% | +35.6% | +30.1% | **+24.0%** |
+| **S&M / Combined (O&S+S&M) % Rev** | 71.5% / 78.2% | 54.5% / 59.6% | 50.7% / 54.5% | 48.5% / 52.1% | 48.8% / 55.8% | **35.9% / 52.0%** |
+| **Operating Income (EBIT)** | $26.3M (8.6%) | $128.5M (26.1%) | $200.1M (30.6%) | $65.4M (33.2%) | $67.5M (32.4%) | **$75.1M (34.9%)** |
+| **Pre-Tax Income (EBT)** | $30.8M (10.0%) | $133.4M (27.1%) | $210.9M (32.2%) | $68.4M (34.7%) | $70.8M (34.0%) | **$78.3M (36.4%)** |
+| Pre-Tax YoY Growth | — | +333.8% | +58.0% | +51.4% | +49.8% | **+38.2%** |
+| Income Tax & **Effective Tax Rate** | $0.04M (0.1%) | $3.8M (2.9%) | $15.1M (7.2%) | $10.4M (15.2%) | $9.0M (12.7%) | $11.0M (**14.0%**) |
+| **GAAP Net Income** | $30.7M (10.0%) | $129.6M (26.4%) | $195.7M (29.9%) | $58.0M (29.5%) | $61.8M (29.7%) | **$67.3M (31.3%)** |
+| **Operating Cash Flow*** | $63.9M | $180.8M | $223.8M | $108.0M | $62.7M | **$85.9M (128% NI)** |
+| **Stock-Based Comp (% Rev)** | $5.6M (1.8%) | $9.6M (1.9%) | $11.1M (1.7%) | $3.2M (1.6%) | $2.7M (1.3%) | $4.4M (2.05%) |
+| **Cash, Deposits, Restr. & ST Inv.**** | $170.0M | $349.6M | $596.8M | $702.0M | $772.4M | **$796.3M** |
 
 *Footnotes:* `*` Cash quality: 9M 2026 OCF (**$256.6M**) already exceeds full-year FY2025 ($223.8M). Unlike Q1 2026 (aided by accrued expenses), Q3 2026 OCF (**$85.9M, 128% of NI**) arrived while accrued liabilities *declined* ($178.3M → $169.7M), supported by faster collections on carrier receivables (−$10.6M) and higher taxes/contract liabilities. `**` Q3 2026 cash still rose +3.1% QoQ *after* paying July's $57.2M dividend and $2.5M of Q3 buybacks.
 

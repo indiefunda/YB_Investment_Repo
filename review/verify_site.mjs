@@ -237,7 +237,7 @@ assert.ok(html.includes("HK$8.05") && dossier.includes("HK$8.05"), "ZhongAn comp
 assert.ok(!html.includes("HK$7.815") && !dossier.includes("HK$7.815"), "Stale ZhongAn Dec 18 quote must be removed from both copies");
 
 const ebitCells = [...html.matchAll(/class="num ebit-cell" style="--bar:([0-9.]+)%;--heat:([0-9.]+);">.*?<strong class="ebit-pct">([0-9.]+)%<\/strong>/g)];
-assert.equal(ebitCells.length, 7, "EBIT margin heat row must have seven cells");
+assert.equal(ebitCells.length, 6, "EBIT margin heat row must have six cells");
 for (const [, bar, heat, pct] of ebitCells) {
   approx(Number(bar), Number(pct) * 2.5, 0.001, `EBIT bar width for ${pct}%`);
   approx(Number(heat), Number(pct) * 0.004, 0.00001, `EBIT heat tint for ${pct}%`);
