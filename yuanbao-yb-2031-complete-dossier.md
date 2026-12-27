@@ -196,7 +196,7 @@ Peers like **Qfin (`QFIN`)** and **Lexin (`LX`)** have paid USD dividends for ye
 
 **C. Capital Returns (`$67.8M` Paid), SEC Rule 10b-18 Safe Harbor & Share Count:**
 - **June–Nov 2026 Returns (`11.8%` of mkt cap):** `$57.2M` July dividend (`$1.26/ADS`, `10.4%` yield; management pledged stability), `320k` open-market ADSs (`$4.1M`; `$10.9M` left through June 2027), and a `591k`-ADS private block (`$6.5M` @ `$11.00`) from HIKE Capital outside the `$15M` program—retiring **`~911k` ADSs (`1.9%` of diluted shares)**.
-- **SEC Rule 10b-18 Safe Harbor:** Daily open-market purchases stay within **25% of 4-week ADTV** (`~7.5k–10k` ADSs/day; Sept–Nov pace `~3,270`/day), skip the open and final 30 minutes, and never top the highest bid or last trade—providing a *steady, meaningful daily bid* (not a guaranteed floor), while **private blocks** retire size quickly.
+- **SEC Rule 10b-18 Safe Harbor:** Daily open-market purchases stay within **25% of 4-week ADTV** (`~7.5k–10k` ADSs/day; Sept–Nov pace `~3,270`/day), cannot execute the opening trade, stop during the final 30 minutes before close, and never top the highest bid or last trade—providing a *steady, meaningful daily bid* (not a guaranteed floor), while **private blocks** retire size quickly.
 - **Share Count (Part 5 Base):** Basic ex-treasury is **`44.50M` ADSs** (`$541.1M` cap; dividend base); **pro-forma diluted is `47.27M` ADSs** (`$574.8M` cap — Q3 diluted `48.08M` minus `0.81M` unreflected buybacks).
 
 ---

@@ -634,7 +634,8 @@ for (const banned of [
   "3,649.5M ord.",
   "288.5M ord.",
   "EV / EBITDA",
-  "EV / Free Cash Flow"
+  "EV / Free Cash Flow",
+  "skip the open and final 30 minutes"
 ]) {
   assert.ok(!html.includes(banned) && !dossier.includes(banned) && !dataCode.includes(banned) && !appCode.includes(banned), `Forbidden, chat-reply, changelog, or stale phrasing must not appear: ${banned}`);
 }
