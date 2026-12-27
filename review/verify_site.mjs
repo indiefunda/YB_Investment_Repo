@@ -526,17 +526,24 @@ assert.ok(
   "Rule 10b-18 must be framed as a voluntary safe harbor with steady daily bid wording in both HTML and dossier"
 );
 
-// (e) Programmatic Pre-IPO VC separation, IPO 424B4 baseline, Yahoo Finance volume source & reviewer guards
+// (e) Programmatic FY2025 20-F Cap Table, Pre-IPO VC separation, IPO 424B4 baseline & Yahoo Finance volume source
 const ipo6VcOrd = 45302428 + 29796364 + 22824170 + 18211852 + 18090086 + 14362929;
 const ipoTotalOrd = 270481206;
+const fy25FoundersOrd = 82132500 + 21802125; // For Ring (Class B) + Global Running Lion (Class A)
 const fy256VcOrd = 42391300 + 29448541 + 19428260 + 18211852 + 18350955 + 14362929;
 const fy25TotalOrd = 276481206;
+const fy25PublicOrd = fy25TotalOrd - fy25FoundersOrd - fy256VcOrd;
 approx((ipo6VcOrd / ipoTotalOrd) * 100, 54.93, 0.05, "IPO 424B4 6-VC ownership %");
+approx((fy25FoundersOrd / fy25TotalOrd) * 100, 37.59, 0.05, "FY2025 20-F Founders & Mgmt ownership %");
 approx((fy256VcOrd / fy25TotalOrd) * 100, 51.43, 0.05, "FY2025 20-F 6-VC ownership %");
+approx((fy25PublicOrd / fy25TotalOrd) * 100, 10.98, 0.05, "FY2025 20-F Public & Other ownership %");
+approx(fy25FoundersOrd / 6e6, 17.32, 0.01, "FY2025 20-F Founders ADSs (M)");
+approx(fy256VcOrd / 6e6, 23.70, 0.01, "FY2025 20-F 6-VC ADSs (M)");
+approx(fy25PublicOrd / 6e6, 5.06, 0.01, "FY2025 20-F Public & Other ADSs (M)");
 
-const dedupForm144Sales = 24277 + 100256 + 34067 + 90907; // 249,507 ADSs
-const hikeEvidenced = dedupForm144Sales + 591000;          // 840,507 ADSs
-const totalCombinedDelta = 1962002 + 1631213;              // 3,593,215 ADSs
+const dedupForm144Sales = 24277 + 100256 + 34067 + 90907; // 249,507 ADSs (~250k)
+const hikeEvidenced = dedupForm144Sales + 591000;          // 840,507 ADSs (~841k)
+const totalCombinedDelta = 1962002 + 1631213;              // 3,593,215 ADSs (~3.59M)
 const unspecifiedDelta = 1962002 + (949306 - (24277 + 100256 + 34067)); // 2,752,708 ADSs
 assert.equal(dedupForm144Sales, 249507, "De-duplicated Form 144 past-sales total must equal 249,507 ADSs");
 assert.equal(hikeEvidenced, 840507, "HIKE directly evidenced completed sales + block must equal 840,507 ADSs");
@@ -545,7 +552,6 @@ assert.equal(hikeEvidenced + unspecifiedDelta, totalCombinedDelta, "Evidenced + 
 const volJul25Nov26 = 17683800; // Yahoo Finance consolidated daily volume, 357 trading days
 approx((totalCombinedDelta / volJul25Nov26) * 100, 20.3, 0.1, "3.59M net reduction as % of Jul 2025-Nov 2026 volume");
 approx(((totalCombinedDelta - 591000) / volJul25Nov26) * 100, 17.0, 0.1, "Ex-block net reduction as % of Jul 2025-Nov 2026 volume");
-approx((dedupForm144Sales / volJul25Nov26) * 100, 1.4, 0.1, "Evidenced Form 144 open-market sales as % of Jul 2025-Nov 2026 volume");
 
 for (const banned of [
   "Documented Sold",
@@ -587,25 +593,28 @@ for (const banned of [
   "own their own",
   "No original chart images are republished",
   "outlier offender",
-  "Slapping a 10x"
+  "Slapping a 10x",
+  "2.0M-ADS IPO float",
+  "IPO Float: 2.00M",
+  "thin public float"
 ]) {
   assert.ok(!html.includes(banned) && !dossier.includes(banned) && !dataCode.includes(banned) && !appCode.includes(banned), `Forbidden, chat-reply, changelog, or stale phrasing must not appear: ${banned}`);
 }
 assert.ok(html.includes("$172.8M") && dossier.includes("$172.8M"), "FY2023 Top 3 customer concentration total must equal exact rounded USD sum $172.8M");
 assert.ok(
   html.includes('id="vc-overhang"') &&
-  html.includes("6,601,099") && html.includes("8,443,125") &&
-  html.includes("840,507") && html.includes("249,507") &&
-  html.includes("3,593,215") && html.includes("233,007") &&
+  html.includes("Who Owns Yuanbao?") &&
+  html.includes("37.6%") && html.includes("51.4%") && html.includes("11.0%") &&
+  html.includes("17.32M") && html.includes("23.70M") && html.includes("5.06M") &&
+  html.includes("1.84M") && html.includes("6.60M") && html.includes("21.84M") && html.includes("21.16M") &&
   html.includes("54.9%") && html.includes("17.68M") && html.includes("Yahoo Finance consolidated reported daily volume") &&
-  html.includes("No Qiming Form 144 appears on EDGAR") &&
-  html.includes("$11.39") && html.includes("+15.7%") &&
-  dossier.includes("6,601,099") && dossier.includes("8,443,125") &&
-  dossier.includes("840,507") && dossier.includes("249,507") &&
+  html.includes("no Qiming Form 144 on EDGAR") && html.includes("233k") &&
+  dossier.includes("37.6%") && dossier.includes("51.4%") && dossier.includes("11.0%") &&
+  dossier.includes("17.32M") && dossier.includes("23.70M") && dossier.includes("5.06M") &&
+  dossier.includes("1.84M") && dossier.includes("6.60M") && dossier.includes("21.84M") && dossier.includes("21.16M") &&
   dossier.includes("54.9%") && dossier.includes("17.68M") && dossier.includes("Yahoo Finance consolidated reported daily volume") &&
-  dossier.includes("No Qiming Form 144 appears on EDGAR") &&
-  dossier.includes("$11.39") && dossier.includes("+15.7%"),
-  "Compact Pre-IPO VC overhang table, Yahoo Finance volume source, conditional Qiming Form 144 note, and balanced price path must be synced"
+  dossier.includes("no Qiming Form 144 on EDGAR"),
+  "Option 1 Ownership Bar, compact 4-row Pre-IPO VC table, Yahoo Finance volume source, and conditional Qiming note must be synced"
 );
 
 console.log("ALL VERIFICATION CHECKS PASSED:");
