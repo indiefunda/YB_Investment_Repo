@@ -278,7 +278,7 @@ assert.ok(!html.includes("assets/frost-") && !dossier.includes("assets/frost-"),
 assert.ok(html.includes("No original chart images are republished") && html.includes("Tsinghua PBCSF &amp; Yuanbao, 2025 China Internet Insurance Consumer Insight Report"), "Industry charts must attribute the report and avoid republishing original chart images");
 assert.ok(html.includes("Already taking share in a crowded market") && !html.includes("Not a blank map") && !html.includes("uncontested white space"), "Industry competition heading must be direct and jargon-free");
 assert.ok(html.includes("Waterdrop was founded in 2016—three years before Yuanbao") && !html.includes("That is evidence it can win share"), "Competition paragraph must give Waterdrop's earlier founding and drop the editorial qualifier");
-assert.ok(html.includes("share of buyers naming the channel") && html.includes("not market share") && html.includes("multiple answers allowed"), "Channel chart must explain that overlapping multi-response percentages are not market share");
+assert.ok(html.includes("Share of buyers naming each channel") && html.includes("not market share") && html.includes("multiple answers allowed"), "Channel chart must explain that overlapping multi-response percentages are not market share");
 assert.ok(!html.includes("2. Intermediaries win new online purchases"), "Channel chart headline must not imply exclusive market share");
 assert.ok(html.includes("What the 2025 report shows: six charts") && html.includes("$105.2B in 2025E"), "Industry section must lead with the 2025 report's published figures in USD");
 assert.ok(html.includes("survey n=4,054") && html.includes("co-authored with Yuanbao"), "2025 evidence must disclose its survey basis and conflict");
