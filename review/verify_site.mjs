@@ -456,28 +456,29 @@ const combinedMidUsd = tier1NetUsd + tier2MidUsd;        // ~$258.4M net
 const alt125NoRdComb = tier1NetUsd + ((bookedTax9mExact - ebt9mRmb * 0.125) * 4 / 3 * 9) / m.fxUsdCny;
 const alt15WithRdComb = tier1NetUsd + ((bookedTax9mExact - (ebt9mRmb * 0.15 - rd9mRmb * 0.80 * 0.15)) * 4 / 3 * 9) / m.fxUsdCny;
 approx((alt125NoRdComb + alt15WithRdComb) / 2, 207.0, 0.5, "Alt interim provisioning midpoint combined capacity (USD)");
-assert.ok(ebt9mRmb * 0.15 > bookedTax9mExact, "15% HNTE without interim R&D must exceed 9M booked tax (leaving $0 Tier 2)");
+approx(ebt9mRmb * 0.15 > bookedTax9mExact ? 1 : 0, 1, 0, "15% HNTE without interim R&D must exceed 9M booked tax (leaving $0 assumed addition)");
 
-approx(offTotalUsd, 71.6, 0.1, "Bridge Row 1: Offshore unrestricted liquid assets (USD)");
-approx(offPureCashUsd, 26.6, 0.1, "Bridge Row 1 component: pure cash & equivalents");
+approx(offTotalUsd, 71.6, 0.1, "Bridge Row 1: Audited offshore liquid assets (USD)");
+approx(offPureCashUsd, 26.6, 0.1, "Bridge Row 1 component: cash & equivalents");
 approx(offTimeDepUsd, 22.7, 0.1, "Bridge Row 1 component: time deposits");
 approx(offStInvUsd, 22.2, 0.1, "Bridge Row 1 component: ST investments");
 approx(dtlFy25NetUsd, 175.1, 0.1, "Bridge Row 2: FY2025 WHT-provisioned DTL capacity (net USD)");
 approx(indefReinvUsd, 78.1, 0.1, "Indefinitely reinvested onshore earnings (USD)");
-approx(tier1NetUsd, 168.0, 0.1, "Bridge Tier 1 Disclosed Baseline (net USD)");
-approx(tier1Coverage, 2.24, 0.02, "Bridge Tier 1 Coverage of $75M/yr payouts");
+approx(tier1NetUsd, 168.0, 0.1, "Bridge Audited Entering-2027 Capacity (net USD)");
+approx(tier1Coverage, 2.24, 0.02, "Bridge Audited Coverage of $75M/yr payouts");
 approx(plannedPayoutPctOfNi, 30.0, 0.3, "$75M/yr planned payout % of annualized 9M 2026 NI");
-approx(tier2MidUsd, 90.4, 0.5, "Bridge Tier 2 central upside (net USD)");
-approx(combinedMidUsd, 258.4, 0.6, "Bridge Tier 1 + Tier 2 combined central (net USD)");
+approx(tier2MidUsd, 90.4, 0.5, "Bridge Assumed 2026 Additional WHT Capacity (net USD)");
+approx(combinedMidUsd, 258.4, 0.6, "Bridge Assumed 2026 Running Total Entering 2027 (net USD)");
 
 const bridgeHtml = html.slice(html.indexOf('id="offshore-cash-bridge"'), html.indexOf('id="regulation"'));
 assert.ok(
-  bridgeHtml.includes("Tier 1 — Disclosed Baseline (Audited FY2025 Filings Less 2026 Returns)") &&
+  bridgeHtml.includes("Audited Baseline (FY2025 Filings Less 2026 Returns)") &&
   !html.includes("from audited FY2025 disclosures alone") &&
   !dossier.includes("from audited FY2025 disclosures alone") &&
   bridgeHtml.includes("~$207M") &&
   dossier.includes("~$207M") &&
-  bridgeHtml.includes("Tier 2 — Illustrative FY2026 Upside Hypothesis") &&
+  bridgeHtml.includes("Assumed 2026 Running Total (Unaudited*)") &&
+  bridgeHtml.includes("Assumed 2026 Running Total (Entering 2027E)") &&
   bridgeHtml.includes("$71.6M") &&
   bridgeHtml.includes("$26.6M") &&
   bridgeHtml.includes("$22.7M") &&
@@ -488,11 +489,13 @@ assert.ok(
   bridgeHtml.includes("2.24&times;") &&
   bridgeHtml.includes("+$90M") &&
   bridgeHtml.includes("~$258M"),
-  "#offshore-cash-bridge (consolidated in Part 02) must match recomputed single-number USD Tier 1 & Tier 2 values"
+  "#offshore-cash-bridge (consolidated in Part 02) must match recomputed single-number USD Audited & Assumed 2026 Running Total values"
 );
 assert.ok(
+  dossier.includes("Audited Baseline (FY2025 Filings Less 2026 Returns)") &&
+  dossier.includes("Assumed 2026 Running Total (Entering 2027E)") &&
   dossier.includes("$168.0M") && dossier.includes("2.24×") && dossier.includes("+$90M") && dossier.includes("~$258M") && dossier.includes("$78.1M` indefinitely reinvested onshore"),
-  "Dossier offshore bridge must stay synced with recomputed USD Tier 1 & Tier 2 values"
+  "Dossier offshore bridge must stay synced with recomputed USD Audited & Assumed 2026 Running Total values"
 );
 
 // (c) Programmatic current vs. deferred tax reconciliation check in USD (Q3 2026 6-K balance sheet)
@@ -604,7 +607,10 @@ for (const banned of [
   "$502.0M",
   "$510.1M",
   "$94.43",
-  "$72.8M"
+  "$72.8M",
+  "Tier 1",
+  "Tier 2",
+  "vs. 2.24"
 ]) {
   assert.ok(!html.includes(banned) && !dossier.includes(banned) && !dataCode.includes(banned) && !appCode.includes(banned), `Forbidden, chat-reply, changelog, or stale phrasing must not appear: ${banned}`);
 }

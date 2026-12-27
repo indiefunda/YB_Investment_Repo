@@ -176,22 +176,22 @@ ZhongAn (`6060.HK`) fell **~47% YTD** despite +132% H1 profit; Waterdrop (`WDH`)
 - Less Est. Fiduciary Float & Working-Capital Buffer *(analyst est.)*: **`−$101.8M`**
 - **= Pro-Forma Excess Liquidity (Part 5 Model Input):** **`$683.1M`** → **`−$108.3M` implied EV (`−0.39x` EV/EBIT)**
 
-**B. Is the Cash "Trapped in China"? Cross-Border Payout Capacity (USD):**
-Profitable peers like **Qfin (`QFIN`)** and **Lexin (`LX`)** have paid USD dividends for years, and Yuanbao already paid **`$67.8M` in USD across June–November 2026**. The table below separates **disclosed audited capacity** from an **illustrative FY2026 upside estimate**, conservatively treating the entire **`$15.0M`** buyback authorization as already spent:
+**B. Is the Cash "Trapped in China"? How 2027 Starts for Outside-China Payouts (USD):**
+Peers like **Qfin (`QFIN`)** and **Lexin (`LX`)** have paid USD dividends for years, and Yuanbao already paid **`$67.8M` in USD across June–November 2026**. The table below shows **how 2027 starts** against another **`~$75M/yr`** of dividends (`~$60M`) and buybacks (`$15M`, treating 100% of 2026's buyback program as spent):
 
-| Offshore Liquid Pool & WHT-Provisioned Transfer Capacity | Net USD | Source / Basis |
+| Outside-China Liquidity & Transfer Capacity | Net USD | Basis & 2026 Payout Coverage (~$75M/yr) |
 | :--- | ---: | :--- |
-| **Tier 1 — Disclosed Baseline (Audited FY2025 Filings Less 2026 Returns)** | | |
-| Audited Offshore Unrestricted Liquid Assets (Dec 31, 2025) | **$71.6M** | FY25 20-F offshore pool: **`$26.6M`** cash + **`$22.7M`** time deposits + **`$22.2M`** ST investments. |
-| + FY2025 WHT-Provisioned Transfer Capacity (in DTL) | **+$175.1M** | `$19.5M` DTL (FY25 Note 8b) = 10% future WHT on **`$194.6M` gross** WFOE earnings slated for distribution, shown net (excludes `$78.1M` indefinitely reinvested onshore). |
-| − 2026 Shareholder Returns (Incl. Full `$15.0M` Buyback Auth.) | **−$78.7M** | `$57.2M` Jul dividend + `$6.5M` Oct HIKE block + `$4.1M` spent & `$10.9M` remaining buyback auth. |
-| **Disclosed Baseline Net Capacity (Tier 1)** | **$168.0M** | **Covers `2.24×`** a recurring `$75M/yr` payout (`~$60M` ~10.4% div + `$15M/yr` buybacks), before any FY2026 additions. |
-| **Tier 2 — Illustrative FY2026 Upside Hypothesis (Unaudited*)** | | |
-| + Estimated FY2026 Additional WHT Capacity* | **+$90M** | *Illustrative estimate:* if 9M 2026's `$7.5M` tax gap above est. operating tax is 10% WHT and continues in Q4 (`~$100M` gross → `~$90M` net; `36%` of `$249.6M` ann. profit). |
-| **Illustrative Combined Year-End 2026E Capacity (Tier 1 + Tier 2)** | **~$258M** | **Covers `3.4×`** annual `$75M` payouts if FY2026 Note 8 confirms the WHT residual (vs. **`2.24×`** on disclosed Tier 1). |
+| **Audited Baseline (FY2025 Filings Less 2026 Returns)** | | |
+| Audited Offshore Liquid Assets (Dec 31, 2025) | **$71.6M** | FY25 20-F offshore pool: **`$26.6M`** cash + **`$22.7M`** time deposits + **`$22.2M`** ST investments. |
+| + FY2025 WHT-Provisioned Transfer Capacity (in DTL) | **+$175.1M** | `$19.5M` DTL (FY25 Note 8b) = 10% WHT on **`$194.6M` gross** WFOE earnings slated for distribution, shown net (excludes `$78.1M` indefinitely reinvested onshore). |
+| − 2026 Dividends & Full `$15.0M` Buyback Program | **−$78.7M** | `$57.2M` Jul dividend + `$6.5M` Oct HIKE block + `$4.1M` spent & `$10.9M` remaining buybacks. |
+| **Audited Entering-2027 Capacity** | **$168.0M** | **Covers `2.24×`** a recurring `$75M/yr` payout (`~30%` of `$249.6M` annualized profit). |
+| **Assumed 2026 Running Total (Unaudited*)** | | |
+| + Assumed 2026 Additional WHT Capacity* | **+$90M** | If 9M 2026's `$7.5M` tax gap above est. operating tax is 10% WHT and continues in Q4 (`~$100M` gross → `~$90M` net). |
+| **Assumed 2026 Running Total (Entering 2027E)** | **~$258M** | **Covers `3.4×`** annual `$75M` dividends & buybacks if FY2026 Note 8 confirms the WHT residual. |
 
-*Bottom line:* Sustaining a recurring **`~$75M/yr`** return (`~$60M` dividend + `$15M/yr` accretive buybacks at `~2.3×` earnings) requires only **`30%` of Yuanbao's `$249.6M` annualized profit**—and is already backed **`2.24×`** by disclosed Tier 1 capacity (`$168.0M`) before crediting any FY2026 incremental transfers.
-*\*Tax reconciliation note:* Unaudited Q3 2026 filings do not split current vs. deferred tax. Balance-sheet DTL rose `+$4.5M` while DTA rose `+$8.0M` (`-$3.5M` net deferred benefit), implying `~$33.8M` of current tax against `$30.3M` booked. That gap could reflect cash WHT already paid on 2026 transfers, conservative interim provisioning (at `12.5%` pre-R&D [`$27.2M`] or `15%` HNTE post-R&D [`$26.9M`], combined capacity is `~$207M`; at `15%` with zero interim R&D [`$32.6M`], Tier 2 is `$0` and capacity stays at `$168.0M`), or timing differences—the audited split arrives in FY2026 Form 20-F Note 8.
+*Entering 2027:* Even before any 2026 tax upside, audited 2025 disclosures cover **`2.24 years`** of `~$75M/yr` payouts—rising to **`~3.4 years` (`~$258M`)** under the assumed 2026 running total, while funding `$75M/yr` takes just **`30%` of current annualized profit**.
+*\*FY2026 tax split note:* Unaudited Q3 2026 filings omit current vs. deferred tax. Balance-sheet DTL rose `+$4.5M` vs. DTA `+$8.0M` (`-$3.5M` net deferred benefit), implying `~$33.8M` of current tax vs. `$30.3M` booked. That gap may reflect cash WHT already paid, conservative interim provisioning (at `12.5%` pre-R&D [`$27.2M`] or `15%` HNTE post-R&D [`$26.9M`], entering-2027 capacity is `~$207M`; at `15%` with zero interim R&D [`$32.6M`], the assumed addition is `$0` and capacity stays `$168.0M`), or timing—confirmed in FY2026 20-F Note 8.
 
 **C. Capital Returns (`$67.8M` Paid), SEC Rule 10b-18 Pacing & Ex-Treasury Share Count:**
 - **Executed Returns (June–November 2026):** Paid **`$57.2M`** July 2026 dividend (`$1.26/ADS`, `10.4%` yield; management pledged dividend stability), repurchased **`~320k` ADSs (`$4.1M`)** open-market through Nov 30 (`$10.9M` remaining through June 2027), and privately retired **`591k` ADSs @ `$11.00` (`$6.5M`)** from HIKE Capital outside the `$15M` program—cutting **`~911k` ADSs (`~1.9%` of diluted shares)**.
