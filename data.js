@@ -19,7 +19,6 @@ window.YB_DATA = {
     y0RevUsd: 827.02929246,
     y0EbitUsd: 277.33190139,
     startingExcessCashUsd: 683.06642800,
-    strictLiquidationCashUsd: 502.0,
     offshoreCashTcatUsd: 71.55323385,
     salesToCap: 40.0,
     netIntYield: 0.015,
